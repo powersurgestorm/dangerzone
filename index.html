@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Operation Danger Zone | Storm Idea</title>
+<title>Operation Danger Zone | Team 31398 — PowerSurge Storm</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
@@ -11,18 +11,24 @@
 
 <style>
 :root {
-  --bg-deep: #050f1d;
-  --bg-surface: #0d2036;
-  --bg-elevated: #132d4b;
-  --border-subtle: rgba(0, 191, 255, 0.22);
-  --border-strong: #00bfff;
-  --accent: #00bfff;
-  --accent-soft: rgba(0, 191, 255, 0.14);
-  --text-main: #f1f7fc;
-  --text-muted: #b6cde2;
-  --safe: #32d583;
-  --warn: #ffca28;
-  --danger: #ff4545;
+  --bg-deep: #071710;
+  --bg-surface: #0e261b;
+  --bg-elevated: #163b2b;
+  --border-subtle: rgba(74, 222, 128, 0.30);
+  --border-strong: #22c55e;
+  --accent: #ff770d;
+  --accent-bright: #ff9838;
+  --accent-soft: rgba(255, 119, 13, 0.16);
+  --gold: #ffd147;
+  --gold-soft: rgba(255, 209, 71, 0.14);
+  --emerald: #16a34a;
+  --emerald-bright: #4ade80;
+  --emerald-soft: rgba(34, 197, 94, 0.18);
+  --text-main: #f3fcf7;
+  --text-muted: #bce0cb;
+  --safe: #22c55e;
+  --warn: #ffd147;
+  --danger: #ff3b30;
 }
 
 * {
@@ -31,19 +37,24 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   font-family: "Segoe UI", Arial, sans-serif;
   background: var(--bg-deep);
   color: var(--text-main);
   line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 header {
-  background: rgba(5, 14, 28, 0.92);
+  background: rgba(7, 23, 16, 0.96);
   backdrop-filter: blur(10px);
   padding: 16px 8%;
   display: flex;
@@ -56,21 +67,24 @@ header {
 }
 
 .logo {
-  color: var(--accent);
-  font-size: 21px;
+  color: var(--accent-bright);
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 0.5px;
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .logo-badge {
   font-size: 11px;
   font-weight: 700;
-  color: #8bffb0;
-  background: rgba(139, 255, 176, 0.12);
-  border: 1px solid rgba(139, 255, 176, 0.35);
+  color: var(--emerald-bright);
+  background: var(--emerald-soft);
+  border: 1px solid rgba(74, 222, 128, 0.45);
   padding: 2px 8px;
   border-radius: 999px;
   letter-spacing: 0.6px;
@@ -78,7 +92,8 @@ header {
 
 nav {
   display: flex;
-  gap: 22px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 nav a {
@@ -86,24 +101,88 @@ nav a {
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-  transition: color 0.2s ease;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
 }
 
 nav a:hover {
-  color: var(--accent);
+  color: var(--emerald-bright);
+  background: rgba(74, 222, 128, 0.08);
 }
 
-.hero {
-  min-height: 390px;
+nav a.active {
+  color: #ffffff;
+  background: var(--emerald);
+  border-color: var(--emerald-bright);
+}
+
+/* Multi-Page View Switching Inside One File */
+.page-view {
+  display: none;
+  flex: 1;
+  animation: pageFadeIn 0.22s ease;
+}
+
+.page-view.active-page {
+  display: block;
+}
+
+#home.page-view.active-page {
   display: flex;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--emerald-bright);
+  background: var(--emerald-soft);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.page-footer-nav {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(74, 222, 128, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#home.hero {
+  min-height: calc(100vh - 165px);
+  display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 56px 20px;
+  padding: 64px 20px;
   background:
-    radial-gradient(circle at 50% 35%, rgba(0, 191, 255, 0.22), transparent 55%),
-    radial-gradient(circle at 20% 80%, rgba(50, 213, 131, 0.08), transparent 45%),
+    radial-gradient(circle at 50% 25%, rgba(34, 197, 94, 0.26), transparent 56%),
+    radial-gradient(circle at 20% 82%, rgba(74, 222, 128, 0.16), transparent 48%),
+    radial-gradient(circle at 82% 76%, rgba(255, 119, 13, 0.14), transparent 45%),
     var(--bg-deep);
 }
 
@@ -112,24 +191,24 @@ nav a:hover {
   color: #ffffff;
   margin-bottom: 14px;
   letter-spacing: 1.5px;
-  text-shadow: 0 4px 24px rgba(0, 191, 255, 0.28);
+  text-shadow: 0 4px 24px rgba(34, 197, 94, 0.28);
 }
 
 .hero h1 span {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 .hero p {
   font-size: 17px;
   color: var(--text-muted);
-  max-width: 650px;
+  max-width: 680px;
   line-height: 1.7;
 }
 
 .tag {
-  color: #8bffb0;
-  border: 1px solid rgba(139, 255, 176, 0.45);
-  background: rgba(139, 255, 176, 0.08);
+  color: var(--emerald-bright);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  background: var(--emerald-soft);
   padding: 7px 16px;
   border-radius: 999px;
   margin-bottom: 20px;
@@ -138,38 +217,85 @@ nav a:hover {
   letter-spacing: 0.8px;
 }
 
-.button {
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
   margin-top: 26px;
+}
+
+.button {
   padding: 13px 26px;
-  background: var(--accent);
-  color: #051120;
+  background: var(--emerald);
+  color: #ffffff;
   text-decoration: none;
   border-radius: 8px;
-  font-weight: 700;
+  border: 1px solid var(--emerald-bright);
+  font-weight: 800;
   font-size: 14px;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
-  box-shadow: 0 6px 20px rgba(0, 191, 255, 0.28);
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 6px 22px rgba(22, 163, 74, 0.35);
 }
 
 .button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 191, 255, 0.38);
+  background: #22c55e;
+  box-shadow: 0 10px 26px rgba(74, 222, 128, 0.35);
+}
+
+.button.secondary {
+  background: var(--bg-surface);
+  color: var(--emerald-bright);
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+.button.secondary:hover {
+  background: var(--bg-elevated);
+  border-color: var(--emerald-bright);
+  box-shadow: none;
 }
 
 section {
-  padding: 56px 8%;
+  padding: 48px 8% 64px;
+  min-height: calc(100vh - 165px);
+}
+
+#problem {
+  background: linear-gradient(180deg, rgba(14, 38, 27, 0.55) 0%, rgba(7, 23, 16, 0.95) 100%);
+}
+
+#solution {
+  background: linear-gradient(180deg, rgba(22, 59, 43, 0.35) 0%, rgba(14, 38, 27, 0.55) 100%);
+}
+
+#map-section {
+  background: linear-gradient(180deg, rgba(14, 38, 27, 0.65) 0%, rgba(7, 23, 16, 0.98) 100%);
+}
+
+#impact {
+  background: linear-gradient(180deg, rgba(22, 59, 43, 0.42) 0%, rgba(14, 38, 27, 0.62) 100%);
 }
 
 .section-title {
   font-size: 28px;
-  color: var(--accent);
+  color: var(--emerald-bright);
   margin-bottom: 12px;
+}
+
+.sub-heading {
+  font-size: 20px;
+  color: var(--emerald-bright);
+  margin: 32px 0 12px;
 }
 
 .description {
   color: var(--text-muted);
   line-height: 1.75;
-  max-width: 880px;
+  max-width: 920px;
   margin-bottom: 20px;
 }
 
@@ -183,41 +309,100 @@ section {
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--emerald);
   border-radius: 12px;
   padding: 20px;
   transition: border-color 0.2s ease, transform 0.15s ease;
 }
 
 .card:hover {
-  border-color: rgba(0, 191, 255, 0.48);
+  border-color: var(--emerald-bright);
   transform: translateY(-2px);
 }
 
 .card h3 {
-  color: var(--accent);
+  color: var(--emerald-bright);
   margin-bottom: 8px;
   font-size: 16px;
 }
 
-.card p {
+.card p,
+.card li {
   color: var(--text-muted);
   font-size: 14px;
   line-height: 1.6;
 }
 
+.card ul {
+  padding-left: 18px;
+  margin-top: 6px;
+}
+
 .stat-value {
   font-size: 24px;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--accent-bright);
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.code-snippet {
+  margin-top: 10px;
+  background: var(--bg-deep);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #bbf7d0;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.data-table-wrap {
+  overflow-x: auto;
+  margin-top: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+table.project-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+table.project-table th,
+table.project-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.15);
+  color: var(--text-muted);
+}
+
+table.project-table th {
+  background: var(--bg-elevated);
+  color: var(--emerald-bright);
+  font-weight: 700;
+}
+
+table.project-table tr:last-child td {
+  border-bottom: none;
 }
 
 .gmaps-sim {
   background: var(--bg-surface);
-  border: 1px solid rgba(0, 191, 255, 0.32);
+  border: 1px solid rgba(74, 222, 128, 0.38);
   border-radius: 14px;
   padding: 24px;
   margin: 24px 0;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .sim-header {
@@ -230,7 +415,7 @@ section {
 }
 
 .gmaps-sim h3 {
-  color: var(--accent);
+  color: var(--emerald-bright);
   font-size: 20px;
 }
 
@@ -246,20 +431,20 @@ section {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--bg-elevated);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #d9ecff;
+  border: 1px solid rgba(74, 222, 128, 0.32);
+  color: #dcfce7;
 }
 
 .pill.pos-badge {
-  background: rgba(255, 69, 69, 0.18);
-  border-color: rgba(255, 69, 69, 0.55);
-  color: #ffb3b3;
+  background: rgba(255, 59, 48, 0.2);
+  border-color: rgba(255, 59, 48, 0.6);
+  color: #ffc2be;
 }
 
 .pill.neg-badge {
-  background: rgba(50, 213, 131, 0.18);
-  border-color: rgba(50, 213, 131, 0.55);
-  color: #b7f7d4;
+  background: var(--emerald-soft);
+  border-color: rgba(74, 222, 128, 0.65);
+  color: #bbf7d0;
 }
 
 .gmaps-sub {
@@ -269,8 +454,8 @@ section {
 }
 
 .test-suite-bar {
-  background: rgba(5, 15, 29, 0.65);
-  border: 1px solid rgba(0, 191, 255, 0.26);
+  background: rgba(7, 23, 16, 0.78);
+  border: 1px solid rgba(74, 222, 128, 0.3);
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 14px;
@@ -288,7 +473,7 @@ section {
 .test-suite-title {
   font-size: 13px;
   font-weight: 700;
-  color: #8bffb0;
+  color: var(--emerald-bright);
   letter-spacing: 0.4px;
   text-transform: uppercase;
 }
@@ -309,9 +494,9 @@ section {
 .preset-btn {
   padding: 8px 13px;
   border-radius: 8px;
-  border: 1px solid rgba(110, 175, 230, 0.35);
+  border: 1px solid rgba(74, 222, 128, 0.35);
   background: var(--bg-elevated);
-  color: #e9f5ff;
+  color: var(--text-main);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -319,8 +504,8 @@ section {
 }
 
 .preset-btn:hover {
-  background: #1b3e66;
-  border-color: var(--accent);
+  background: #1d4a36;
+  border-color: var(--emerald-bright);
 }
 
 .preset-btn.drive-pos {
@@ -333,27 +518,27 @@ section {
 .preset-btn.drive-pos.active-test {
   background: #dc2626;
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(255, 69, 69, 0.4);
+  box-shadow: 0 0 14px rgba(255, 59, 48, 0.4);
 }
 
 .preset-btn.drive-neg {
-  background: rgba(20, 83, 45, 0.78);
-  border-color: var(--safe);
-  color: #dcffe9;
+  background: rgba(21, 128, 61, 0.85);
+  border-color: var(--emerald-bright);
+  color: #dcfce7;
 }
 
 .preset-btn.drive-neg:hover,
 .preset-btn.drive-neg.active-test {
   background: #16a34a;
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(50, 213, 131, 0.38);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.42);
 }
 
 .test-case-summary {
   font-size: 13px;
-  color: #d6e9fc;
+  color: #dcfce7;
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.18);
   border-radius: 8px;
   padding: 8px 12px;
   display: flex;
@@ -374,7 +559,7 @@ section {
 .gmaps-form select {
   padding: 10px 13px;
   border-radius: 8px;
-  border: 1px solid #315574;
+  border: 1px solid #2d5e48;
   background: var(--bg-deep);
   color: white;
   font-size: 14px;
@@ -394,27 +579,27 @@ section {
   border-radius: 8px;
   border: none;
   cursor: pointer;
-  background: var(--accent);
-  color: #051120;
-  font-weight: 700;
+  background: var(--emerald);
+  color: #ffffff;
+  font-weight: 800;
   font-size: 13px;
-  transition: opacity 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .gmaps-form button:hover {
-  opacity: 0.92;
+  background: #22c55e;
 }
 
 .gmaps-form button.secondary {
   background: var(--bg-elevated);
-  color: #d9ecff;
-  border: 1px solid rgba(110, 175, 230, 0.35);
+  color: var(--emerald-bright);
+  border: 1px solid rgba(74, 222, 128, 0.42);
 }
 
 .hour-scrubber {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(74, 222, 128, 0.16);
 }
 
 .hour-scrubber-label {
@@ -436,7 +621,7 @@ section {
   font-size: 11px;
   font-weight: 700;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.18);
   background: var(--bg-deep);
   color: var(--text-muted);
   cursor: pointer;
@@ -444,20 +629,20 @@ section {
 }
 
 .hour-btn.peak-hint {
-  border-color: rgba(255, 202, 40, 0.45);
-  color: #ffe58f;
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .hour-btn.active {
-  background: var(--accent);
-  color: #051120;
-  border-color: var(--accent);
+  background: var(--emerald);
+  color: #ffffff;
+  border-color: var(--emerald-bright);
 }
 
 .alert-banner {
-  background: #09192b;
-  border: 1px solid #2e5272;
-  border-left: 6px solid var(--safe);
+  background: #0a281a;
+  border: 1px solid #286147;
+  border-left: 6px solid var(--emerald-bright);
   border-radius: 10px;
   padding: 16px 20px;
   margin-top: 16px;
@@ -466,19 +651,19 @@ section {
 }
 
 .alert-banner.warning {
-  border-left-color: var(--warn);
-  background: #27200b;
+  border-left-color: var(--gold);
+  background: #29210b;
 }
 
 .alert-banner.danger {
   border-left-color: var(--danger);
-  background: #2e1015;
+  background: #2f1014;
   animation: pulseDanger 1.8s infinite;
 }
 
 @keyframes pulseDanger {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 69, 69, 0.25); }
-  50% { box-shadow: 0 0 0 8px rgba(255, 69, 69, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.28); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 59, 48, 0); }
 }
 
 .alert-tip {
@@ -486,7 +671,7 @@ section {
   margin-top: 10px;
   padding: 8px 12px;
   border-radius: 7px;
-  background: rgba(255, 69, 69, 0.18);
+  background: rgba(255, 59, 48, 0.18);
   border: 1px solid rgba(255, 130, 130, 0.45);
   color: #ffe0e0;
   font-size: 13px;
@@ -499,7 +684,7 @@ section {
 
 .alert-meta {
   font-size: 13px;
-  color: #d6e9fc;
+  color: #d7f5e3;
   margin-top: 8px;
 }
 
@@ -508,7 +693,7 @@ section {
 }
 
 .top-zones h4 {
-  color: #8bffb0;
+  color: var(--emerald-bright);
   margin-bottom: 10px;
   font-size: 15px;
 }
@@ -531,14 +716,14 @@ section {
 }
 
 .zone-chip:hover {
-  border-color: var(--accent);
+  border-color: var(--emerald-bright);
   background: var(--bg-elevated);
   transform: translateY(-2px);
 }
 
 .zone-chip strong {
   display: block;
-  color: var(--accent);
+  color: var(--accent-bright);
   font-size: 14px;
   margin-bottom: 4px;
 }
@@ -553,13 +738,13 @@ section {
   width: 100%;
   height: 550px;
   border-radius: 14px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--emerald-bright);
   z-index: 1;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
 }
 
 .map-status {
-  color: #8bffb0;
+  color: var(--emerald-bright);
   margin: 14px 0;
   font-size: 14px;
 }
@@ -569,7 +754,7 @@ section {
   gap: 22px;
   flex-wrap: wrap;
   margin: 18px 0;
-  color: #d6e9fc;
+  color: #dcfce7;
   font-size: 14px;
 }
 
@@ -586,8 +771,8 @@ section {
   display: inline-block;
 }
 
-.green { background: var(--safe); }
-.yellow { background: var(--warn); }
+.green { background: var(--emerald-bright); }
+.yellow { background: var(--gold); }
 .red { background: var(--danger); }
 
 .map-tools {
@@ -602,7 +787,7 @@ section {
 .map-tools button {
   padding: 10px 13px;
   border-radius: 8px;
-  border: 1px solid #315574;
+  border: 1px solid #2d5e48;
   background: var(--bg-surface);
   color: white;
   font-size: 13px;
@@ -615,19 +800,19 @@ section {
 
 .map-tools button {
   cursor: pointer;
-  background: var(--accent);
-  color: #051120;
-  font-weight: 700;
+  background: var(--emerald);
+  color: #ffffff;
+  font-weight: 800;
   border: none;
 }
 
 .map-tools button:hover {
-  opacity: 0.92;
+  background: #22c55e;
 }
 
 .notice {
   background: var(--bg-surface);
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--emerald-bright);
   padding: 18px;
   color: var(--text-muted);
   line-height: 1.7;
@@ -636,11 +821,11 @@ section {
 }
 
 footer {
-  background: #040b16;
+  background: #040f0a;
   text-align: center;
   padding: 28px;
-  color: #8da9c2;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #97c4aa;
+  border-top: 1px solid rgba(74, 222, 128, 0.24);
   font-size: 14px;
 }
 
@@ -657,15 +842,17 @@ footer {
   }
 
   nav {
-    gap: 14px;
+    gap: 8px;
+    justify-content: center;
   }
 
   nav a {
     font-size: 13px;
+    padding: 6px 10px;
   }
 
   section {
-    padding: 44px 5%;
+    padding: 36px 5% 52px;
   }
 }
 </style>
@@ -674,237 +861,349 @@ footer {
 <body>
 
 <header>
-  <div class="logo">⚡ STORM IDEA <span class="logo-badge">V2.3 ROAD-SNAPPED</span></div>
+  <a class="logo" href="#home" data-page="home">⚡ TEAM 31398 — POWERSURGE STORM <span class="logo-badge">OPERATION DANGER ZONE</span></a>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#problem">Problem</a>
-    <a href="#solution">Solution</a>
-    <a href="#map-section">Live Map</a>
+  <nav id="main-nav">
+    <a href="#home" data-page="home" class="active">Home</a>
+    <a href="#problem" data-page="problem">Problem &amp; Ecology</a>
+    <a href="#solution" data-page="solution">Solution &amp; ML</a>
+    <a href="#map-section" data-page="map-section">Live Map</a>
+    <a href="#impact" data-page="impact">Impact &amp; Resources</a>
   </nav>
 </header>
 
-<div class="hero" id="home">
-  <div class="tag">WILDLIFE SAFETY • SMART TECHNOLOGY</div>
+<main>
+  <!-- PAGE 1: HOME -->
+  <div class="hero page-view active-page" id="home" data-page-id="home">
+    <div class="tag">⚡ TEAM 31398 • POWERSURGE STORM • INNOVATION PROJECT 2026–2027</div>
 
-  <h1>OPERATION <span>DANGER ZONE</span></h1>
+    <h1>OPERATION <span>DANGER ZONE</span></h1>
 
-  <p>
-    Predicting Wildlife Danger Before It Happens.
-    Protecting animals, drivers, and biodiversity
-    through data-driven technology.
-  </p>
-
-  <a href="#map-section" class="button">
-    EXPLORE THE DANGER MAP ↓
-  </a>
-</div>
-
-<section id="problem">
-  <h2 class="section-title">The Problem</h2>
-
-  <p class="description">
-    Habitat fragmentation breaks large, continuous natural ecosystems into smaller, isolated patches of habitat—forcing wildlife to cross busy roads. Across Illinois, drivers experience over 14,000 deer-vehicle collisions every single year, causing severe damage to cars, hurting humans, and devastating local wildlife populations.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <h3>🦌 Wildlife at Risk</h3>
-      <p>Isolated habitat patches force animals across roadways, leading to injury and population loss.</p>
-    </div>
-
-    <div class="card">
-      <h3>🚗 Driver Safety</h3>
-      <p>Over 14,000 deer-vehicle collisions happen in Illinois each year, risking vehicle damage and human injury.</p>
-    </div>
-
-    <div class="card">
-      <h3>🌳 Biodiversity</h3>
-      <p>Fragmented habitats and road mortality disrupt wildlife movement and healthy ecosystems.</p>
-    </div>
-  </div>
-</section>
-
-<section id="solution">
-  <h2 class="section-title">Our Solution</h2>
-
-  <p class="description">
-    We combine Illinois crash clusters with spatial proximity checks (0.75-mile buffer), real-road OSRM route geometry, and local peak crash hours to warn drivers right before they enter a high-risk crossing corridor.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <h3>01. Proximity Check</h3>
-      <p>Uses the Haversine formula to measure real-world miles between a vehicle and each hotspot center.</p>
-    </div>
-
-    <div class="card">
-      <h3>02. Peak-Hour Filter</h3>
-      <p>Matches the driver's current clock hour against each zone's historical peak collision hours.</p>
-    </div>
-
-    <div class="card">
-      <h3>03. Smart Driver Alert</h3>
-      <p>Delivers a concise voice alert plus an on-screen speed and wildlife safety tip inside navigation apps.</p>
-    </div>
-  </div>
-</section>
-
-<section id="map-section">
-  <h2 class="section-title">Illinois Wildlife Danger Map</h2>
-
-  <p class="description">
-    Explore DBSCAN danger zone clusters from <code>danger_zones_2.json</code>. Each red, yellow, or green circle marks a 0.75-mile alert buffer around a crash hotspot. <strong>Tip:</strong> Run a road-snapped Positive vs. Negative geofence test drive, click anywhere on the map, or scrub across hours below.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Danger Zones</h3>
-      <p class="stat-value" id="zone-count">Loading...</p>
-    </div>
-
-    <div class="card">
-      <h3>Total Crashes</h3>
-      <p class="stat-value" id="crash-count">Loading...</p>
-    </div>
-
-    <div class="card">
-      <h3>Highest Risk Score</h3>
-      <p class="stat-value" id="max-risk">Loading...</p>
-    </div>
-  </div>
-
-  <div class="gmaps-sim">
-    <div class="sim-header">
-      <h3>🗺️ Driver Alert Simulator</h3>
-      <div class="telemetry-pills">
-        <span class="pill" id="sim-speed">Speed: -- mph</span>
-        <span class="pill" id="sim-dist">Nearest: -- mi</span>
-        <span class="pill" id="sim-alerts">Alerts Fired: 0</span>
-        <span class="pill" id="sim-status">Mode: Standby</span>
-      </div>
-    </div>
-
-    <p class="gmaps-sub">
-      Validate both true-positive alert triggering and zero false-positive suppression along OSRM real road geometry, or inspect any Illinois coordinate and time of day.
+    <p>
+      Predicting Wildlife Danger Before It Happens.
+      Protecting animals, drivers, and biodiversity
+      through proactive Python machine learning and real-road spatial alerts.
     </p>
 
-    <div class="test-suite-bar">
-      <div class="test-suite-top">
-        <span class="test-suite-title">🧪 Geofence Validation Suite (Positive vs. Negative Test)</span>
-        <div class="test-buttons">
-          <button type="button" class="preset-btn drive-pos" id="drive-pos-btn" onclick="startTestDrive('positive')">🚨 Run Positive Test (Enters Hotspot)</button>
-          <button type="button" class="preset-btn drive-neg" id="drive-neg-btn" onclick="startTestDrive('negative')">✅ Run Negative Test (Safe Corridor)</button>
-          <button type="button" class="preset-btn" id="drive-stop-btn" onclick="stopDrive(true)" style="display:none;">⏹ Stop Drive</button>
+    <div class="hero-actions">
+      <button type="button" class="button" data-go-page="map-section">EXPLORE THE DANGER MAP →</button>
+      <button type="button" class="button secondary" data-go-page="solution">HOW THE ML PIPELINE WORKS</button>
+      <button type="button" class="button secondary" data-go-page="problem">PROBLEM &amp; ECOLOGY</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2: PROBLEM & ECOLOGY -->
+  <section id="problem" class="page-view" data-page-id="problem">
+    <div class="page-breadcrumb">PAGE 2 OF 5 • PROBLEM &amp; ECOLOGY</div>
+    <h2 class="section-title">Problem &amp; Ecology</h2>
+
+    <p class="description">
+      Cities often wait until too many deer hit too many bumpers before building wildlife bridges. Habitat fragmentation breaks large, continuous natural ecosystems into smaller, isolated patches—forcing wildlife across hazardous roads. Across Illinois, drivers experience ~14,500+ deer-vehicle collisions every year, including ~700+ injury crashes, while missing thousands of smaller animals like turtles, frogs, and snakes.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🌲 Broken Habitats (~14,500+ Crashes)</h3>
+        <p>Highways chop forests and natural landscapes into tiny wildlife islands, reducing physical space and resources while increasing edge effects, harsher light/wind/temperature shifts, and predator or human exposure.</p>
+      </div>
+
+      <div class="card">
+        <h3>🚗 Human &amp; Wildlife Toll (~700+ Injuries)</h3>
+        <p>Blocked crossings trap animals and risk drivers. State Farm / Washington Post data (July 2021–June 2022) shows animal-related claims—at least 69% involving deer—pose ongoing collision and swerving risks.</p>
+      </div>
+
+      <div class="card">
+        <h3>🐢 Hidden Victims &amp; Out-of-Balance Nature</h3>
+        <p>Crash logs track ~14,500+ GPS deer hits while missing thousands of turtles, frogs, and snakes. Losing ~14,500+ large animals yearly disrupts local plants, predators, and forest health.</p>
+      </div>
+
+      <div class="card">
+        <h3>🧬 Gene Loss &amp; The "Jenga Effect"</h3>
+        <p>Isolation causes genetic drift, inbreeding depression, and lower disease/climate resilience, while invasive species outcompete native specialists—pulling out key species until food webs collapse like a Jenga tower.</p>
+      </div>
+    </div>
+
+    <div class="page-footer-nav">
+      <button type="button" class="button secondary" data-go-page="home">← Back: Home</button>
+      <button type="button" class="button" data-go-page="solution">Next Page: Solution &amp; ML →</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: SOLUTION & ML -->
+  <section id="solution" class="page-view" data-page-id="solution">
+    <div class="page-breadcrumb">PAGE 3 OF 5 • SOLUTION &amp; ML</div>
+    <h2 class="section-title">Solution &amp; ML</h2>
+
+    <p class="description">
+      Wildlife overpasses and underpasses can cost millions of dollars, and heat-sensing roadside cameras can trigger false alarms from hot asphalt or moving plants—causing drivers to ignore warnings. Our proactive Python machine learning pipeline (<code>biodiversity.py</code>) uses Illinois crash and roadway data to predict hidden danger zones and generate <code>danger_zones_2.json</code> clusters proactively.
+    </p>
+
+    <div class="pipeline-grid">
+      <div class="card">
+        <h3>01. Pandas — Ingest &amp; Clean IDOT Data</h3>
+        <p>Loads <code>2025_Illinois_Deer_Accident_Data.csv</code> and cleans records with valid crash coordinates and timestamps.</p>
+        <div class="code-snippet">accident_data = pd.read_csv("2025_Illinois_Deer_Accident_Data.csv")
+accident_data = accident_data.dropna(subset=[
+  'TSCrashLatitude', 'TSCrashLongitude', 'CrashDateTime'
+]).copy()</div>
+      </div>
+
+      <div class="card">
+        <h3>02. Machine Learning — Score &amp; Cluster Risks</h3>
+        <p>Weights crash severity (K-Fatal: 5.0, A-Incapacitating: 3.5, B-Non-incapacitating: 2.0, C-Evident injury: 1.5, 0-Property damage: 1.0) and roadway class (non-Interstate: 1.5, Interstate: 1.0), then runs DBSCAN (<code>min_samples=5</code>, Haversine ball tree) to output danger zone JSON clusters.</p>
+        <div class="code-snippet">base_risk = severity_weight * road_weight
+db = DBSCAN(eps=epsilon, min_samples=5,
+            algorithm='ball_tree', metric='haversine').fit(coords)</div>
+      </div>
+
+      <div class="card">
+        <h3>03. Folium &amp; Navigation — Spatial + Time Alerts</h3>
+        <p>Evaluates distance via Haversine against the <strong>0.75-mile hotspot</strong> and <strong>2.5-mile approaching ring</strong> alongside <code>local_peak_hours</code> to deliver voice and on-screen alerts.</p>
+        <div class="code-snippet">if dist_mi &lt;= 0.75 and hour in zone["local_peak_hours"]:
+    trigger_alert()  # High-Risk Alert + Safety Tip</div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">Where &amp; When Alerts Matter Most</h3>
+    <div class="data-table-wrap">
+      <table class="project-table">
+        <thead>
+          <tr>
+            <th>Zone / Distance</th>
+            <th>Peak Crash Hours</th>
+            <th>Off-Peak / Other Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Inside Hotspot</strong> (&lt; 0.75 miles)</td>
+            <td><strong>High-Risk Alert:</strong> High-priority warning because you are in a deer-crossing zone during peak crossing hours—slow down and watch for deer.</td>
+            <td><strong>Off-Peak Caution:</strong> Moderate caution because you are inside a known crossing hotspot, though outside its peak crash hours.</td>
+          </tr>
+          <tr>
+            <td><strong>Approaching Ring</strong> (0.75 – 2.5 miles)</td>
+            <td><strong>Approaching Zone:</strong> Early heads-up because you are approaching a hotspot during peak crossing hours.</td>
+            <td><strong>Low / Monitoring:</strong> Only slightly relevant due to proximity outside peak hours; continue normal monitoring.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-footer-nav">
+      <button type="button" class="button secondary" data-go-page="problem">← Back: Problem &amp; Ecology</button>
+      <button type="button" class="button" data-go-page="map-section">Next Page: Live Map →</button>
+    </div>
+  </section>
+
+  <!-- PAGE 4: LIVE MAP -->
+  <section id="map-section" class="page-view" data-page-id="map-section">
+    <div class="page-breadcrumb">PAGE 4 OF 5 • LIVE MAP</div>
+    <h2 class="section-title">Live Map</h2>
+
+    <p class="description">
+      Explore DBSCAN danger zone clusters from <code>danger_zones_2.json</code>. Each red, gold, or green circle marks a 0.75-mile alert buffer around a crash hotspot. <strong>Tip:</strong> Run a road-snapped Positive vs. Negative geofence test drive, click anywhere on the map, or scrub across hours below.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Danger Zones</h3>
+        <p class="stat-value" id="zone-count">Loading...</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Crashes</h3>
+        <p class="stat-value" id="crash-count">Loading...</p>
+      </div>
+
+      <div class="card">
+        <h3>Highest Risk Score</h3>
+        <p class="stat-value" id="max-risk">Loading...</p>
+      </div>
+    </div>
+
+    <div class="gmaps-sim">
+      <div class="sim-header">
+        <h3>🗺️ Driver Alert Simulator</h3>
+        <div class="telemetry-pills">
+          <span class="pill" id="sim-speed">Speed: -- mph</span>
+          <span class="pill" id="sim-dist">Nearest: -- mi</span>
+          <span class="pill" id="sim-alerts">Alerts Fired: 0</span>
+          <span class="pill" id="sim-status">Mode: Standby</span>
         </div>
       </div>
-      <div class="test-case-summary" id="test-case-summary">
-        <span><strong>Select a test drive above:</strong> Compare a real-road route passing through a 0.75-mi hotspot (Positive) against a low-risk route &gt;3 mi outside any hotspot (Negative).</span>
-        <span class="pill" id="test-result-pill">Ready to Test</span>
+
+      <p class="gmaps-sub">
+        Validate both true-positive alert triggering and zero false-positive suppression along OSRM real road geometry, or inspect any Illinois coordinate and time of day.
+      </p>
+
+      <div class="test-suite-bar">
+        <div class="test-suite-top">
+          <span class="test-suite-title">🧪 Geofence Validation Suite (Positive vs. Negative Test)</span>
+          <div class="test-buttons">
+            <button type="button" class="preset-btn drive-pos" id="drive-pos-btn" onclick="startTestDrive('positive')">🚨 Run Positive Test (Enters Hotspot)</button>
+            <button type="button" class="preset-btn drive-neg" id="drive-neg-btn" onclick="startTestDrive('negative')">✅ Run Negative Test (Safe Corridor)</button>
+            <button type="button" class="preset-btn" id="drive-stop-btn" onclick="stopDrive(true)" style="display:none;">⏹ Stop Drive</button>
+          </div>
+        </div>
+        <div class="test-case-summary" id="test-case-summary">
+          <span><strong>Select a test drive above:</strong> Compare a real-road route passing through a 0.75-mi hotspot (Positive) against a low-risk route &gt;3 mi outside any hotspot (Negative).</span>
+          <span class="pill" id="test-result-pill">Ready to Test</span>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '05:00')">🚨 Peak Pin (05:00)</button>
+        <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '14:00')">⚠️ Off-Peak Pin (14:00)</button>
+        <button type="button" class="preset-btn" onclick="runPreset(40.4842, -88.9937, 'Bloomington, IL', '12:00')">✅ Safe Pin (Bloomington)</button>
+        <button type="button" class="preset-btn" onclick="setNowTime()">🕒 Use Current Time</button>
+      </div>
+
+      <form id="alert-form" class="gmaps-form">
+        <select id="target-zone-select" title="Select target hotspot for Positive/Negative drive simulation"></select>
+        <input
+          id="alert-location"
+          type="text"
+          placeholder="Enter location (e.g. Peoria, IL or 39.015832, -90.243414)"
+          required
+        >
+        <input
+          id="alert-time"
+          type="time"
+          value="05:00"
+          required
+        >
+        <button type="submit">Check Location</button>
+        <button id="voice-toggle" class="secondary" type="button">Voice: ON</button>
+      </form>
+
+      <div class="hour-scrubber">
+        <div class="hour-scrubber-label">
+          <span><strong>24-Hour Clock Scrubber</strong> (click any hour to test time-of-day risk)</span>
+          <span id="peak-legend">Gold border = Peak crash hour for nearest zone</span>
+        </div>
+        <div class="hour-grid" id="hour-grid"></div>
+      </div>
+
+      <div id="alert-box" class="alert-banner">
+        <div id="alert-text">
+          <strong>Navigation Prototype Ready:</strong> Click <em>Run Positive Test</em> or <em>Run Negative Test</em> above, or click any point on the map below.
+        </div>
+        <div id="alert-tip" class="alert-tip">
+          🦌 Safety Tip: Slow down 10–15 mph • Use high beams if clear • Watch for multiple deer crossing together.
+        </div>
+        <div id="alert-meta" class="alert-meta"></div>
       </div>
     </div>
 
-    <div class="preset-row">
-      <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '05:00')">🚨 Peak Pin (05:00)</button>
-      <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '14:00')">⚠️ Off-Peak Pin (14:00)</button>
-      <button type="button" class="preset-btn" onclick="runPreset(40.4842, -88.9937, 'Bloomington, IL', '12:00')">✅ Safe Pin (Bloomington)</button>
-      <button type="button" class="preset-btn" onclick="setNowTime()">🕒 Use Current Time</button>
+    <div class="top-zones">
+      <h4>🔥 Top 5 Highest-Risk Illinois Hotspots (Click to Inspect &amp; Test)</h4>
+      <div class="top-grid" id="top-zones-grid"></div>
     </div>
 
-    <form id="alert-form" class="gmaps-form">
-      <select id="target-zone-select" title="Select target hotspot for Positive/Negative drive simulation"></select>
+    <div class="legend">
+      <span><i class="dot green"></i> Moderate Risk (&lt; 12)</span>
+      <span><i class="dot yellow"></i> Elevated Risk (12 – 19.9)</span>
+      <span><i class="dot red"></i> High Risk (20+)</span>
+    </div>
+
+    <div class="map-tools">
       <input
-        id="alert-location"
-        type="text"
-        placeholder="Enter location (e.g. Peoria, IL or 39.015832, -90.243414)"
-        required
+        id="search"
+        type="search"
+        placeholder="Search road or zone ID (e.g. Us Hwy 67, I-74, 28)"
       >
-      <input
-        id="alert-time"
-        type="time"
-        value="05:00"
-        required
-      >
-      <button type="submit">Check Location</button>
-      <button id="voice-toggle" class="secondary" type="button">Voice: ON</button>
-    </form>
 
-    <div class="hour-scrubber">
-      <div class="hour-scrubber-label">
-        <span><strong>24-Hour Clock Scrubber</strong> (click any hour to test time-of-day risk)</span>
-        <span id="peak-legend">Gold border = Peak crash hour for nearest zone</span>
-      </div>
-      <div class="hour-grid" id="hour-grid"></div>
+      <select id="risk-filter">
+        <option value="">All risk levels</option>
+        <option value="high">High Risk (20+)</option>
+        <option value="elevated">Elevated Risk (12 – 19.9)</option>
+        <option value="moderate">Moderate Risk (&lt; 12)</option>
+      </select>
+
+      <button id="radius-toggle" type="button">Hide radii</button>
+      <button id="heat-toggle" type="button">Show heatmap</button>
+      <button id="reset" type="button">Reset map</button>
     </div>
 
-    <div id="alert-box" class="alert-banner">
-      <div id="alert-text">
-        <strong>Navigation Prototype Ready:</strong> Click <em>Run Positive Test</em> or <em>Run Negative Test</em> above, or click any point on the map below.
-      </div>
-      <div id="alert-tip" class="alert-tip">
-        🦌 Safety Tip: Slow down 10–15 mph • Use high beams if clear • Watch for multiple deer crossing together.
-      </div>
-      <div id="alert-meta" class="alert-meta"></div>
+    <div id="map"></div>
+
+    <p class="map-status" id="status">
+      Loading danger zones...
+    </p>
+
+    <div class="notice">
+      <strong>Why It Matters:</strong>
+      Habitat fragmentation splits ecosystems into smaller patches, and Illinois sees ~14,500+ deer-vehicle crashes every year. This prototype combines real-road routing with Illinois danger zone coordinates, risk scores, and peak crash hours to warn drivers earlier.
     </div>
-  </div>
 
-  <div class="top-zones">
-    <h4>🔥 Top 5 Highest-Risk Illinois Hotspots (Click to Inspect &amp; Test)</h4>
-    <div class="top-grid" id="top-zones-grid"></div>
-  </div>
+    <div class="page-footer-nav">
+      <button type="button" class="button secondary" data-go-page="solution">← Back: Solution &amp; ML</button>
+      <button type="button" class="button" data-go-page="impact">Next Page: Impact &amp; Resources →</button>
+    </div>
+  </section>
 
-  <div class="legend">
-    <span><i class="dot green"></i> Moderate Risk (&lt; 12)</span>
-    <span><i class="dot yellow"></i> Elevated Risk (12 – 19.9)</span>
-    <span><i class="dot red"></i> High Risk (20+)</span>
-  </div>
+  <!-- PAGE 5: IMPACT & RESOURCES -->
+  <section id="impact" class="page-view" data-page-id="impact">
+    <div class="page-breadcrumb">PAGE 5 OF 5 • IMPACT &amp; RESOURCES</div>
+    <h2 class="section-title">Impact &amp; Resources</h2>
 
-  <div class="map-tools">
-    <input
-      id="search"
-      type="search"
-      placeholder="Search road or zone ID (e.g. Us Hwy 67, I-74, 28)"
-    >
+    <div class="cards">
+      <div class="card">
+        <h3>🌿 Wildlife Conservation &amp; Ecologists</h3>
+        <p>Helps spot highways fragmenting animal habitats and supports protecting local biodiversity and planning safe migration corridors.</p>
+      </div>
 
-    <select id="risk-filter">
-      <option value="">All risk levels</option>
-      <option value="high">High Risk (20+)</option>
-      <option value="elevated">Elevated Risk (12 – 19.9)</option>
-      <option value="moderate">Moderate Risk (&lt; 12)</option>
-    </select>
+      <div class="card">
+        <h3>🛣️ DOT &amp; City Planners</h3>
+        <p>Uses hotspot maps and risk scores to target budgets for wildlife bridges, underpasses, protective fencing, or warning signs where needed most.</p>
+      </div>
 
-    <button id="radius-toggle" type="button">Hide radii</button>
-    <button id="heat-toggle" type="button">Show heatmap</button>
-    <button id="reset" type="button">Reset map</button>
-  </div>
+      <div class="card">
+        <h3>📱 Everyday Drivers &amp; Navigation Apps</h3>
+        <p>Plugs into GPS apps or roadside digital signs to warn drivers entering high-risk corridors—especially at dawn, dusk, or during migration season.</p>
+      </div>
 
-  <div id="map"></div>
+      <div class="card">
+        <h3>🏛️ Key Resources &amp; Cost Analysis</h3>
+        <ul>
+          <li><strong>Key Resource:</strong> Forest Preserves of Cook County</li>
+          <li><strong>Product Cost:</strong> $0 (open data + Python/open-source stack)</li>
+          <li><strong>Total Cost:</strong> $0</li>
+        </ul>
+      </div>
+    </div>
 
-  <p class="map-status" id="status">
-    Loading danger zones...
-  </p>
+    <h3 class="sub-heading">Expert Feedback Log</h3>
+    <div class="data-table-wrap">
+      <table class="project-table">
+        <thead>
+          <tr>
+            <th>Expert Name &amp; Occupation</th>
+            <th>Feedback Given</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>Pending / Add expert name &amp; role</em></td>
+            <td><em>Add feedback notes from your project interviews</em></td>
+            <td><em>Add how feedback shaped your iteration</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-  <div class="notice">
-    <strong>Why It Matters:</strong>
-    Habitat fragmentation splits ecosystems into smaller patches, and Illinois sees over 14,000 deer-vehicle crashes every year. This prototype combines real-road routing with Illinois danger zone coordinates, risk scores, and peak crash hours to warn drivers earlier.
-  </div>
-</section>
-
-<section>
-  <h2 class="section-title">Our Mission</h2>
-
-  <p class="description">
-    Our goal is to help communities identify potential
-    wildlife danger zones earlier, improve road safety,
-    and protect biodiversity through smarter,
-    data-driven decisions.
-  </p>
-</section>
+    <div class="page-footer-nav">
+      <button type="button" class="button secondary" data-go-page="map-section">← Back: Live Map</button>
+      <button type="button" class="button" data-go-page="home">Return to Home ↑</button>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <p>⚡ STORM IDEA | OPERATION DANGER ZONE</p>
+  <p>⚡ TEAM 31398 — POWERSURGE STORM | OPERATION DANGER ZONE (INNOVATION PROJECT 2026–2027)</p>
   <p style="margin-top:8px">Protecting Wildlife. Improving Safety. Inspiring Innovation.</p>
-  <p style="margin-top:12px">Danger Zones Dataset | © OpenStreetMap contributors &amp; OSRM</p>
+  <p style="margin-top:12px">IDOT &amp; State Farm / Washington Post Crash Context • Forest Preserves of Cook County • © OpenStreetMap contributors &amp; OSRM</p>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -916,12 +1215,54 @@ footer {
 </script>
 
 <script>
+const PAGE_IDS = ['home', 'problem', 'solution', 'map-section', 'impact'];
+const pageElements = PAGE_IDS.map(id => document.getElementById(id)).filter(Boolean);
+const navLinks = Array.from(document.querySelectorAll('#main-nav a'));
+
 const map = L.map('map').setView([40.0, -89.0], 6);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; OpenStreetMap contributors',
   maxZoom: 18
 }).addTo(map);
+
+function showPage(targetId, updateHash = true) {
+  const validId = PAGE_IDS.includes(targetId) ? targetId : 'home';
+
+  pageElements.forEach(el => {
+    el.classList.toggle('active-page', el.id === validId);
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('data-page') === validId);
+  });
+
+  if (updateHash && window.location.hash !== `#${validId}`) {
+    history.replaceState(null, '', `#${validId}`);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (validId === 'map-section') {
+    setTimeout(() => map.invalidateSize(), 60);
+    setTimeout(() => map.invalidateSize(), 260);
+  }
+}
+
+document.addEventListener('click', e => {
+  const pageTrigger = e.target.closest('[data-page], [data-go-page]');
+  if (!pageTrigger) return;
+  const dest = pageTrigger.getAttribute('data-page') || pageTrigger.getAttribute('data-go-page');
+  if (dest) {
+    e.preventDefault();
+    showPage(dest, true);
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  const hashId = (window.location.hash || '#home').replace(/^#/, '');
+  showPage(hashId, false);
+});
 
 const statusEl = document.getElementById('status');
 const alertBox = document.getElementById('alert-box');
@@ -947,9 +1288,9 @@ const cluster = L.markerClusterGroup({
 
 const radiusLayer = L.layerGroup().addTo(map);
 const routeTrail = L.polyline([], {
-  color: '#00bfff',
+  color: '#4ade80',
   weight: 5,
-  opacity: 0.92,
+  opacity: 0.94,
   dashArray: '8, 6'
 }).addTo(map);
 
@@ -964,7 +1305,7 @@ let lastSpokenKey = '';
 let lastPosition = null;
 let audioCtx = null;
 let alertsFiredCount = 0;
-let activeTestType = null; // 'positive' | 'negative' | null
+let activeTestType = null;
 
 function updateAlertsCounter() {
   simAlertsEl.textContent = `Alerts Fired: ${alertsFiredCount}`;
@@ -1068,9 +1409,9 @@ function fmt(number) {
 
 function getRiskTier(score) {
   const val = Number(score) || 0;
-  if (val >= 20) return { tier: 'high', label: 'High Risk', color: '#ff4545' };
-  if (val >= 12) return { tier: 'elevated', label: 'Elevated Risk', color: '#ffca28' };
-  return { tier: 'moderate', label: 'Moderate Risk', color: '#32d583' };
+  if (val >= 20) return { tier: 'high', label: 'High Risk', color: '#ff3b30' };
+  if (val >= 12) return { tier: 'elevated', label: 'Elevated Risk', color: '#ffd147' };
+  return { tier: 'moderate', label: 'Moderate Risk', color: '#4ade80' };
 }
 
 function formatHours(hours) {
@@ -1089,7 +1430,6 @@ function milesBetween(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-// Fetch real road geometry via OSRM, with straight-line fallback if offline/unreachable
 async function fetchRoadPath(startLat, startLon, endLat, endLon, steps = 40) {
   const url =
     `https://router.project-osrm.org/route/v1/driving/` +
@@ -1191,8 +1531,8 @@ function evaluateDriverPosition(lat, lon, locationLabel, timeStr, zoomToSpot = t
   } else {
     driverMarker = L.circleMarker([lat, lon], {
       radius: 9,
-      color: '#ffffff',
-      fillColor: '#00bfff',
+      color: '#4ade80',
+      fillColor: '#ff770d',
       fillOpacity: 1,
       weight: 3
     }).addTo(map);
@@ -1212,7 +1552,7 @@ function evaluateDriverPosition(lat, lon, locationLabel, timeStr, zoomToSpot = t
     alertText.innerHTML =
       `<strong>🚨 HIGH-RISK WILDLIFE ALERT:</strong> Danger zone active on <strong>${closest.primary_road}</strong> (Zone #${closest.zone_id}, ${minDist.toFixed(2)} mi away) at <strong>${formattedTime}</strong>.`;
     speakAlert(
-      `Wildlife danger zone ahead on ${closest.primary_road}. Slow down and watch for deer.`,
+      `Wildlife crash alert on ${closest.primary_road}. Slow down and watch for deer.`,
       true,
       `${closest.zone_id}-peak-${hour}`
     );
@@ -1283,7 +1623,6 @@ function setNowTime() {
   }
 }
 
-// Find a guaranteed safe corridor > 3.2 miles away from all loaded danger zones
 function findSafeCorridorNear(target) {
   const candidateOffsets = [
     [-0.045, 0.065],
@@ -1353,7 +1692,7 @@ async function startTestDrive(mode) {
   let startLat, startLon, endLat, endLon, routeLabel;
 
   if (mode === 'positive') {
-    routeTrail.setStyle({ color: '#ff4545' });
+    routeTrail.setStyle({ color: '#ff3b30' });
     startLat = Number(target.lat) - 0.024;
     startLon = Number(target.lon) - 0.024 * 0.85;
     endLat = Number(target.lat) + 0.024;
@@ -1365,7 +1704,7 @@ async function startTestDrive(mode) {
       <span class="pill pos-badge" id="test-result-pill">Routing...</span>
     `;
   } else {
-    routeTrail.setStyle({ color: '#32d583' });
+    routeTrail.setStyle({ color: '#4ade80' });
     const safeCorridor = findSafeCorridorNear(target);
     startLat = safeCorridor.startLat;
     startLon = safeCorridor.startLon;
@@ -1495,7 +1834,7 @@ function draw(zones) {
 
     const marker = L.circleMarker([lat, lon], {
       radius: 6,
-      color: '#071426',
+      color: '#071710',
       fillColor: risk.color,
       fillOpacity: 0.9,
       weight: 1.5
@@ -1529,9 +1868,9 @@ function draw(zones) {
       blur: 18,
       maxZoom: 10,
       gradient: {
-        0.2: '#32d583',
-        0.55: '#ffca28',
-        1: '#ff4545'
+        0.2: '#4ade80',
+        0.55: '#ffd147',
+        1: '#ff3b30'
       }
     });
 
@@ -1724,7 +2063,8 @@ document.getElementById('reset').addEventListener('click', () => {
   applyFilters();
 });
 
-setTimeout(() => map.invalidateSize(), 100);
+const initialPage = (window.location.hash || '#home').replace(/^#/, '');
+showPage(initialPage, false);
 loadZoneData();
 </script>
 
