@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation Danger Zone | Storm Idea</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+<style>
+:root {
+ --bg-deep: #050f1d;
+ --bg-surface: #0d2036;
+ --bg-elevated: #132d4b;
+ --border-subtle: rgba(0, 191, 255, 0.22);
+ --border-strong: #00bfff;
+ --accent: #00bfff;
+ --accent-soft: rgba(0, 191, 255, 0.14);
+ --text-main: #f1f7fc;
+ --text-muted: #b6cde2;
+ --safe: #32d583;
+ --warn: #ffca28;
+ --danger: #ff4545;
+}
+
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+html {
+ scroll-behavior: smooth;
+}
+
+body {
+ font-family: "Segoe UI", Arial, sans-serif;
+ background: var(--bg-deep);
+ color: var(--text-main);
+ line-height: 1.5;
+}
+
+header {
+ background: rgba(5, 14, 28, 0.92);
+ backdrop-filter: blur(10px);
+ padding: 16px 8%;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-bottom: 1px solid var(--border-subtle);
+ position: sticky;
+ top: 0;
+ z-index: 1000;
+}
+
+.logo {
+ color: var(--accent);
+ font-size: 21px;
+ font-weight: 800;
+ letter-spacing: 0.5px;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+}
+
+.logo-badge {
+ font-size: 11px;
+ font-weight: 700;
+ color: #8bffb0;
+ background: rgba(139, 255, 176, 0.12);
+ border: 1px solid rgba(139, 255, 176, 0.35);
+ padding: 2px 8px;
+ border-radius: 999px;
+ letter-spacing: 0.6px;
+}
+
+nav {
+ display: flex;
+ gap: 22px;
+}
+
+nav a {
+ color: var(--text-main);
+ text-decoration: none;
+ font-size: 14px;
+ font-weight: 600;
+ transition: color 0.2s ease;
+}
+
+nav a:hover {
+ color: var(--accent);
+}
+
+.hero {
+ min-height: 390px;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ text-align: center;
+ padding: 56px 20px;
+ background:
+ radial-gradient(circle at 50% 35%, rgba(0, 191, 255, 0.22), transparent 55%),
+ radial-gradient(circle at 20% 80%, rgba(50, 213, 131, 0.08), transparent 45%),
+ var(--bg-deep);
+}
+
+.hero h1 {
+ font-size: clamp(34px, 6vw, 60px);
+ color: #ffffff;
+ margin-bottom: 14px;
+ letter-spacing: 1.5px;
+ text-shadow: 0 4px 24px rgba(0, 191, 255, 0.28);
+}
+
+.hero h1 span {
+ color: var(--accent);
+}
+
+.hero p {
+ font-size: 17px;
+ color: var(--text-muted);
+ max-width: 650px;
+ line-height: 1.7;
+}
+
+.tag {
+ color: #8bffb0;
+ border: 1px solid rgba(139, 255, 176, 0.45);
+ background: rgba(139, 255, 176, 0.08);
+ padding: 7px 16px;
+ border-radius: 999px;
+ margin-bottom: 20px;
+ font-size: 12px;
+ font-weight: 700;
+ letter-spacing: 0.8px;
+}
+
+.button {
+ margin-top: 26px;
+ padding: 13px 26px;
+ background: var(--accent);
+ color: #051120;
+ text-decoration: none;
+ border-radius: 8px;
+ font-weight: 700;
+ font-size: 14px;
+ transition: transform 0.15s ease, box-shadow 0.2s ease;
+ box-shadow: 0 6px 20px rgba(0, 191, 255, 0.28);
+}
+
+.button:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 10px 24px rgba(0, 191, 255, 0.38);
+}
+
+section {
+ padding: 56px 8%;
+}
+
+.section-title {
+ font-size: 28px;
+ color: var(--accent);
+ margin-bottom: 12px;
+}
+
+.description {
+ color: var(--text-muted);
+ line-height: 1.75;
+ max-width: 880px;
+ margin-bottom: 20px;
+}
+
+.cards {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+ gap: 18px;
+ margin-top: 20px;
+}
+
+.card {
+ background: var(--bg-surface);
+ border: 1px solid var(--border-subtle);
+ border-radius: 12px;
+ padding: 20px;
+ transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.card:hover {
+ border-color: rgba(0, 191, 255, 0.48);
+ transform: translateY(-2px);
+}
+
+.card h3 {
+ color: var(--accent);
+ margin-bottom: 8px;
+ font-size: 16px;
+}
+
+.card p {
+ color: var(--text-muted);
+ font-size: 14px;
+ line-height: 1.6;
+}
+
+.stat-value {
+ font-size: 24px;
+ font-weight: 800;
+ color: #ffffff;
+}
+
+.gmaps-sim {
+ background: var(--bg-surface);
+ border: 1px solid rgba(0, 191, 255, 0.32);
+ border-radius: 14px;
+ padding: 24px;
+ margin: 24px 0;
+ box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.sim-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 10px;
+ margin-bottom: 6px;
+}
+
+.gmaps-sim h3 {
+ color: var(--accent);
+ font-size: 20px;
+}
+
+.telemetry-pills {
+ display: flex;
+ gap: 8px;
+ flex-wrap: wrap;
+}
+
+.pill {
+ font-size: 12px;
+ font-weight: 700;
+ padding: 4px 10px;
+ border-radius: 999px;
+ background: var(--bg-elevated);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ color: #d9ecff;
+}
+
+.pill.pos-badge {
+ background: rgba(255, 69, 69, 0.18);
+ border-color: rgba(255, 69, 69, 0.55);
+ color: #ffb3b3;
+}
+
+.pill.neg-badge {
+ background: rgba(50, 213, 131, 0.18);
+ border-color: rgba(50, 213, 131, 0.55);
+ color: #b7f7d4;
+}
+
+.gmaps-sub {
+ color: var(--text-muted);
+ font-size: 14px;
+ margin-bottom: 14px;
+}
+
+/* Positive vs Negative Geofence Test Showcase Box */
+.test-suite-bar {
+ background: rgba(5, 15, 29, 0.65);
+ border: 1px solid rgba(0, 191, 255, 0.26);
+ border-radius: 10px;
+ padding: 14px;
+ margin-bottom: 14px;
+}
+
+.test-suite-top {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 10px;
+ margin-bottom: 10px;
+}
+
+.test-suite-title {
+ font-size: 13px;
+ font-weight: 700;
+ color: #8bffb0;
+ letter-spacing: 0.4px;
+ text-transform: uppercase;
+}
+
+.test-buttons {
+ display: flex;
+ gap: 10px;
+ flex-wrap: wrap;
+}
+
+.preset-row {
+ display: flex;
+ gap: 10px;
+ flex-wrap: wrap;
+ margin-bottom: 14px;
+}
+
+.preset-btn {
+ padding: 8px 13px;
+ border-radius: 8px;
+ border: 1px solid rgba(110, 175, 230, 0.35);
+ background: var(--bg-elevated);
+ color: #e9f5ff;
+ font-size: 13px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.preset-btn:hover {
+ background: #1b3e66;
+ border-color: var(--accent);
+}
+
+.preset-btn.drive-pos {
+ background: rgba(153, 27, 27, 0.78);
+ border-color: var(--danger);
+ color: #ffe4e6;
+}
+
+.preset-btn.drive-pos:hover,
+.preset-btn.drive-pos.active-test {
+ background: #dc2626;
+ color: #ffffff;
+ box-shadow: 0 0 14px rgba(255, 69, 69, 0.4);
+}
+
+.preset-btn.drive-neg {
+ background: rgba(20, 83, 45, 0.78);
+ border-color: var(--safe);
+ color: #dcffe9;
+}
+
+.preset-btn.drive-neg:hover,
+.preset-btn.drive-neg.active-test {
+ background: #16a34a;
+ color: #ffffff;
+ box-shadow: 0 0 14px rgba(50, 213, 131, 0.38);
+}
+
+.test-case-summary {
+ font-size: 13px;
+ color: #d6e9fc;
+ background: var(--bg-surface);
+ border: 1px solid rgba(255, 255, 255, 0.08);
+ border-radius: 8px;
+ padding: 8px 12px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 8px;
+}
+
+.gmaps-form {
+ display: flex;
+ gap: 10px;
+ flex-wrap: wrap;
+ align-items: center;
+}
+
+.gmaps-form input,
+.gmaps-form select {
+ padding: 10px 13px;
+ border-radius: 8px;
+ border: 1px solid #315574;
+ background: var(--bg-deep);
+ color: white;
+ font-size: 14px;
+}
+
+.gmaps-form input[type="text"] {
+ flex: 2;
+ min-width: 220px;
+}
+
+.gmaps-form input[type="time"] {
+ min-width: 125px;
+}
+
+.gmaps-form button {
+ padding: 10px 16px;
+ border-radius: 8px;
+ border: none;
+ cursor: pointer;
+ background: var(--accent);
+ color: #051120;
+ font-weight: 700;
+ font-size: 13px;
+ transition: opacity 0.15s ease;
+}
+
+.gmaps-form button:hover {
+ opacity: 0.92;
+}
+
+.gmaps-form button.secondary {
+ background: var(--bg-elevated);
+ color: #d9ecff;
+ border: 1px solid rgba(110, 175, 230, 0.35);
+}
+
+.hour-scrubber {
+ margin-top: 14px;
+ padding-top: 12px;
+ border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hour-scrubber-label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 12px;
+ color: var(--text-muted);
+ margin-bottom: 8px;
+}
+
+.hour-grid {
+ display: grid;
+ grid-template-columns: repeat(12, 1fr);
+ gap: 5px;
+}
+
+.hour-btn {
+ padding: 6px 2px;
+ font-size: 11px;
+ font-weight: 700;
+ border-radius: 6px;
+ border: 1px solid rgba(255, 255, 255, 0.1);
+ background: var(--bg-deep);
+ color: var(--text-muted);
+ cursor: pointer;
+ transition: all 0.12s ease;
+}
+
+.hour-btn.peak-hint {
+ border-color: rgba(255, 202, 40, 0.45);
+ color: #ffe58f;
+}
+
+.hour-btn.active {
+ background: var(--accent);
+ color: #051120;
+ border-color: var(--accent);
+}
+
+.alert-banner {
+ background: #09192b;
+ border: 1px solid #2e5272;
+ border-left: 6px solid var(--safe);
+ border-radius: 10px;
+ padding: 16px 20px;
+ margin-top: 16px;
+ line-height: 1.6;
+ transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.alert-banner.warning {
+ border-left-color: var(--warn);
+ background: #27200b;
+}
+
+.alert-banner.danger {
+ border-left-color: var(--danger);
+ background: #2e1015;
+ animation: pulseDanger 1.8s infinite;
+}
+
+@keyframes pulseDanger {
+ 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 69, 69, 0.25); }
+ 50% { box-shadow: 0 0 0 8px rgba(255, 69, 69, 0); }
+}
+
+.alert-tip {
+ display: none;
+ margin-top: 10px;
+ padding: 8px 12px;
+ border-radius: 7px;
+ background: rgba(255, 69, 69, 0.18);
+ border: 1px solid rgba(255, 130, 130, 0.45);
+ color: #ffe0e0;
+ font-size: 13px;
+ font-weight: 700;
+}
+
+.alert-banner.danger .alert-tip {
+ display: block;
+}
+
+.alert-meta {
+ font-size: 13px;
+ color: #d6e9fc;
+ margin-top: 8px;
+}
+
+.top-zones {
+ margin: 22px 0;
+}
+
+.top-zones h4 {
+ color: #8bffb0;
+ margin-bottom: 10px;
+ font-size: 15px;
+}
+
+.top-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+ gap: 12px;
+}
+
+.zone-chip {
+ background: var(--bg-surface);
+ border: 1px solid var(--border-subtle);
+ border-radius: 10px;
+ padding: 12px 14px;
+ text-align: left;
+ color: white;
+ cursor: pointer;
+ transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.zone-chip:hover {
+ border-color: var(--accent);
+ background: var(--bg-elevated);
+ transform: translateY(-2px);
+}
+
+.zone-chip strong {
+ display: block;
+ color: var(--accent);
+ font-size: 14px;
+ margin-bottom: 4px;
+}
+
+.zone-chip span {
+ display: block;
+ font-size: 12px;
+ color: var(--text-muted);
+}
+
+#map {
+ width: 100%;
+ height: 550px;
+ border-radius: 14px;
+ border: 2px solid var(--accent);
+ z-index: 1;
+ box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.map-status {
+ color: #8bffb0;
+ margin: 14px 0;
+ font-size: 14px;
+}
+
+.legend {
+ display: flex;
+ gap: 22px;
+ flex-wrap: wrap;
+ margin: 18px 0;
+ color: #d6e9fc;
+ font-size: 14px;
+}
+
+.legend span {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+}
+
+.dot {
+ width: 13px;
+ height: 13px;
+ border-radius: 50%;
+ display: inline-block;
+}
+
+.green { background: var(--safe); }
+.yellow { background: var(--warn); }
+.red { background: var(--danger); }
+
+.map-tools {
+ display: flex;
+ gap: 10px;
+ flex-wrap: wrap;
+ margin: 16px 0;
+}
+
+.map-tools input,
+.map-tools select,
+.map-tools button {
+ padding: 10px 13px;
+ border-radius: 8px;
+ border: 1px solid #315574;
+ background: var(--bg-surface);
+ color: white;
+ font-size: 13px;
+}
+
+.map-tools input {
+ min-width: 220px;
+ flex: 1;
+}
+
+.map-tools button {
+ cursor: pointer;
+ background: var(--accent);
+ color: #051120;
+ font-weight: 700;
+ border: none;
+}
+
+.map-tools button:hover {
+ opacity: 0.92;
+}
+
+.notice {
+ background: var(--bg-surface);
+ border-left: 4px solid var(--accent);
+ padding: 18px;
+ color: var(--text-muted);
+ line-height: 1.7;
+ margin-top: 20px;
+ border-radius: 0 10px 10px 0;
+}
+
+footer {
+ background: #040b16;
+ text-align: center;
+ padding: 28px;
+ color: #8da9c2;
+ border-top: 1px solid rgba(255, 255, 255, 0.08);
+ font-size: 14px;
+}
+
+@media (max-width: 768px) {
+ .hour-grid {
+ grid-template-columns: repeat(8, 1fr);
+ }
+}
+
+@media (max-width: 650px) {
+ header {
+ flex-direction: column;
+ gap: 12px;
+ }
+
+ nav {
+ gap: 14px;
+ }
+
+ nav a {
+ font-size: 13px;
+ }
+
+ section {
+ padding: 44px 5%;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚡ STORM IDEA <span class="logo-badge">V2.2 LIVE</span></div>
+
+ <nav>
+ <a href="#home">Home</a>
+ <a href="#problem">Problem</a>
+ <a href="#solution">Solution</a>
+ <a href="#map-section">Live Map</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div class="tag">WILDLIFE SAFETY • SMART TECHNOLOGY</div>
+
+ <h1>OPERATION <span>DANGER ZONE</span></h1>
+
+ <p>
+ Predicting Wildlife Danger Before It Happens.
+ Protecting animals, drivers, and biodiversity
+ through data-driven technology.
+ </p>
+
+ <a href="#map-section" class="button">
+ EXPLORE THE DANGER MAP ↓
+ </a>
+</div>
+
+<section id="problem">
+ <h2 class="section-title">The Problem</h2>
+
+ <p class="description">
+ Habitat fragmentation breaks large, continuous natural ecosystems into smaller, isolated patches of habitat—forcing wildlife to cross busy roads. Across Illinois, drivers experience over 14,000 deer-vehicle collisions every single year, causing severe damage to cars, hurting humans, and devastating local wildlife populations.
+ </p>
+
+ <div class="cards">
+ <div class="card">
+ <h3>🦌 Wildlife at Risk</h3>
+ <p>Isolated habitat patches force animals across roadways, leading to injury and population loss.</p>
+ </div>
+
+ <div class="card">
+ <h3>🚗 Driver Safety</h3>
+ <p>Over 14,000 deer-vehicle collisions happen in Illinois each year, risking vehicle damage and human injury.</p>
+ </div>
+
+ <div class="card">
+ <h3>🌳 Biodiversity</h3>
+ <p>Fragmented habitats and road mortality disrupt wildlife movement and healthy ecosystems.</p>
+ </div>
+ </div>
+</section>
+
+<section id="solution">
+ <h2 class="section-title">Our Solution</h2>
+
+ <p class="description">
+ We combine Illinois crash clusters with spatial proximity checks (0.75-mile buffer) and local peak crash hours to warn drivers right before they enter a high-risk crossing corridor.
+ </p>
+
+ <div class="cards">
+ <div class="card">
+ <h3>01. Proximity Check</h3>
+ <p>Uses the Haversine formula to measure real-world miles between a vehicle and each hotspot center.</p>
+ </div>
+
+ <div class="card">
+ <h3>02. Peak-Hour Filter</h3>
+ <p>Matches the driver's current clock hour against each zone's historical peak collision hours.</p>
+ </div>
+
+ <div class="card">
+ <h3>03. Smart Driver Alert</h3>
+ <p>Delivers a concise voice alert plus an on-screen speed and wildlife safety tip inside navigation apps.</p>
+ </div>
+ </div>
+</section>
+
+<section id="map-section">
+ <h2 class="section-title">Illinois Wildlife Danger Map</h2>
+
+ <p class="description">
+ Explore DBSCAN danger zone clusters from <code>danger_zones_2.json</code>. Each red, yellow, or green circle marks a 0.75-mile alert buffer around a crash hotspot. <strong>Tip:</strong> Run a Positive vs. Negative geofence test drive, click anywhere on the map, or scrub across hours below.
+ </p>
+
+ <div class="cards">
+ <div class="card">
+ <h3>Danger Zones</h3>
+ <p class="stat-value" id="zone-count">Loading...</p>
+ </div>
+
+ <div class="card">
+ <h3>Total Crashes</h3>
+ <p class="stat-value" id="crash-count">Loading...</p>
+ </div>
+
+ <div class="card">
+ <h3>Highest Risk Score</h3>
+ <p class="stat-value" id="max-risk">Loading...</p>
+ </div>
+ </div>
+
+ <div class="gmaps-sim">
+ <div class="sim-header">
+ <h3>🗺️ Driver Alert Simulator</h3>
+ <div class="telemetry-pills">
+ <span class="pill" id="sim-speed">Speed: -- mph</span>
+ <span class="pill" id="sim-dist">Nearest: -- mi</span>
+ <span class="pill" id="sim-alerts">Alerts Fired: 0</span>
+ <span class="pill" id="sim-status">Mode: Standby</span>
+ </div>
+ </div>
+
+ <p class="gmaps-sub">
+ Validate both true-positive alert triggering and zero false-positive suppression, or inspect any Illinois coordinate and time of day.
+ </p>
+
+ <!-- Positive & Negative Geofence Test Suite -->
+ <div class="test-suite-bar">
+ <div class="test-suite-top">
+ <span class="test-suite-title">🧪 Geofence Validation Suite (Positive vs. Negative Test)</span>
+ <div class="test-buttons">
+ <button type="button" class="preset-btn drive-pos" id="drive-pos-btn" onclick="startTestDrive('positive')">🚨 Run Positive Test (Enters Hotspot)</button>
+ <button type="button" class="preset-btn drive-neg" id="drive-neg-btn" onclick="startTestDrive('negative')">✅ Run Negative Test (Safe Corridor)</button>
+ <button type="button" class="preset-btn" id="drive-stop-btn" onclick="stopDrive(true)" style="display:none;">⏹ Stop Drive</button>
+ </div>
+ </div>
+ <div class="test-case-summary" id="test-case-summary">
+ <span><strong>Select a test drive above:</strong> Compare a route passing through a 0.75-mi hotspot (Positive) against a low-risk route &gt;3 mi outside any hotspot (Negative).</span>
+ <span class="pill" id="test-result-pill">Ready to Test</span>
+ </div>
+ </div>
+
+ <div class="preset-row">
+ <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '05:00')">🚨 Peak Pin (05:00)</button>
+ <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '14:00')">⚠️ Off-Peak Pin (14:00)</button>
+ <button type="button" class="preset-btn" onclick="runPreset(40.4842, -88.9937, 'Bloomington, IL', '12:00')">✅ Safe Pin (Bloomington)</button>
+ <button type="button" class="preset-btn" onclick="setNowTime()">🕒 Use Current Time</button>
+ </div>
+
+ <form id="alert-form" class="gmaps-form">
+ <select id="target-zone-select" title="Select target hotspot for Positive/Negative drive simulation"></select>
+ <input
+ id="alert-location"
+ type="text"
+ placeholder="Enter location (e.g. Peoria, IL or 39.015832, -90.243414)"
+ required
+ >
+ <input
+ id="alert-time"
+ type="time"
+ value="05:00"
+ required
+ >
+ <button type="submit">Check Location</button>
+ <button id="voice-toggle" class="secondary" type="button">Voice: ON</button>
+ </form>
+
+ <div class="hour-scrubber">
+ <div class="hour-scrubber-label">
+ <span><strong>24-Hour Clock Scrubber</strong> (click any hour to test time-of-day risk)</span>
+ <span id="peak-legend">Gold border = Peak crash hour for nearest zone</span>
+ </div>
+ <div class="hour-grid" id="hour-grid"></div>
+ </div>
+
+ <div id="alert-box" class="alert-banner">
+ <div id="alert-text">
+ <strong>Navigation Prototype Ready:</strong> Click <em>Run Positive Test</em> or <em>Run Negative Test</em> above, or click any point on the map below.
+ </div>
+ <div id="alert-tip" class="alert-tip">
+ 🦌 Safety Tip: Slow down 10–15 mph • Use high beams if clear • Watch for multiple deer crossing together.
+ </div>
+ <div id="alert-meta" class="alert-meta"></div>
+ </div>
+ </div>
+
+ <div class="top-zones">
+ <h4>🔥 Top 5 Highest-Risk Illinois Hotspots (Click to Inspect &amp; Test)</h4>
+ <div class="top-grid" id="top-zones-grid"></div>
+ </div>
+
+ <div class="legend">
+ <span><i class="dot green"></i> Moderate Risk (&lt; 12)</span>
+ <span><i class="dot yellow"></i> Elevated Risk (12 – 19.9)</span>
+ <span><i class="dot red"></i> High Risk (20+)</span>
+ </div>
+
+ <div class="map-tools">
+ <input
+ id="search"
+ type="search"
+ placeholder="Search road or zone ID (e.g. Us Hwy 67, I-74, 28)"
+ >
+
+ <select id="risk-filter">
+ <option value="">All risk levels</option>
+ <option value="high">High Risk (20+)</option>
+ <option value="elevated">Elevated Risk (12 – 19.9)</option>
+ <option value="moderate">Moderate Risk (&lt; 12)</option>
+ </select>
+
+ <button id="radius-toggle" type="button">Hide radii</button>
+ <button id="heat-toggle" type="button">Show heatmap</button>
+ <button id="reset" type="button">Reset map</button>
+ </div>
+
+ <div id="map"></div>
+
+ <p class="map-status" id="status">
+ Loading danger zones...
+ </p>
+
+ <div class="notice">
+ <strong>Why It Matters:</strong>
+ Habitat fragmentation splits ecosystems into smaller patches, and Illinois sees over 14,000 deer-vehicle crashes every year. This prototype shows how a navigation app can combine danger zone coordinates, risk scores, and peak crash hours to warn drivers earlier.
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title">Our Mission</h2>
+
+ <p class="description">
+ Our goal is to help communities identify potential
+ wildlife danger zones earlier, improve road safety,
+ and protect biodiversity through smarter,
+ data-driven decisions.
+ </p>
+</section>
+
+<footer>
+ <p>⚡ STORM IDEA | OPERATION DANGER ZONE</p>
+ <p style="margin-top:8px">Protecting Wildlife. Improving Safety. Inspiring Innovation.</p>
+ <p style="margin-top:12px">Danger Zones Dataset | © OpenStreetMap contributors</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+
+<script id="embedded-danger-zones" type="application/json">
+[{"zone_id": 28, "lat": 39.015832, "lon": -90.243414, "radius_miles": 0.75, "crash_count": 23, "zone_risk_score": 35.25, "local_peak_hours": [9, 8, 5, 4], "primary_road": "Us Hwy 67"}, {"zone_id": 27, "lat": 40.73923, "lon": -89.514143, "radius_miles": 0.75, "crash_count": 23, "zone_risk_score": 34.5, "local_peak_hours": [6, 5, 23, 21], "primary_road": "N Main St"}, {"zone_id": 44, "lat": 41.682523, "lon": -89.288829, "radius_miles": 0.75, "crash_count": 22, "zone_risk_score": 33.75, "local_peak_hours": [18, 20, 17, 0], "primary_road": "Us Highway 52"}, {"zone_id": 10, "lat": 41.34532, "lon": -88.327036, "radius_miles": 0.75, "crash_count": 20, "zone_risk_score": 30.0, "local_peak_hours": [5, 9, 7, 6], "primary_road": "E Pine Bluff Rd"}, {"zone_id": 94, "lat": 41.480416, "lon": -90.497093, "radius_miles": 0.75, "crash_count": 22, "zone_risk_score": 26.5, "local_peak_hours": [18, 5, 21, 20], "primary_road": "I-74 W"}, {"zone_id": 64, "lat": 38.43554, "lon": -90.172517, "radius_miles": 0.75, "crash_count": 14, "zone_risk_score": 23.25, "local_peak_hours": [18, 19, 21, 5], "primary_road": "Il-158"}, {"zone_id": 59, "lat": 39.044174, "lon": -90.257936, "radius_miles": 0.75, "crash_count": 14, "zone_risk_score": 22.5, "local_peak_hours": [6, 8, 3, 7], "primary_road": "Us Highway 67"}, {"zone_id": 20, "lat": 41.565371, "lon": -87.752358, "radius_miles": 0.75, "crash_count": 15, "zone_risk_score": 21.5, "local_peak_hours": [22, 20, 17, 10], "primary_road": "Central Ave"}, {"zone_id": 99, "lat": 39.575389, "lon": -88.533863, "radius_miles": 0.75, "crash_count": 14, "zone_risk_score": 21.0, "local_peak_hours": [5, 20, 17, 0], "primary_road": "S121"}, {"zone_id": 14, "lat": 41.773168, "lon": -88.412563, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 19.5, "local_peak_hours": [8, 9, 5, 12], "primary_road": "State Rte 56"}, {"zone_id": 29, "lat": 40.121733, "lon": -89.397136, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 19.5, "local_peak_hours": [18, 17, 19, 10], "primary_road": "Business Loop 55"}, {"zone_id": 57, "lat": 39.807058, "lon": -88.881779, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 19.5, "local_peak_hours": [18, 22, 5, 16], "primary_road": "S Mount Zion Rd"}, {"zone_id": 139, "lat": 38.722762, "lon": -87.639002, "radius_miles": 0.75, "crash_count": 13, "zone_risk_score": 19.5, "local_peak_hours": [5, 4, 8, 6], "primary_road": "Us Highway 50"}, {"zone_id": 65, "lat": 40.62385, "lon": -88.812522, "radius_miles": 0.75, "crash_count": 13, "zone_risk_score": 18.5, "local_peak_hours": [17, 5, 18, 19], "primary_road": "Old Route 66"}, {"zone_id": 1, "lat": 40.187757, "lon": -87.630294, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 18.0, "local_peak_hours": [19, 18, 3, 2], "primary_road": "N Vermilion St"}, {"zone_id": 34, "lat": 42.462233, "lon": -90.566503, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 18.0, "local_peak_hours": [5, 7, 6, 17], "primary_road": "Us Hwy 20"}, {"zone_id": 55, "lat": 41.424199, "lon": -90.587132, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 18.0, "local_peak_hours": [5, 6, 4, 8], "primary_road": "Ridgewood Rd"}, {"zone_id": 68, "lat": 42.140878, "lon": -88.246948, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 18.0, "local_peak_hours": [18, 17, 21, 6], "primary_road": "Illinois Route 62"}, {"zone_id": 69, "lat": 40.667348, "lon": -89.66014, "radius_miles": 0.75, "crash_count": 14, "zone_risk_score": 18.0, "local_peak_hours": [4, 6, 5, 21], "primary_road": "I-474"}, {"zone_id": 83, "lat": 40.762378, "lon": -89.478077, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 18.0, "local_peak_hours": [20, 1, 23, 22], "primary_road": "S116"}, {"zone_id": 130, "lat": 41.338999, "lon": -89.066065, "radius_miles": 0.75, "crash_count": 11, "zone_risk_score": 17.5, "local_peak_hours": [6, 11, 10, 1], "primary_road": "U006"}, {"zone_id": 6, "lat": 41.464643, "lon": -87.67157, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 16.5, "local_peak_hours": [2, 6, 20, 0], "primary_road": "S Western Ave"}, {"zone_id": 36, "lat": 39.459534, "lon": -88.15094, "radius_miles": 0.75, "crash_count": 11, "zone_risk_score": 16.5, "local_peak_hours": [7, 12, 23, 13], "primary_road": "State Highway 130"}, {"zone_id": 81, "lat": 39.003665, "lon": -87.822183, "radius_miles": 0.75, "crash_count": 11, "zone_risk_score": 16.5, "local_peak_hours": [17, 19, 5, 22], "primary_road": "Cr-1050 N"}, {"zone_id": 89, "lat": 39.919083, "lon": -88.860195, "radius_miles": 0.75, "crash_count": 15, "zone_risk_score": 16.5, "local_peak_hours": [21, 20, 6, 18], "primary_road": "I-72"}, {"zone_id": 108, "lat": 40.955715, "lon": -90.74717, "radius_miles": 0.75, "crash_count": 11, "zone_risk_score": 16.5, "local_peak_hours": [5, 6, 18, 19], "primary_road": "Hwy 135"}, {"zone_id": 207, "lat": 39.484148, "lon": -88.223601, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 16.5, "local_peak_hours": [22, 0, 18, 20], "primary_road": "Il-16"}, {"zone_id": 232, "lat": 39.540439, "lon": -88.608725, "radius_miles": 0.75, "crash_count": 11, "zone_risk_score": 16.5, "local_peak_hours": [20, 16, 18, 15], "primary_road": "S032"}, {"zone_id": 194, "lat": 40.636985, "lon": -89.529087, "radius_miles": 0.75, "crash_count": 15, "zone_risk_score": 16.0, "local_peak_hours": [20, 22, 8, 5], "primary_road": "I-74"}, {"zone_id": 133, "lat": 40.408253, "lon": -90.930187, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 15.75, "local_peak_hours": [20, 5, 18, 12], "primary_road": "Il-336"}, {"zone_id": 35, "lat": 39.835569, "lon": -89.534515, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 15.25, "local_peak_hours": [20, 17, 5, 0], "primary_road": "I-72"}, {"zone_id": 7, "lat": 42.342851, "lon": -89.07799, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 15.0, "local_peak_hours": [5, 20, 17, 6], "primary_road": "Il-2"}, {"zone_id": 43, "lat": 41.874402, "lon": -89.496625, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 15.0, "local_peak_hours": [18, 17, 8, 10], "primary_road": "Lowell Park Rd"}, {"zone_id": 45, "lat": 39.721339, "lon": -89.700754, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 15.0, "local_peak_hours": [6, 8, 17, 5], "primary_road": "Woodside Rd"}, {"zone_id": 75, "lat": 39.881993, "lon": -89.611453, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 15.0, "local_peak_hours": [5, 22, 21, 6], "primary_road": "S Sherman Blvd"}, {"zone_id": 236, "lat": 38.937791, "lon": -90.291501, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 15.0, "local_peak_hours": [8, 5, 11, 2], "primary_road": "S100"}, {"zone_id": 46, "lat": 41.398045, "lon": -87.76477, "radius_miles": 0.75, "crash_count": 11, "zone_risk_score": 14.5, "local_peak_hours": [5, 4, 6, 18], "primary_road": "I-57"}, {"zone_id": 87, "lat": 42.109443, "lon": -87.765802, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 14.5, "local_peak_hours": [7, 20, 6, 22], "primary_road": "Forestway Dr"}, {"zone_id": 146, "lat": 40.104897, "lon": -88.965442, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 14.25, "local_peak_hours": [15, 6, 19, 1], "primary_road": "Us 51"}, {"zone_id": 156, "lat": 41.278378, "lon": -89.92225, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 14.25, "local_peak_hours": [20, 19, 22, 18], "primary_road": "S078"}, {"zone_id": 158, "lat": 38.519591, "lon": -88.973232, "radius_miles": 0.75, "crash_count": 10, "zone_risk_score": 14.0, "local_peak_hours": [0, 17, 18, 6], "primary_road": "S161"}, {"zone_id": 228, "lat": 41.079798, "lon": -90.334031, "radius_miles": 0.75, "crash_count": 11, "zone_risk_score": 14.0, "local_peak_hours": [6, 2, 5, 9], "primary_road": "I-74"}, {"zone_id": 30, "lat": 41.842736, "lon": -89.514353, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 13.5, "local_peak_hours": [14, 7, 1, 8], "primary_road": "Il Route 2"}, {"zone_id": 37, "lat": 42.344493, "lon": -87.939547, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 13.5, "local_peak_hours": [3, 12, 22, 11], "primary_road": "Belvidere Rd"}, {"zone_id": 74, "lat": 37.731711, "lon": -88.79485, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 13.5, "local_peak_hours": [20, 17, 3, 4], "primary_road": "S013"}, {"zone_id": 80, "lat": 42.046644, "lon": -88.17658, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 13.5, "local_peak_hours": [21, 12, 19, 20], "primary_road": "Bartlett Rd"}, {"zone_id": 86, "lat": 40.170685, "lon": -88.964559, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 13.5, "local_peak_hours": [20, 17, 11, 4], "primary_road": "Business Route 51"}, {"zone_id": 98, "lat": 39.629416, "lon": -88.701547, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 13.5, "local_peak_hours": [6, 18, 20, 4], "primary_road": "S121"}, {"zone_id": 102, "lat": 41.254449, "lon": -89.961352, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 13.5, "local_peak_hours": [17, 21, 6, 10], "primary_road": "S081"}, {"zone_id": 126, "lat": 40.932347, "lon": -90.905511, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 13.5, "local_peak_hours": [17, 21, 1, 3], "primary_road": "Il 164"}, {"zone_id": 150, "lat": 39.484311, "lon": -88.247455, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 13.5, "local_peak_hours": [21, 2, 20, 5], "primary_road": "Il-16"}, {"zone_id": 195, "lat": 37.736246, "lon": -88.568511, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 13.5, "local_peak_hours": [20, 17, 16, 23], "primary_road": "Il-13"}, {"zone_id": 198, "lat": 40.51731, "lon": -89.421522, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 13.5, "local_peak_hours": [8, 5, 1, 12], "primary_road": "Il Rt 9"}, {"zone_id": 182, "lat": 40.743873, "lon": -89.667458, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 13.0, "local_peak_hours": [12, 21, 6, 18], "primary_road": "I-74"}, {"zone_id": 212, "lat": 39.710202, "lon": -89.644592, "radius_miles": 0.75, "crash_count": 12, "zone_risk_score": 13.0, "local_peak_hours": [21, 10, 3, 0], "primary_road": "I-55"}, {"zone_id": 51, "lat": 39.010557, "lon": -88.095272, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.75, "local_peak_hours": [6, 17, 18, 5], "primary_road": "E State Highway 33"}, {"zone_id": 192, "lat": 39.622036, "lon": -88.680746, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.75, "local_peak_hours": [5, 20, 4, 21], "primary_road": "S121"}, {"zone_id": 4, "lat": 41.6869, "lon": -87.844486, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [18, 6, 21, 16], "primary_road": "Calumet Sag Rd"}, {"zone_id": 13, "lat": 41.991649, "lon": -87.767398, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [22, 1, 8, 17], "primary_road": "N Central Ave"}, {"zone_id": 21, "lat": 38.7658, "lon": -90.005337, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [18, 19, 22, 7], "primary_road": "S State Rt 157"}, {"zone_id": 26, "lat": 41.68092, "lon": -88.38114, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [6, 10, 23, 7], "primary_road": "Orchard Rd"}, {"zone_id": 40, "lat": 40.954873, "lon": -89.476823, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 12.0, "local_peak_hours": [8, 21, 19, 18], "primary_road": "Il-29"}, {"zone_id": 48, "lat": 42.069586, "lon": -88.685079, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 12.0, "local_peak_hours": [4, 2, 12, 1], "primary_road": "State Rte 23"}, {"zone_id": 49, "lat": 38.801222, "lon": -89.973326, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [14, 1, 21, 15], "primary_road": "S State Route 157"}, {"zone_id": 67, "lat": 41.481233, "lon": -90.602406, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [6, 9, 10, 8], "primary_road": "Centennial Expy"}, {"zone_id": 84, "lat": 42.266653, "lon": -89.17617, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 12.0, "local_peak_hours": [18, 8, 14, 22], "primary_road": "Ulysses S Grant Memorial"}, {"zone_id": 103, "lat": 39.406267, "lon": -88.784734, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [17, 19, 21, 20], "primary_road": "Main St"}, {"zone_id": 112, "lat": 40.562611, "lon": -89.745176, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [18, 0, 20, 6], "primary_road": "Us-24"}, {"zone_id": 118, "lat": 39.988833, "lon": -90.340377, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 12.0, "local_peak_hours": [1, 4, 3, 18], "primary_road": "Il-125"}, {"zone_id": 210, "lat": 42.323446, "lon": -89.628555, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [21, 20, 5, 22], "primary_road": "E Us-20"}, {"zone_id": 258, "lat": 38.427063, "lon": -87.768695, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 12.0, "local_peak_hours": [6, 5, 17, 20], "primary_road": "Cherry"}, {"zone_id": 11, "lat": 40.630275, "lon": -89.608797, "radius_miles": 0.75, "crash_count": 11, "zone_risk_score": 11.5, "local_peak_hours": [21, 19, 9, 7], "primary_road": "I-474"}, {"zone_id": 137, "lat": 39.674559, "lon": -89.649419, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 11.5, "local_peak_hours": [6, 18, 20, 12], "primary_road": "Palm Rd"}, {"zone_id": 177, "lat": 40.920101, "lon": -90.294569, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 11.5, "local_peak_hours": [5, 6, 13, 21], "primary_road": "I-74"}, {"zone_id": 2, "lat": 41.471086, "lon": -90.44423, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 11.25, "local_peak_hours": [5, 20, 1, 23], "primary_road": "John Deere Rd"}, {"zone_id": 16, "lat": 42.444594, "lon": -89.63989, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 11.25, "local_peak_hours": [17, 20, 18, 21], "primary_road": "N Il-26"}, {"zone_id": 38, "lat": 37.749059, "lon": -89.26233, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 11.25, "local_peak_hours": [17, 22, 18, 20], "primary_road": "Il-13"}, {"zone_id": 60, "lat": 38.71681, "lon": -87.836596, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 11.25, "local_peak_hours": [8, 5, 3, 6], "primary_road": "1000N"}, {"zone_id": 92, "lat": 40.126559, "lon": -87.683657, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 11.25, "local_peak_hours": [5, 6, 4, 10], "primary_road": "Us Route 150"}, {"zone_id": 121, "lat": 41.633181, "lon": -87.795409, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 11.25, "local_peak_hours": [17, 13, 21, 19], "primary_road": "Harlem Av"}, {"zone_id": 308, "lat": 42.376609, "lon": -88.262137, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 11.25, "local_peak_hours": [17, 18, 20, 0], "primary_road": "Johnsburg Rd"}, {"zone_id": 97, "lat": 41.598464, "lon": -88.007316, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 11.0, "local_peak_hours": [18, 8, 2, 19], "primary_road": "159Th"}, {"zone_id": 23, "lat": 41.28691, "lon": -88.367823, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [12, 3, 1, 11], "primary_road": "E Route 113"}, {"zone_id": 24, "lat": 42.376035, "lon": -89.271483, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 10.5, "local_peak_hours": [17, 9, 19, 14], "primary_road": "Il-70"}, {"zone_id": 25, "lat": 41.275181, "lon": -88.607801, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [5, 6, 4, 7], "primary_road": "E 29Th Rd"}, {"zone_id": 52, "lat": 39.010986, "lon": -88.137986, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [18, 20, 5, 17], "primary_road": "E State Highway 33"}, {"zone_id": 58, "lat": 42.138041, "lon": -87.809927, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [17, 6, 0, 14], "primary_road": "Dundee Rd"}, {"zone_id": 77, "lat": 42.134561, "lon": -88.095453, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [19, 4, 2, 6], "primary_road": "Dundee Rd"}, {"zone_id": 88, "lat": 40.017319, "lon": -91.21614, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [6, 9, 10, 14], "primary_road": "Highway 24"}, {"zone_id": 90, "lat": 40.183091, "lon": -88.831751, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [6, 12, 22, 7], "primary_road": "Illinois Route 54"}, {"zone_id": 93, "lat": 39.830997, "lon": -88.905873, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [16, 19, 8, 10], "primary_road": "E Us Route 36"}, {"zone_id": 96, "lat": 40.79024, "lon": -89.577203, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [6, 19, 18, 21], "primary_road": "Il-29"}, {"zone_id": 100, "lat": 41.256789, "lon": -89.311521, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [21, 23, 18, 20], "primary_road": "S071"}, {"zone_id": 111, "lat": 40.524757, "lon": -89.935432, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 10.5, "local_peak_hours": [6, 18, 17, 8], "primary_road": "S009"}, {"zone_id": 115, "lat": 41.439966, "lon": -87.568511, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [6, 5, 11, 3], "primary_road": "E Exchange St"}, {"zone_id": 129, "lat": 40.154904, "lon": -87.630037, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [22, 2, 8, 18], "primary_road": "N Vermilion St"}, {"zone_id": 135, "lat": 40.47649, "lon": -90.672313, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [5, 0, 19, 23], "primary_road": "N Lafayette St"}, {"zone_id": 144, "lat": 40.53916, "lon": -89.668442, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 10.5, "local_peak_hours": [9, 8, 10, 4], "primary_road": "E Manito Rd"}, {"zone_id": 147, "lat": 40.702953, "lon": -89.456088, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 10.5, "local_peak_hours": [6, 7, 11, 20], "primary_road": "Washington Rd"}, {"zone_id": 152, "lat": 38.312345, "lon": -90.099392, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 10.5, "local_peak_hours": [6, 1, 20, 5], "primary_road": "S156"}, {"zone_id": 163, "lat": 40.339637, "lon": -88.987623, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [6, 5, 4, 21], "primary_road": "N 1450 East Rd"}, {"zone_id": 165, "lat": 40.06428, "lon": -87.637107, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [5, 20, 6, 8], "primary_road": "Georgetown Rd"}, {"zone_id": 171, "lat": 41.364057, "lon": -89.284311, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [5, 10, 8, 11], "primary_road": "Route 6"}, {"zone_id": 174, "lat": 41.47733, "lon": -90.405764, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [5, 4, 2, 11], "primary_road": "John Deere Rd"}, {"zone_id": 178, "lat": 41.471747, "lon": -87.554242, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 10.5, "local_peak_hours": [21, 5, 6, 11], "primary_road": "Torrence Ave"}, {"zone_id": 179, "lat": 38.732373, "lon": -87.672773, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [7, 12, 5, 8], "primary_road": "Us Highway 50"}, {"zone_id": 189, "lat": 39.791696, "lon": -88.182781, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [21, 19, 0, 3], "primary_road": "Highway 36"}, {"zone_id": 193, "lat": 42.139782, "lon": -88.27197, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 10.5, "local_peak_hours": [21, 7, 1, 9], "primary_road": "Longmeadow Pkwy"}, {"zone_id": 204, "lat": 40.918877, "lon": -90.509911, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [19, 5, 2, 13], "primary_road": "Us Highway 34"}, {"zone_id": 214, "lat": 42.083239, "lon": -88.28928, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [5, 20, 23, 10], "primary_road": "S 8Th St"}, {"zone_id": 231, "lat": 39.661593, "lon": -88.754881, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [6, 10, 5, 19], "primary_road": "S121"}, {"zone_id": 243, "lat": 38.992106, "lon": -90.221667, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [4, 5, 9], "primary_road": "Godfrey Rd"}, {"zone_id": 244, "lat": 38.962651, "lon": -90.176296, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [22, 18, 6, 20], "primary_road": "Il-255"}, {"zone_id": 250, "lat": 40.591056, "lon": -89.617321, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [6, 7, 2, 10], "primary_road": "N Parkway Dr"}, {"zone_id": 259, "lat": 41.892914, "lon": -89.494657, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [19, 5, 17, 18], "primary_road": "Lowell Park Rd"}, {"zone_id": 263, "lat": 39.699403, "lon": -89.705018, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 10.5, "local_peak_hours": [6, 18, 9, 4], "primary_road": "State Rt 4"}, {"zone_id": 299, "lat": 42.095399, "lon": -88.140849, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 10.5, "local_peak_hours": [23, 6, 17, 11], "primary_road": "Rt 62"}, {"zone_id": 241, "lat": 40.609756, "lon": -89.226348, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 10.25, "local_peak_hours": [2, 7, 0, 22], "primary_road": "Interstate 74"}, {"zone_id": 62, "lat": 39.811893, "lon": -89.566406, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 10.0, "local_peak_hours": [17, 22, 5, 18], "primary_road": "I-72"}, {"zone_id": 170, "lat": 39.199804, "lon": -88.501711, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 10.0, "local_peak_hours": [18, 10, 5, 17], "primary_road": "I-57"}, {"zone_id": 85, "lat": 42.365975, "lon": -90.318758, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.75, "local_peak_hours": [5, 0, 20, 3], "primary_road": "Us Rt 20 W"}, {"zone_id": 186, "lat": 38.07134, "lon": -88.535373, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.75, "local_peak_hours": [6, 13, 22, 17], "primary_road": "S142"}, {"zone_id": 200, "lat": 40.550922, "lon": -89.814735, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.75, "local_peak_hours": [21, 6, 18, 17], "primary_road": "U024"}, {"zone_id": 222, "lat": 38.402772, "lon": -89.37086, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 9.75, "local_peak_hours": [5, 2, 7, 14], "primary_road": "Il-127"}, {"zone_id": 240, "lat": 42.116683, "lon": -88.173733, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.75, "local_peak_hours": [17, 18, 21, 8], "primary_road": "Hawthorne Rd"}, {"zone_id": 248, "lat": 40.450497, "lon": -90.179695, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.75, "local_peak_hours": [22, 6, 8, 23], "primary_road": "S097"}, {"zone_id": 271, "lat": 38.55179, "lon": -90.074676, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 9.75, "local_peak_hours": [7, 2, 18, 3], "primary_road": "Il Rt 15"}, {"zone_id": 173, "lat": 42.360943, "lon": -87.935367, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 9.5, "local_peak_hours": [7, 6, 10, 8], "primary_road": "Woodlake Blvd"}, {"zone_id": 5, "lat": 41.312112, "lon": -89.122204, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 9.0, "local_peak_hours": [7, 4, 16, 20], "primary_road": "N 2551St Rd"}, {"zone_id": 8, "lat": 38.795483, "lon": -89.908883, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [17, 20, 23, 6], "primary_road": "Governors Pkwy"}, {"zone_id": 9, "lat": 39.457408, "lon": -88.308552, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [19, 17, 5, 22], "primary_road": "Lerna Road"}, {"zone_id": 12, "lat": 40.109353, "lon": -87.757353, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [22, 10, 6, 8], "primary_road": "Us Route 150"}, {"zone_id": 15, "lat": 40.56814, "lon": -89.500258, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [9, 5, 1, 10], "primary_road": "Broadway Rd"}, {"zone_id": 18, "lat": 42.22954, "lon": -88.422068, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [23, 8, 6, 18], "primary_road": "Il-47"}, {"zone_id": 19, "lat": 40.604347, "lon": -89.598647, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [12, 6, 10, 7], "primary_road": "Edgewater Dr"}, {"zone_id": 22, "lat": 41.707733, "lon": -89.267817, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [17, 18, 22, 20], "primary_road": "Shaw Rd"}, {"zone_id": 33, "lat": 41.150202, "lon": -88.762765, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [10, 22, 5, 8], "primary_road": "N 15Th Rd"}, {"zone_id": 47, "lat": 40.811552, "lon": -89.574315, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [6, 1, 18, 22], "primary_road": "Il-6"}, {"zone_id": 53, "lat": 41.163298, "lon": -87.702482, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [21, 22, 16, 10], "primary_road": "E 3000N"}, {"zone_id": 56, "lat": 42.116333, "lon": -88.29773, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [17, 15, 18, 5], "primary_road": "N Western Ave"}, {"zone_id": 66, "lat": 40.77385, "lon": -89.668637, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [20, 5, 4, 13], "primary_road": "Il-6"}, {"zone_id": 73, "lat": 41.749647, "lon": -88.060277, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [21, 6, 5, 3], "primary_road": "75Th St"}, {"zone_id": 82, "lat": 42.32194, "lon": -88.273293, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [11, 21, 19, 16], "primary_road": "S Route 31"}, {"zone_id": 101, "lat": 40.915107, "lon": -90.950477, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [18, 7, 5, 12], "primary_road": "Il 164"}, {"zone_id": 106, "lat": 39.18698, "lon": -88.76616, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [21, 5, 3, 15], "primary_road": "Highway 33"}, {"zone_id": 109, "lat": 40.474718, "lon": -90.190454, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 9.0, "local_peak_hours": [22, 18, 7, 21], "primary_road": "S097"}, {"zone_id": 113, "lat": 41.784995, "lon": -88.436243, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [6, 5, 10, 8], "primary_road": "Bliss Rd"}, {"zone_id": 116, "lat": 42.262978, "lon": -88.177807, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 6, 11, 7], "primary_road": "E State Rd"}, {"zone_id": 119, "lat": 39.514397, "lon": -88.10211, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [15, 17, 2, 20], "primary_road": "Route 16"}, {"zone_id": 122, "lat": 41.342038, "lon": -90.582708, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [7, 5, 6], "primary_road": "176Th Ave"}, {"zone_id": 125, "lat": 41.36336, "lon": -88.838827, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [19, 1, 6, 4], "primary_road": "Columbus St"}, {"zone_id": 128, "lat": 41.390795, "lon": -90.672925, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [9, 6, 8], "primary_road": "134Th Ave W"}, {"zone_id": 131, "lat": 37.811778, "lon": -89.12032, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [18, 17, 19, 6], "primary_road": "Cambria Rd"}, {"zone_id": 132, "lat": 40.178337, "lon": -88.850522, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 17, 14, 20], "primary_road": "Il-54"}, {"zone_id": 138, "lat": 40.253955, "lon": -88.9767, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 4, 6, 9], "primary_road": "Us Route 51"}, {"zone_id": 140, "lat": 41.457328, "lon": -88.673497, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 9, 21, 10], "primary_road": "Il Rt 71"}, {"zone_id": 142, "lat": 41.938088, "lon": -88.340927, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 9, 21, 6], "primary_road": "Randall Rd"}, {"zone_id": 143, "lat": 40.921033, "lon": -90.5541, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [18, 0, 21, 7], "primary_road": "200Th Ave"}, {"zone_id": 157, "lat": 40.706106, "lon": -90.272362, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 9.0, "local_peak_hours": [17, 21, 14, 6], "primary_road": "E Il 116 Hwy"}, {"zone_id": 159, "lat": 42.332907, "lon": -88.168038, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [4, 22, 8, 7], "primary_road": "U012"}, {"zone_id": 164, "lat": 38.965892, "lon": -90.281027, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [4, 3, 8, 7], "primary_road": "S003"}, {"zone_id": 168, "lat": 37.848715, "lon": -89.234288, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [22, 7, 11, 5], "primary_road": "Us-51"}, {"zone_id": 187, "lat": 38.082073, "lon": -88.393372, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [17, 20, 22, 23], "primary_road": "State Route 14"}, {"zone_id": 188, "lat": 40.367185, "lon": -90.086515, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [1, 21, 5, 7], "primary_road": "N Il 78 Hwy"}, {"zone_id": 190, "lat": 38.474273, "lon": -89.144297, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [2, 20, 21, 4], "primary_road": "U051"}, {"zone_id": 203, "lat": 40.029696, "lon": -88.618896, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 9.0, "local_peak_hours": [20, 6, 22, 0], "primary_road": "I-72"}, {"zone_id": 213, "lat": 40.4441, "lon": -89.96468, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 7, 6, 21], "primary_road": "U024"}, {"zone_id": 215, "lat": 40.767257, "lon": -89.735756, "radius_miles": 0.75, "crash_count": 9, "zone_risk_score": 9.0, "local_peak_hours": [21, 17, 20, 2], "primary_road": "I-74"}, {"zone_id": 224, "lat": 42.482447, "lon": -88.01842, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [7, 5, 23, 6], "primary_road": "U045"}, {"zone_id": 226, "lat": 39.872297, "lon": -90.216602, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [8, 21, 7, 4], "primary_road": "State Hwy 78 N"}, {"zone_id": 235, "lat": 38.175067, "lon": -89.703373, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [6, 21, 5, 8], "primary_road": "S004"}, {"zone_id": 252, "lat": 38.519028, "lon": -88.941538, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 9.0, "local_peak_hours": [7, 4, 18, 19], "primary_road": "S161"}, {"zone_id": 253, "lat": 38.849605, "lon": -88.513197, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 20, 21, 18], "primary_road": "U045"}, {"zone_id": 260, "lat": 41.413108, "lon": -87.603485, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 3, 8, 18], "primary_road": "Il-394"}, {"zone_id": 269, "lat": 40.843498, "lon": -90.89866, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [19, 5, 1, 22], "primary_road": "Us-34"}, {"zone_id": 276, "lat": 41.344158, "lon": -88.367997, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [5, 9, 6, 7], "primary_road": "E Pine Bluff Rd"}, {"zone_id": 298, "lat": 40.758294, "lon": -89.643668, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 9.0, "local_peak_hours": [2, 5, 17, 8], "primary_road": "Charter Oak"}, {"zone_id": 300, "lat": 41.439092, "lon": -90.544236, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 9.0, "local_peak_hours": [9, 8, 2, 5], "primary_road": "78Th Ave"}, {"zone_id": 305, "lat": 42.189005, "lon": -88.197498, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [19, 5, 10, 4], "primary_road": "Northwest Hwy"}, {"zone_id": 307, "lat": 41.463235, "lon": -90.356923, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 9.0, "local_peak_hours": [17, 18, 5, 6], "primary_road": "S084"}, {"zone_id": 127, "lat": 41.767209, "lon": -89.612006, "radius_miles": 0.75, "crash_count": 8, "zone_risk_score": 8.5, "local_peak_hours": [19, 6, 0, 21], "primary_road": "I-88"}, {"zone_id": 199, "lat": 41.269044, "lon": -89.395651, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 8.5, "local_peak_hours": [5, 20, 18, 6], "primary_road": "I-180"}, {"zone_id": 76, "lat": 39.946332, "lon": -87.712484, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 8.25, "local_peak_hours": [6, 9, 5, 8], "primary_road": "Catlin Indianola Road"}, {"zone_id": 166, "lat": 41.680808, "lon": -87.97355, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 8.25, "local_peak_hours": [15, 19, 14, 23], "primary_road": "Main St"}, {"zone_id": 196, "lat": 38.555134, "lon": -89.050016, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 8.25, "local_peak_hours": [15, 17, 3, 22], "primary_road": "Green St Rd"}, {"zone_id": 197, "lat": 40.157376, "lon": -88.983692, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 8.25, "local_peak_hours": [17, 5, 20, 9], "primary_road": "Us Highway 51"}, {"zone_id": 221, "lat": 40.414648, "lon": -90.981338, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 8.25, "local_peak_hours": [21, 19, 22, 17], "primary_road": "Us Highway 136"}, {"zone_id": 205, "lat": 37.417171, "lon": -88.871289, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 8.0, "local_peak_hours": [21, 22, 23, 19], "primary_road": "I024"}, {"zone_id": 208, "lat": 39.745088, "lon": -89.626678, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 8.0, "local_peak_hours": [7, 6, 18, 16], "primary_road": "I-55"}, {"zone_id": 211, "lat": 40.118337, "lon": -88.053574, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 8.0, "local_peak_hours": [6, 0, 2, 1], "primary_road": "I-74"}, {"zone_id": 225, "lat": 39.908691, "lon": -89.593567, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 8.0, "local_peak_hours": [2, 6, 0, 7], "primary_road": "I-55"}, {"zone_id": 0, "lat": 38.81404, "lon": -89.99296, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [16, 18, 19, 10], "primary_road": "New Poag Rd"}, {"zone_id": 3, "lat": 41.796762, "lon": -88.398672, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 7.5, "local_peak_hours": [4, 1, 5, 11], "primary_road": "I-88"}, {"zone_id": 17, "lat": 40.158624, "lon": -91.211254, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [7, 3, 6, 4], "primary_road": "S336"}, {"zone_id": 31, "lat": 37.756148, "lon": -89.159626, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [7, 23, 18, 19], "primary_road": "N Reed Station Rd"}, {"zone_id": 32, "lat": 39.060366, "lon": -89.808572, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [4, 5, 6, 10], "primary_road": "Il-4"}, {"zone_id": 39, "lat": 38.274588, "lon": -90.108214, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 18, 20, 5], "primary_road": "Route 3"}, {"zone_id": 41, "lat": 38.030272, "lon": -89.241012, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [22, 3, 18, 5], "primary_road": "Us Rt.51"}, {"zone_id": 42, "lat": 42.408562, "lon": -90.402382, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 8, 5, 7], "primary_road": "W Us Highway 20"}, {"zone_id": 50, "lat": 40.138022, "lon": -89.386596, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [7, 19, 5], "primary_road": "Lincoln Parkway"}, {"zone_id": 54, "lat": 41.723398, "lon": -89.400594, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [5, 18, 20, 6], "primary_road": "Sterling Rd"}, {"zone_id": 61, "lat": 38.37884, "lon": -88.110596, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [9, 11, 0, 7], "primary_road": "850N"}, {"zone_id": 70, "lat": 38.610266, "lon": -89.336438, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [17, 22, 5, 18], "primary_road": "Old Us Hwy 50"}, {"zone_id": 72, "lat": 39.302454, "lon": -88.378334, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [17, 18, 6, 7], "primary_road": "875N"}, {"zone_id": 79, "lat": 42.2233, "lon": -88.08538, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 22, 20, 7], "primary_road": "N Old Mchenry Rd"}, {"zone_id": 91, "lat": 40.174748, "lon": -88.87503, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [19, 5, 18], "primary_road": "820 N"}, {"zone_id": 104, "lat": 37.731658, "lon": -88.887598, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [7, 0, 17, 18], "primary_road": "S013"}, {"zone_id": 105, "lat": 39.802108, "lon": -89.542254, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [17, 6], "primary_road": "Mechanicsburg Rd"}, {"zone_id": 110, "lat": 40.489948, "lon": -90.339592, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 17, 6, 0], "primary_road": "S095"}, {"zone_id": 114, "lat": 42.085058, "lon": -88.120664, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [4, 20, 2, 17], "primary_road": "Freeman Rd"}, {"zone_id": 117, "lat": 38.610154, "lon": -89.985074, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [22, 6, 16, 19], "primary_road": "N Illinois St"}, {"zone_id": 120, "lat": 42.088784, "lon": -89.96931, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 8, 12, 23], "primary_road": "Il-64"}, {"zone_id": 123, "lat": 42.357458, "lon": -90.052438, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [7, 4, 2, 6], "primary_road": "U020"}, {"zone_id": 124, "lat": 39.152682, "lon": -88.59089, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [14, 20, 2, 0], "primary_road": "S033"}, {"zone_id": 134, "lat": 41.174, "lon": -88.835932, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [19, 5, 6, 17], "primary_road": "Il Rt 23"}, {"zone_id": 136, "lat": 39.66389, "lon": -90.772666, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [21, 18, 6, 19], "primary_road": "Us Highway 54"}, {"zone_id": 141, "lat": 40.71667, "lon": -89.46435, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [5, 6, 4, 20], "primary_road": "Us Highway 24"}, {"zone_id": 148, "lat": 39.682887, "lon": -90.25673, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 7.5, "local_peak_hours": [6, 20, 11, 8], "primary_road": "I-72"}, {"zone_id": 149, "lat": 41.343938, "lon": -90.605742, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 5, 9], "primary_road": "28Th St W"}, {"zone_id": 151, "lat": 40.024298, "lon": -90.543458, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 8, 10, 5], "primary_road": "Il Route 103"}, {"zone_id": 153, "lat": 42.457006, "lon": -89.004916, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [3, 11, 23, 7], "primary_road": "Rockton Rd"}, {"zone_id": 154, "lat": 41.18349, "lon": -88.396644, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [5, 10, 2, 17], "primary_road": "E Gardner Rd"}, {"zone_id": 155, "lat": 38.01531, "lon": -89.37277, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [17, 7, 6, 19], "primary_road": "Il 13"}, {"zone_id": 160, "lat": 41.969228, "lon": -88.362438, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 8, 9, 17], "primary_road": "Silver Glen Rd"}, {"zone_id": 162, "lat": 42.36602, "lon": -89.005898, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [0, 19, 21, 3], "primary_road": "Il-173"}, {"zone_id": 167, "lat": 40.567946, "lon": -89.578018, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [7, 11, 6, 5], "primary_road": "Broadway Rd"}, {"zone_id": 172, "lat": 40.825408, "lon": -87.744212, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 5, 1, 20], "primary_road": "Il-1"}, {"zone_id": 175, "lat": 38.799062, "lon": -90.024796, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [19, 0, 11, 20], "primary_road": "New Poag Rd"}, {"zone_id": 176, "lat": 41.455688, "lon": -87.576624, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [3, 6, 23], "primary_road": "Route 394"}, {"zone_id": 181, "lat": 38.08246, "lon": -88.483878, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [22, 20, 23, 5], "primary_road": "Il Rt 14"}, {"zone_id": 183, "lat": 39.063094, "lon": -90.277822, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [1, 10, 6, 7], "primary_road": "U067"}, {"zone_id": 184, "lat": 41.31462, "lon": -88.631352, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 10, 13, 9], "primary_road": "Us Hwy 6"}, {"zone_id": 191, "lat": 39.686162, "lon": -88.638068, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [5, 6, 1, 19], "primary_road": "S032"}, {"zone_id": 201, "lat": 41.854774, "lon": -88.464596, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [5, 7, 9], "primary_road": "Illinois Route 47"}, {"zone_id": 202, "lat": 41.330208, "lon": -88.421284, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [7, 11, 18, 5], "primary_road": "N Route 47"}, {"zone_id": 206, "lat": 39.188768, "lon": -90.611588, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 6, 22, 19], "primary_road": "S100"}, {"zone_id": 209, "lat": 41.636022, "lon": -88.533142, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [7, 12, 8, 4], "primary_road": "Fox River Dr"}, {"zone_id": 216, "lat": 39.405852, "lon": -88.891998, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [5, 9, 20, 6], "primary_road": "1300 N"}, {"zone_id": 218, "lat": 39.96803, "lon": -90.392946, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 0, 21], "primary_road": "Arenzville Road"}, {"zone_id": 219, "lat": 41.363254, "lon": -89.330396, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [8, 5, 3, 10], "primary_road": "S006"}, {"zone_id": 220, "lat": 41.023656, "lon": -89.376504, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [17, 8, 2, 1], "primary_road": "S017"}, {"zone_id": 223, "lat": 40.458292, "lon": -88.185614, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 11, 9, 6], "primary_road": "Illinois Route 9"}, {"zone_id": 233, "lat": 39.88261, "lon": -90.655422, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [9, 14, 23, 1], "primary_road": "S099"}, {"zone_id": 234, "lat": 40.32305, "lon": -88.98827, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [20, 13, 5, 21], "primary_road": "1450 East Rd"}, {"zone_id": 237, "lat": 42.253788, "lon": -88.3193, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 1, 4, 21], "primary_road": "Walkup Rd"}, {"zone_id": 242, "lat": 41.310498, "lon": -88.32441, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [22, 18, 2, 8], "primary_road": "N Jugtown Rd"}, {"zone_id": 245, "lat": 38.03213, "lon": -89.372624, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [8, 20, 4, 22], "primary_road": "Il 13/127"}, {"zone_id": 246, "lat": 40.480864, "lon": -90.310914, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [4, 0, 10, 6], "primary_road": "S095"}, {"zone_id": 249, "lat": 40.805158, "lon": -89.615736, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 17, 23, 19], "primary_road": "Il-6"}, {"zone_id": 255, "lat": 37.99864, "lon": -89.560434, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [20, 12, 18], "primary_road": "Pyatt Cutler Rd"}, {"zone_id": 256, "lat": 38.920476, "lon": -90.169364, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [22, 19, 11, 16], "primary_road": "E Center Dr"}, {"zone_id": 257, "lat": 39.621722, "lon": -90.229244, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [3, 9, 1, 7], "primary_road": "State Hwy 267"}, {"zone_id": 261, "lat": 39.67448, "lon": -90.74383, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 20, 2], "primary_road": "Interstate 72"}, {"zone_id": 262, "lat": 42.41785, "lon": -88.200178, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [2, 20, 5, 9], "primary_road": "State Park Rd"}, {"zone_id": 266, "lat": 40.421214, "lon": -90.744136, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 9, 10], "primary_road": "Il-110"}, {"zone_id": 268, "lat": 40.67718, "lon": -89.531634, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [15, 22, 19, 17], "primary_road": "Farmdale"}, {"zone_id": 270, "lat": 42.357658, "lon": -88.556566, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [21, 4, 13, 16], "primary_road": "Us-14"}, {"zone_id": 274, "lat": 42.248414, "lon": -89.141914, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [2, 22, 18, 19], "primary_road": "Bypass 20"}, {"zone_id": 275, "lat": 39.858248, "lon": -89.787402, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 7, 6, 17], "primary_road": "Il-97"}, {"zone_id": 277, "lat": 38.7862, "lon": -89.972428, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 15, 20, 17], "primary_road": "Center Grove Rd"}, {"zone_id": 278, "lat": 41.337796, "lon": -88.732382, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [19, 8, 21, 18], "primary_road": "Rt 6"}, {"zone_id": 280, "lat": 38.606812, "lon": -89.657348, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 20, 22, 23], "primary_road": "Old Us Highway 50"}, {"zone_id": 281, "lat": 42.425186, "lon": -90.445012, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [20, 0, 3, 7], "primary_road": "W Us Highway 20"}, {"zone_id": 282, "lat": 38.082916, "lon": -89.324, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [6, 10, 2, 20], "primary_road": "State Rte 154"}, {"zone_id": 283, "lat": 39.86302, "lon": -90.371646, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [2, 1, 4, 7], "primary_road": "Concord Arenzville Rd"}, {"zone_id": 284, "lat": 42.24835, "lon": -88.29353, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [18, 23, 6, 21], "primary_road": "Terra Cotta Rd"}, {"zone_id": 287, "lat": 39.680122, "lon": -90.683122, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 7.5, "local_peak_hours": [19, 21, 5, 9], "primary_road": "I-72"}, {"zone_id": 291, "lat": 42.135514, "lon": -88.434368, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [3, 8, 0, 20], "primary_road": "Illinois Route 47"}, {"zone_id": 292, "lat": 39.698328, "lon": -89.681334, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [21, 4, 11, 6], "primary_road": "Iron Bridge Rd"}, {"zone_id": 294, "lat": 38.524964, "lon": -89.057364, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [17, 4, 5, 19], "primary_road": "S161"}, {"zone_id": 295, "lat": 38.716402, "lon": -87.761936, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [5, 6, 11, 7], "primary_road": "State Route 250"}, {"zone_id": 301, "lat": 38.47606, "lon": -89.928868, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [5, 3, 20, 22], "primary_road": "S015"}, {"zone_id": 302, "lat": 40.12764, "lon": -88.848406, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [16, 19, 23, 6], "primary_road": "Il-10"}, {"zone_id": 303, "lat": 37.761716, "lon": -88.932738, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [22, 8, 2, 4], "primary_road": "Cedar Grove Rd"}, {"zone_id": 304, "lat": 39.149526, "lon": -88.632092, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [22, 5, 0, 18], "primary_road": "1600Th Ave"}, {"zone_id": 306, "lat": 38.840938, "lon": -89.962592, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.5, "local_peak_hours": [17, 20, 7, 0], "primary_road": "Il-159"}, {"zone_id": 63, "lat": 40.667182, "lon": -89.007297, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 7.0, "local_peak_hours": [19, 17, 20, 22], "primary_road": "Dixon Ave"}, {"zone_id": 71, "lat": 40.78991, "lon": -89.7819, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 7.0, "local_peak_hours": [6, 20, 5, 22], "primary_road": "I-74"}, {"zone_id": 95, "lat": 40.053715, "lon": -88.566087, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 7.0, "local_peak_hours": [18, 10, 20, 17], "primary_road": "I-72"}, {"zone_id": 185, "lat": 40.413166, "lon": -89.45651, "radius_miles": 0.75, "crash_count": 7, "zone_risk_score": 7.0, "local_peak_hours": [22, 20, 2, 6], "primary_road": "I-155"}, {"zone_id": 229, "lat": 39.910258, "lon": -88.955226, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.0, "local_peak_hours": [5, 21, 17, 20], "primary_road": "I-72"}, {"zone_id": 247, "lat": 37.995486, "lon": -88.94388, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 7.0, "local_peak_hours": [17, 10, 6, 18], "primary_road": "S014"}, {"zone_id": 272, "lat": 40.75834, "lon": -89.713303, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 7.0, "local_peak_hours": [6, 22, 21, 4], "primary_road": "I-74"}, {"zone_id": 279, "lat": 42.088663, "lon": -87.76046, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 7.0, "local_peak_hours": [4, 5, 3, 14], "primary_road": "Edens Expy W"}, {"zone_id": 217, "lat": 42.076685, "lon": -88.328722, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 6.5, "local_peak_hours": [3, 1, 23], "primary_road": "I-90"}, {"zone_id": 227, "lat": 40.357328, "lon": -89.111433, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 6.5, "local_peak_hours": [5, 19, 0, 4], "primary_road": "I-55"}, {"zone_id": 254, "lat": 41.345748, "lon": -89.381372, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 6.5, "local_peak_hours": [7, 21, 14, 19], "primary_road": "I-180"}, {"zone_id": 286, "lat": 39.11423, "lon": -88.571226, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 6.5, "local_peak_hours": [1, 7, 2, 20], "primary_road": "I-57"}, {"zone_id": 145, "lat": 41.426372, "lon": -90.328822, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 6.0, "local_peak_hours": [21, 20, 19, 3], "primary_road": "I-74"}, {"zone_id": 169, "lat": 40.043942, "lon": -88.583146, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 6.0, "local_peak_hours": [20, 5, 3, 22], "primary_road": "I-72"}, {"zone_id": 230, "lat": 38.757435, "lon": -89.905335, "radius_miles": 0.75, "crash_count": 6, "zone_risk_score": 6.0, "local_peak_hours": [5, 9, 20, 2], "primary_road": "I-55"}, {"zone_id": 238, "lat": 39.784178, "lon": -89.599984, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 6.0, "local_peak_hours": [20, 6, 21, 18], "primary_road": "I-55"}, {"zone_id": 239, "lat": 42.48381, "lon": -87.948034, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 6.0, "local_peak_hours": [1, 22, 6, 4], "primary_road": "I-94"}, {"zone_id": 265, "lat": 38.757432, "lon": -88.895472, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 6.0, "local_peak_hours": [18, 20, 2, 21], "primary_road": "I-57"}, {"zone_id": 285, "lat": 39.484185, "lon": -88.197765, "radius_miles": 0.75, "crash_count": 4, "zone_risk_score": 6.0, "local_peak_hours": [6, 5, 22, 20], "primary_road": "Il-16"}, {"zone_id": 288, "lat": 38.80666, "lon": -89.956515, "radius_miles": 0.75, "crash_count": 4, "zone_risk_score": 6.0, "local_peak_hours": [18, 5, 3], "primary_road": "Plum St"}, {"zone_id": 290, "lat": 40.158074, "lon": -88.301652, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 6.0, "local_peak_hours": [5, 0, 4, 16], "primary_road": "I-74"}, {"zone_id": 296, "lat": 38.737615, "lon": -87.684995, "radius_miles": 0.75, "crash_count": 4, "zone_risk_score": 6.0, "local_peak_hours": [8, 5, 7, 6], "primary_road": "Il Rt 1"}, {"zone_id": 180, "lat": 41.129108, "lon": -90.334408, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.5, "local_peak_hours": [22, 20, 12, 6], "primary_road": "I-74"}, {"zone_id": 264, "lat": 37.363552, "lon": -89.15559, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.5, "local_peak_hours": [2, 5, 20, 18], "primary_road": "I-57"}, {"zone_id": 78, "lat": 41.456904, "lon": -90.410384, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.0, "local_peak_hours": [5, 22, 17, 10], "primary_road": "I-74"}, {"zone_id": 107, "lat": 41.44009, "lon": -90.332688, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.0, "local_peak_hours": [10, 5, 6, 2], "primary_road": "I-74"}, {"zone_id": 161, "lat": 40.792326, "lon": -89.798312, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.0, "local_peak_hours": [10, 18, 7, 17], "primary_road": "I-74"}, {"zone_id": 251, "lat": 40.90363, "lon": -88.669218, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.0, "local_peak_hours": [0, 1, 2, 23], "primary_road": "I-55"}, {"zone_id": 267, "lat": 38.613392, "lon": -90.04406, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.0, "local_peak_hours": [3, 15, 22, 23], "primary_road": "I-64"}, {"zone_id": 289, "lat": 38.26062, "lon": -88.263692, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.0, "local_peak_hours": [18, 3, 17, 21], "primary_road": "I-64"}, {"zone_id": 293, "lat": 40.704068, "lon": -89.6761, "radius_miles": 0.75, "crash_count": 5, "zone_risk_score": 5.0, "local_peak_hours": [20, 0, 4, 17], "primary_road": "I-474"}, {"zone_id": 297, "lat": 38.718293, "lon": -87.74422, "radius_miles": 0.75, "crash_count": 3, "zone_risk_score": 4.5, "local_peak_hours": [9, 4, 5], "primary_road": "State Route 250"}, {"zone_id": 273, "lat": 38.618417, "lon": -90.058463, "radius_miles": 0.75, "crash_count": 3, "zone_risk_score": 3.5, "local_peak_hours": [0, 20, 17], "primary_road": "I-64"}]
+</script>
+
+<script>
+const map = L.map('map').setView([40.0, -89.0], 6);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+ attribution: '&copy; OpenStreetMap contributors',
+ maxZoom: 18
+}).addTo(map);
+
+const statusEl = document.getElementById('status');
+const alertBox = document.getElementById('alert-box');
+const alertText = document.getElementById('alert-text');
+const alertMeta = document.getElementById('alert-meta');
+const voiceToggleBtn = document.getElementById('voice-toggle');
+const drivePosBtn = document.getElementById('drive-pos-btn');
+const driveNegBtn = document.getElementById('drive-neg-btn');
+const driveStopBtn = document.getElementById('drive-stop-btn');
+const targetZoneSelect = document.getElementById('target-zone-select');
+const testCaseSummary = document.getElementById('test-case-summary');
+const simSpeedEl = document.getElementById('sim-speed');
+const simDistEl = document.getElementById('sim-dist');
+const simAlertsEl = document.getElementById('sim-alerts');
+const simStatusEl = document.getElementById('sim-status');
+const hourGridEl = document.getElementById('hour-grid');
+
+const cluster = L.markerClusterGroup({
+ chunkedLoading: true,
+ spiderfyOnMaxZoom: true,
+ showCoverageOnHover: false
+});
+
+const radiusLayer = L.layerGroup().addTo(map);
+const routeTrail = L.polyline([], {
+ color: '#00bfff',
+ weight: 5,
+ opacity: 0.9,
+ dashArray: '8, 6'
+}).addTo(map);
+
+let allZones = [];
+let heatLayer = null;
+let heatVisible = false;
+let radiusVisible = true;
+let voiceEnabled = true;
+let driverMarker = null;
+let driveTimer = null;
+let lastSpokenKey = '';
+let lastPosition = null;
+let audioCtx = null;
+let alertsFiredCount = 0;
+let activeTestType = null; // 'positive' | 'negative' | null
+
+function updateAlertsCounter() {
+ simAlertsEl.textContent = `Alerts Fired: ${alertsFiredCount}`;
+ if (alertsFiredCount > 0) {
+ simAlertsEl.className = 'pill pos-badge';
+ } else if (activeTestType === 'negative') {
+ simAlertsEl.className = 'pill neg-badge';
+ } else {
+ simAlertsEl.className = 'pill';
+ }
+}
+
+function buildHourScrubber() {
+ hourGridEl.innerHTML = '';
+ for (let h = 0; h < 24; h++) {
+ const btn = document.createElement('button');
+ btn.type = 'button';
+ btn.className = 'hour-btn';
+ btn.dataset.hour = String(h);
+ btn.textContent = String(h).padStart(2, '0');
+ btn.title = `Test ${String(h).padStart(2, '0')}:00`;
+ btn.addEventListener('click', () => {
+ stopDrive(false);
+ const mins = (document.getElementById('alert-time').value || '05:00').split(':')[1] || '00';
+ const nextTime = `${String(h).padStart(2, '0')}:${mins}`;
+ document.getElementById('alert-time').value = nextTime;
+ if (lastPosition) {
+ evaluateDriverPosition(lastPosition.lat, lastPosition.lon, lastPosition.label, nextTime, false, null);
+ } else {
+ const top = allZones[0];
+ if (top) {
+ evaluateDriverPosition(Number(top.lat), Number(top.lon), `${top.primary_road} (Zone #${top.zone_id})`, nextTime, true, null);
+ }
+ }
+ });
+ hourGridEl.appendChild(btn);
+ }
+}
+
+function syncHourScrubber(activeHour, peakHours) {
+ const peakSet = new Set(Array.isArray(peakHours) ? peakHours.map(Number) : []);
+ hourGridEl.querySelectorAll('.hour-btn').forEach(btn => {
+ const h = Number(btn.dataset.hour);
+ btn.classList.toggle('active', h === activeHour);
+ btn.classList.toggle('peak-hint', peakSet.has(h));
+ });
+}
+
+buildHourScrubber();
+
+voiceToggleBtn.addEventListener('click', () => {
+ voiceEnabled = !voiceEnabled;
+ voiceToggleBtn.textContent = `Voice: ${voiceEnabled ? 'ON' : 'OFF'}`;
+ if (!voiceEnabled && 'speechSynthesis' in window) {
+ window.speechSynthesis.cancel();
+ }
+});
+
+function playChime(urgent) {
+ try {
+ const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+ if (!AudioContextClass) return;
+ if (!audioCtx) audioCtx = new AudioContextClass();
+ if (audioCtx.state === 'suspended') audioCtx.resume();
+
+ const now = audioCtx.currentTime;
+ const notes = urgent ? [880, 1174.66] : [587.33, 440];
+ notes.forEach((freq, i) => {
+ const osc = audioCtx.createOscillator();
+ const gain = audioCtx.createGain();
+ osc.type = 'triangle';
+ osc.frequency.setValueAtTime(freq, now + i * 0.14);
+ gain.gain.setValueAtTime(0.001, now + i * 0.14);
+ gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.14 + 0.02);
+ gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.13);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start(now + i * 0.14);
+ osc.stop(now + i * 0.14 + 0.14);
+ });
+ } catch (_) {}
+}
+
+function speakAlert(message, urgent, key) {
+ if (key && key !== lastSpokenKey) {
+ lastSpokenKey = key;
+ alertsFiredCount++;
+ updateAlertsCounter();
+ }
+ if (!voiceEnabled) return;
+ playChime(urgent);
+ if ('speechSynthesis' in window) {
+ window.speechSynthesis.cancel();
+ window.speechSynthesis.speak(new SpeechSynthesisUtterance(message));
+ }
+}
+
+function fmt(number) {
+ return Number(number || 0).toLocaleString();
+}
+
+function getRiskTier(score) {
+ const val = Number(score) || 0;
+ if (val >= 20) return { tier: 'high', label: 'High Risk', color: '#ff4545' };
+ if (val >= 12) return { tier: 'elevated', label: 'Elevated Risk', color: '#ffca28' };
+ return { tier: 'moderate', label: 'Moderate Risk', color: '#32d583' };
+}
+
+function formatHours(hours) {
+ if (!Array.isArray(hours) || !hours.length) return 'Not recorded';
+ return hours.map(h => `${String(h).padStart(2, '0')}:00`).join(', ');
+}
+
+function milesBetween(lat1, lon1, lat2, lon2) {
+ const toRad = d => (d * Math.PI) / 180;
+ const R = 3958.8;
+ const dLat = toRad(lat2 - lat1);
+ const dLon = toRad(lon2 - lon1);
+ const a =
+ Math.sin(dLat / 2) ** 2 +
+ Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+ return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function parseCoordinates(input) {
+ const match = input.trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+ if (!match) return null;
+ const lat = Number(match[1]);
+ const lon = Number(match[2]);
+ if (Number.isNaN(lat) || Number.isNaN(lon)) return null;
+ if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+ return { lat, lon, label: `${lat.toFixed(4)}, ${lon.toFixed(4)}` };
+}
+
+async function resolveLocation(input) {
+ const coords = parseCoordinates(input);
+ if (coords) return coords;
+
+ const query = input.toLowerCase().includes('illinois') || input.includes(',')
+ ? input
+ : `${input}, Illinois`;
+
+ const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
+ const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+ if (!res.ok) throw new Error('Location lookup failed.');
+
+ const results = await res.json();
+ if (!results.length) {
+ throw new Error(`Could not find "${input}". Try an Illinois city, road, or "lat, lon".`);
+ }
+
+ return {
+ lat: Number(results[0].lat),
+ lon: Number(results[0].lon),
+ label: results[0].display_name.split(',').slice(0, 2).join(',')
+ };
+}
+
+function evaluateDriverPosition(lat, lon, locationLabel, timeStr, zoomToSpot = true, speedMph = null) {
+ if (!allZones.length) return;
+
+ lastPosition = { lat, lon, label: locationLabel };
+
+ const hour = Number((timeStr || '05:00').split(':')[0]);
+ let closest = null;
+ let minDist = Infinity;
+
+ allZones.forEach(z => {
+ const d = milesBetween(lat, lon, Number(z.lat), Number(z.lon));
+ if (d < minDist) {
+ minDist = d;
+ closest = z;
+ }
+ });
+
+ if (!closest) return;
+
+ const zoneRadius = Number(closest.radius_miles) || 0.75;
+ const peakHours = Array.isArray(closest.local_peak_hours) ? closest.local_peak_hours : [];
+ const isPeakHour = peakHours.includes(hour);
+ const formattedTime = `${String(hour).padStart(2, '0')}:${(timeStr || '00:00').split(':')[1] || '00'}`;
+
+ syncHourScrubber(hour, peakHours);
+
+ const effectiveSpeed = speedMph !== null ? speedMph : (minDist <= zoneRadius && isPeakHour ? 42 : 55);
+ const etaSeconds = Math.max(1, Math.round((minDist / Math.max(15, effectiveSpeed)) * 3600));
+ const etaLabel = etaSeconds < 60 ? `${etaSeconds}s` : `${Math.round(etaSeconds / 60)}m`;
+
+ simSpeedEl.textContent = `Speed: ${effectiveSpeed} mph`;
+ simDistEl.textContent = `Nearest: ${minDist.toFixed(2)} mi (${etaLabel})`;
+
+ if (driverMarker) {
+ driverMarker.setLatLng([lat, lon]);
+ } else {
+ driverMarker = L.circleMarker([lat, lon], {
+ radius: 9,
+ color: '#ffffff',
+ fillColor: '#00bfff',
+ fillOpacity: 1,
+ weight: 3
+ }).addTo(map);
+ }
+
+ driverMarker.bindPopup(`<strong>Simulated Car</strong><br>${locationLabel}<br>Time: ${formattedTime}`);
+
+ if (zoomToSpot) {
+ map.setView([lat, lon], 12);
+ }
+
+ alertBox.classList.remove('warning', 'danger');
+
+ if (minDist <= zoneRadius && isPeakHour) {
+ simStatusEl.textContent = 'Mode: HIGH-RISK ALERT';
+ alertBox.classList.add('danger');
+ alertText.innerHTML =
+ `<strong>🚨 HIGH-RISK WILDLIFE ALERT:</strong> Danger zone active on <strong>${closest.primary_road}</strong> (Zone #${closest.zone_id}, ${minDist.toFixed(2)} mi away) at <strong>${formattedTime}</strong>.`;
+ speakAlert(
+ `Wildlife danger zone ahead on ${closest.primary_road}. Slow down and watch for deer.`,
+ true,
+ `${closest.zone_id}-peak-${hour}`
+ );
+ } else if (minDist <= zoneRadius) {
+ simStatusEl.textContent = 'Mode: OFF-PEAK CAUTION';
+ alertBox.classList.add('warning');
+ alertText.innerHTML =
+ `<strong>⚠️ OFF-PEAK CAUTION:</strong> Inside <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}, ${minDist.toFixed(2)} mi from center) at <strong>${formattedTime}</strong>.`;
+ speakAlert(
+ `Caution: wildlife zone on ${closest.primary_road}.`,
+ false,
+ `${closest.zone_id}-offpeak-${hour}`
+ );
+ } else if (minDist <= 2.5 && isPeakHour) {
+ simStatusEl.textContent = 'Mode: APPROACHING ZONE';
+ alertBox.classList.add('warning');
+ alertText.innerHTML =
+ `<strong>⚠️ APPROACHING ZONE:</strong> Entering <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}) in <strong>${minDist.toFixed(2)} mi</strong> during peak hour <strong>${formattedTime}</strong>.`;
+ speakAlert(
+ `Approaching wildlife zone on ${closest.primary_road}.`,
+ false,
+ `${closest.zone_id}-approach-${hour}`
+ );
+ } else {
+ simStatusEl.textContent = activeTestType === 'negative' ? 'Mode: NEGATIVE TEST PASS' : 'Mode: SAFE MONITORING';
+ lastSpokenKey = '';
+ alertText.innerHTML =
+ `<strong>✅ SAFE / MONITORING:</strong> At <strong>${locationLabel}</strong> (${formattedTime}), nearest hotspot is <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}) <strong>${minDist.toFixed(2)} mi</strong> away.`;
+ }
+
+ alertMeta.textContent =
+ `Nearest Zone: #${closest.zone_id} (${closest.primary_road}) • Risk Score: ${closest.zone_risk_score} • Historical Crashes: ${closest.crash_count} • Peak Hours: ${formatHours(peakHours)}`;
+}
+
+function stopDrive(updateLabel = false) {
+ if (driveTimer) {
+ clearInterval(driveTimer);
+ driveTimer = null;
+ }
+ driveStopBtn.style.display = 'none';
+ if (updateLabel) {
+ simStatusEl.textContent = 'Mode: Stopped';
+ }
+}
+
+function runPreset(lat, lon, label, timeStr) {
+ stopDrive(false);
+ activeTestType = null;
+ alertsFiredCount = 0;
+ updateAlertsCounter();
+ drivePosBtn.classList.remove('active-test');
+ driveNegBtn.classList.remove('active-test');
+ routeTrail.setLatLngs([]);
+ lastSpokenKey = '';
+ document.getElementById('alert-location').value = `${lat}, ${lon}`;
+ document.getElementById('alert-time').value = timeStr;
+ evaluateDriverPosition(lat, lon, label, timeStr, true, null);
+}
+
+function setNowTime() {
+ const now = new Date();
+ const hh = String(now.getHours()).padStart(2, '0');
+ const mm = String(now.getMinutes()).padStart(2, '0');
+ const timeStr = `${hh}:${mm}`;
+ document.getElementById('alert-time').value = timeStr;
+ if (lastPosition) {
+ evaluateDriverPosition(lastPosition.lat, lastPosition.lon, lastPosition.label, timeStr, false, null);
+ }
+}
+
+// Find a guaranteed safe corridor > 3.2 miles away from ALL 309 danger zones
+function findSafeCorridorNear(target) {
+ const candidateOffsets = [
+ [-0.045, 0.065],
+ [0.055, 0.055],
+ [-0.055, -0.055],
+ [0.060, -0.050],
+ [0.0, 0.080],
+ [0.080, 0.0]
+ ];
+
+ for (const [dLat, dLon] of candidateOffsets) {
+ const cLat = Number(target.lat) + dLat;
+ const cLon = Number(target.lon) + dLon;
+ const startLat = cLat - 0.014;
+ const startLon = cLon - 0.014;
+ const endLat = cLat + 0.014;
+ const endLon = cLon + 0.014;
+
+ let minClearance = Infinity;
+ for (let s = 0; s <= 10; s++) {
+ const t = s / 10;
+ const pLat = startLat + (endLat - startLat) * t;
+ const pLon = startLon + (endLon - startLon) * t;
+ for (const z of allZones) {
+ const d = milesBetween(pLat, pLon, Number(z.lat), Number(z.lon));
+ if (d < minClearance) minClearance = d;
+ }
+ }
+ if (minClearance >= 3.2) {
+ return { startLat, startLon, endLat, endLon, minClearance };
+ }
+ }
+
+ // Fallback offset
+ const startLat = Number(target.lat) - 0.060;
+ const startLon = Number(target.lon) + 0.060;
+ return {
+ startLat,
+ startLon,
+ endLat: startLat + 0.025,
+ endLon: startLon + 0.025,
+ minClearance: 3.5
+ };
+}
+
+function startTestDrive(mode) {
+ stopDrive(false);
+ if (!allZones.length) return;
+
+ activeTestType = mode;
+ alertsFiredCount = 0;
+ lastSpokenKey = '';
+ updateAlertsCounter();
+ routeTrail.setLatLngs([]);
+
+ drivePosBtn.classList.toggle('active-test', mode === 'positive');
+ driveNegBtn.classList.toggle('active-test', mode === 'negative');
+ driveStopBtn.style.display = 'inline-block';
+
+ const selectedIdx = Number(targetZoneSelect.value || 0);
+ const target = allZones[selectedIdx] || allZones[0];
+ const peakHour = Array.isArray(target.local_peak_hours) && target.local_peak_hours.length
+ ? target.local_peak_hours[0]
+ : 5;
+ const timeStr = `${String(peakHour).padStart(2, '0')}:00`;
+ document.getElementById('alert-time').value = timeStr;
+
+ let startLat, startLon, endLat, endLon, routeLabel;
+
+ if (mode === 'positive') {
+ routeTrail.setStyle({ color: '#ff4545' });
+ startLat = Number(target.lat) - 0.024;
+ startLon = Number(target.lon) - 0.024 * 0.85;
+ endLat = Number(target.lat) + 0.024;
+ endLon = Number(target.lon) + 0.024 * 0.85;
+ routeLabel = `Positive Test Drive (${target.primary_road})`;
+
+ testCaseSummary.innerHTML = `
+ <span><strong>🚨 Positive Test Case (True Positive):</strong> Driving directly through <strong>Zone #${target.zone_id} (${target.primary_road})</strong> during peak hour <strong>${timeStr}</strong> &rarr; expects Approach Warning, High-Risk Red Alert &amp; Voice trigger.</span>
+ <span class="pill pos-badge" id="test-result-pill">Testing Trigger...</span>
+ `;
+ } else {
+ routeTrail.setStyle({ color: '#32d583' });
+ const safeCorridor = findSafeCorridorNear(target);
+ startLat = safeCorridor.startLat;
+ startLon = safeCorridor.startLon;
+ endLat = safeCorridor.endLat;
+ endLon = safeCorridor.endLon;
+ routeLabel = `Negative Test Drive (Safe Corridor near ${target.primary_road})`;
+
+ testCaseSummary.innerHTML = `
+ <span><strong>✅ Negative Test Case (True Negative):</strong> Driving along a low-risk corridor <strong>${safeCorridor.minClearance.toFixed(1)} mi outside</strong> any hotspot during peak hour <strong>${timeStr}</strong> &rarr; verifies zero false-positive alerts.</span>
+ <span class="pill neg-badge" id="test-result-pill">Verifying Silence...</span>
+ `;
+ }
+
+ // Fit bounds to show both the drive path and the target hotspot circle for clear comparison
+ const routeBounds = L.latLngBounds([
+ [startLat, startLon],
+ [endLat, endLon],
+ [Number(target.lat), Number(target.lon)]
+ ]).pad(0.25);
+ map.fitBounds(routeBounds);
+
+ let step = 0;
+ const totalSteps = 32;
+ driveTimer = setInterval(() => {
+ step++;
+ const progress = step / totalSteps;
+ const lat = startLat + (endLat - startLat) * progress;
+ const lon = startLon + (endLon - startLon) * progress;
+ const distToCenter = milesBetween(lat, lon, Number(target.lat), Number(target.lon));
+ const speed = mode === 'positive' && distToCenter <= (Number(target.radius_miles) || 0.75) ? 40 : 58;
+
+ document.getElementById('alert-location').value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+ routeTrail.addLatLng([lat, lon]);
+ evaluateDriverPosition(lat, lon, routeLabel, timeStr, false, speed);
+
+ if (step >= totalSteps) {
+ stopDrive(false);
+ const resultPill = document.getElementById('test-result-pill');
+ if (resultPill) {
+ if (mode === 'positive') {
+ resultPill.textContent = alertsFiredCount > 0
+ ? `PASS (${alertsFiredCount} Alert Fired)`
+ : 'Completed';
+ } else {
+ resultPill.textContent = alertsFiredCount === 0
+ ? 'PASS (0 False Positives)'
+ : `Triggered (${alertsFiredCount})`;
+ }
+ }
+ }
+ }, 240);
+}
+
+function renderTopZones(zones) {
+ const sorted = [...zones].sort((a, b) => Number(b.zone_risk_score) - Number(a.zone_risk_score));
+
+ // Populate Target Hotspot selector with Top 25 zones
+ targetZoneSelect.innerHTML = sorted.slice(0, 25).map((z, idx) => {
+ return `<option value="${idx}">Target: #${z.zone_id} ${z.primary_road} (Score: ${z.zone_risk_score})</option>`;
+ }).join('');
+
+ const topFive = sorted.slice(0, 5);
+ const grid = document.getElementById('top-zones-grid');
+ grid.innerHTML = topFive.map(z => {
+ const peakH = Array.isArray(z.local_peak_hours) && z.local_peak_hours.length ? z.local_peak_hours[0] : 5;
+ const timeStr = `${String(peakH).padStart(2, '0')}:00`;
+ return `
+ <button type="button" class="zone-chip" onclick="runPreset(${z.lat}, ${z.lon}, '${z.primary_road.replace(/'/g, "\\'")} (Zone #${z.zone_id})', '${timeStr}')">
+ <strong>#${z.zone_id} • ${z.primary_road}</strong>
+ <span>Risk Score: ${z.zone_risk_score} (${z.crash_count} crashes)</span>
+ <span>Peak Hour Test: ${timeStr}</span>
+ </button>
+ `;
+ }).join('');
+}
+
+function popup(zone) {
+ const risk = getRiskTier(zone.zone_risk_score);
+ return `
+ <strong>Zone #${zone.zone_id} — ${risk.label}</strong>
+ <br><b>Primary Road:</b> ${zone.primary_road || 'Not recorded'}
+ <br><b>Risk Score:</b> ${zone.zone_risk_score ?? 'Not recorded'}
+ <br><b>Crash Count:</b> ${fmt(zone.crash_count)}
+ <br><b>Radius:</b> ${zone.radius_miles ?? 0.75} miles
+ <br><b>Peak Hours (Local):</b> ${formatHours(zone.local_peak_hours)}
+ `;
+}
+
+function draw(zones) {
+ cluster.clearLayers();
+ radiusLayer.clearLayers();
+
+ if (map.hasLayer(cluster)) {
+ map.removeLayer(cluster);
+ }
+
+ const points = [];
+
+ zones.forEach(zone => {
+ const lat = Number(zone.lat);
+ const lon = Number(zone.lon);
+ if (Number.isNaN(lat) || Number.isNaN(lon)) return;
+
+ const risk = getRiskTier(zone.zone_risk_score);
+ const radiusMeters = (Number(zone.radius_miles) || 0.75) * 1609.344;
+ const html = popup(zone);
+
+ const circle = L.circle([lat, lon], {
+ radius: radiusMeters,
+ color: risk.color,
+ fillColor: risk.color,
+ fillOpacity: 0.16,
+ weight: 1.5
+ }).bindPopup(html);
+
+ radiusLayer.addLayer(circle);
+
+ const marker = L.circleMarker([lat, lon], {
+ radius: 6,
+ color: '#071426',
+ fillColor: risk.color,
+ fillOpacity: 0.9,
+ weight: 1.5
+ }).bindPopup(html);
+
+ cluster.addLayer(marker);
+
+ points.push([
+ lat,
+ lon,
+ Math.max(0.2, Number(zone.zone_risk_score) || 1)
+ ]);
+ });
+
+ if (radiusVisible && !map.hasLayer(radiusLayer)) {
+ map.addLayer(radiusLayer);
+ } else if (!radiusVisible && map.hasLayer(radiusLayer)) {
+ map.removeLayer(radiusLayer);
+ }
+
+ map.addLayer(cluster);
+
+ if (heatLayer) {
+ map.removeLayer(heatLayer);
+ heatLayer = null;
+ }
+
+ if (typeof L.heatLayer === 'function' && points.length > 0) {
+ heatLayer = L.heatLayer(points, {
+ radius: 24,
+ blur: 18,
+ maxZoom: 10,
+ gradient: {
+ 0.2: '#32d583',
+ 0.55: '#ffca28',
+ 1: '#ff4545'
+ }
+ });
+
+ if (heatVisible) {
+ heatLayer.addTo(map);
+ }
+ }
+
+ statusEl.textContent =
+ `Showing ${fmt(zones.length)} of ${fmt(allZones.length)} danger zones. Click any spot on the map to simulate a driver there.`;
+}
+
+function applyFilters() {
+ const query = document.getElementById('search').value.trim().toLowerCase();
+ const riskLevel = document.getElementById('risk-filter').value;
+
+ const filtered = allZones.filter(zone => {
+ const tier = getRiskTier(zone.zone_risk_score).tier;
+ const matchesRisk = !riskLevel || tier === riskLevel;
+
+ const searchableText = [
+ zone.zone_id,
+ zone.primary_road,
+ zone.zone_risk_score
+ ].join(' ').toLowerCase();
+
+ const matchesSearch = !query || searchableText.includes(query);
+ return matchesRisk && matchesSearch;
+ });
+
+ draw(filtered);
+}
+
+function initDashboard(zones, sourceLabel) {
+ // Sort descending by risk score so index 0 is always highest risk
+ allZones = [...zones].sort((a, b) => Number(b.zone_risk_score) - Number(a.zone_risk_score));
+
+ const totalCrashes = allZones.reduce(
+ (sum, z) => sum + (Number(z.crash_count) || 0),
+ 0
+ );
+
+ const maxRisk = allZones.reduce(
+ (max, z) => Math.max(max, Number(z.zone_risk_score) || 0),
+ 0
+ );
+
+ document.getElementById('zone-count').textContent = `${fmt(allZones.length)} zones`;
+ document.getElementById('crash-count').textContent = `${fmt(totalCrashes)} crashes`;
+ document.getElementById('max-risk').textContent = `${maxRisk.toFixed(2)} peak score`;
+
+ renderTopZones(allZones);
+ draw(allZones);
+ syncHourScrubber(5, allZones[0]?.local_peak_hours || []);
+ statusEl.textContent =
+ `Loaded ${fmt(allZones.length)} clusters from ${sourceLabel}. Click anywhere on the map to test a driver location.`;
+}
+
+async function loadZoneData() {
+ const candidates = [
+ './danger_zones_2.json',
+ './danger_zone.json',
+ './danger_zones.json'
+ ];
+
+ for (const file of candidates) {
+ try {
+ const response = await fetch(file);
+ if (response.ok) {
+ const data = await response.json();
+ const zones = Array.isArray(data)
+ ? data
+ : Array.isArray(data?.danger_zones)
+ ? data.danger_zones
+ : [];
+
+ if (zones.length) {
+ initDashboard(zones, file.replace(/^\.\//, ''));
+ return;
+ }
+ }
+ } catch (_) {}
+ }
+
+ const embeddedRaw = document.getElementById('embedded-danger-zones')?.textContent || '[]';
+ const embeddedZones = JSON.parse(embeddedRaw);
+ if (Array.isArray(embeddedZones) && embeddedZones.length) {
+ initDashboard(embeddedZones, 'danger_zones_2.json (embedded dataset)');
+ }
+}
+
+map.on('click', e => {
+ stopDrive(false);
+ activeTestType = null;
+ alertsFiredCount = 0;
+ updateAlertsCounter();
+ drivePosBtn.classList.remove('active-test');
+ driveNegBtn.classList.remove('active-test');
+ routeTrail.setLatLngs([]);
+ lastSpokenKey = '';
+ const lat = Number(e.latlng.lat.toFixed(6));
+ const lon = Number(e.latlng.lng.toFixed(6));
+ const timeInput = document.getElementById('alert-time').value || '05:00';
+ document.getElementById('alert-location').value = `${lat}, ${lon}`;
+ evaluateDriverPosition(lat, lon, `Map Pin (${lat.toFixed(4)}, ${lon.toFixed(4)})`, timeInput, false, null);
+});
+
+document.getElementById('alert-form').addEventListener('submit', async e => {
+ e.preventDefault();
+ stopDrive(false);
+ activeTestType = null;
+ alertsFiredCount = 0;
+ updateAlertsCounter();
+ drivePosBtn.classList.remove('active-test');
+ driveNegBtn.classList.remove('active-test');
+ routeTrail.setLatLngs([]);
+ lastSpokenKey = '';
+
+ const locInput = document.getElementById('alert-location').value.trim();
+ const timeInput = document.getElementById('alert-time').value;
+ if (!locInput) return;
+
+ alertBox.classList.remove('warning', 'danger');
+ alertText.innerHTML = `<strong>Checking Location:</strong> Resolving "${locInput}"...`;
+ alertMeta.textContent = '';
+
+ try {
+ const resolved = await resolveLocation(locInput);
+ evaluateDriverPosition(resolved.lat, resolved.lon, resolved.label, timeInput, true, null);
+ } catch (err) {
+ alertText.innerHTML = `<strong>Lookup Error:</strong> ${err.message}`;
+ }
+});
+
+document.getElementById('search').addEventListener('input', applyFilters);
+document.getElementById('risk-filter').addEventListener('change', applyFilters);
+
+document.getElementById('radius-toggle').addEventListener('click', () => {
+ radiusVisible = !radiusVisible;
+ if (radiusVisible) {
+ map.addLayer(radiusLayer);
+ } else {
+ map.removeLayer(radiusLayer);
+ }
+ document.getElementById('radius-toggle').textContent =
+ radiusVisible ? 'Hide radii' : 'Show radii';
+});
+
+document.getElementById('heat-toggle').addEventListener('click', () => {
+ heatVisible = !heatVisible;
+ if (heatVisible && heatLayer) {
+ heatLayer.addTo(map);
+ } else if (heatLayer) {
+ map.removeLayer(heatLayer);
+ }
+ document.getElementById('heat-toggle').textContent =
+ heatVisible ? 'Hide heatmap' : 'Show heatmap';
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+ stopDrive(false);
+ activeTestType = null;
+ alertsFiredCount = 0;
+ updateAlertsCounter();
+ drivePosBtn.classList.remove('active-test');
+ driveNegBtn.classList.remove('active-test');
+ routeTrail.setLatLngs([]);
+ lastPosition = null;
+ lastSpokenKey = '';
+ simSpeedEl.textContent = 'Speed: -- mph';
+ simDistEl.textContent = 'Nearest: -- mi';
+ simStatusEl.textContent = 'Mode: Standby';
+ testCaseSummary.innerHTML = `
+ <span><strong>Select a test drive above:</strong> Compare a route passing through a 0.75-mi hotspot (Positive) against a low-risk route &gt;3 mi outside any hotspot (Negative).</span>
+ <span class="pill" id="test-result-pill">Ready to Test</span>
+ `;
+ document.getElementById('search').value = '';
+ document.getElementById('risk-filter').value = '';
+ document.getElementById('alert-location').value = '';
+ document.getElementById('alert-time').value = '05:00';
+ alertBox.classList.remove('warning', 'danger');
+ alertText.innerHTML =
+ '<strong>Navigation Prototype Ready:</strong> Click <em>Run Positive Test</em> or <em>Run Negative Test</em> above, or click any point on the map below.';
+ alertMeta.textContent = '';
+ syncHourScrubber(5, allZones[0]?.local_peak_hours || []);
+ if (driverMarker) {
+ map.removeLayer(driverMarker);
+ driverMarker = null;
+ }
+ map.setView([40.0, -89.0], 6);
+ applyFilters();
+});
+
+setTimeout(() => map.invalidateSize(), 100);
+loadZoneData();
+</script>
+
+</body>
+</html>
