@@ -11,580 +11,579 @@
 
 <style>
 :root {
- --bg-deep: #050f1d;
- --bg-surface: #0d2036;
- --bg-elevated: #132d4b;
- --border-subtle: rgba(0, 191, 255, 0.22);
- --border-strong: #00bfff;
- --accent: #00bfff;
- --accent-soft: rgba(0, 191, 255, 0.14);
- --text-main: #f1f7fc;
- --text-muted: #b6cde2;
- --safe: #32d583;
- --warn: #ffca28;
- --danger: #ff4545;
+  --bg-deep: #050f1d;
+  --bg-surface: #0d2036;
+  --bg-elevated: #132d4b;
+  --border-subtle: rgba(0, 191, 255, 0.22);
+  --border-strong: #00bfff;
+  --accent: #00bfff;
+  --accent-soft: rgba(0, 191, 255, 0.14);
+  --text-main: #f1f7fc;
+  --text-muted: #b6cde2;
+  --safe: #32d583;
+  --warn: #ffca28;
+  --danger: #ff4545;
 }
 
 * {
- margin: 0;
- padding: 0;
- box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
- scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
- font-family: "Segoe UI", Arial, sans-serif;
- background: var(--bg-deep);
- color: var(--text-main);
- line-height: 1.5;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  line-height: 1.5;
 }
 
 header {
- background: rgba(5, 14, 28, 0.92);
- backdrop-filter: blur(10px);
- padding: 16px 8%;
- display: flex;
- justify-content: space-between;
- align-items: center;
- border-bottom: 1px solid var(--border-subtle);
- position: sticky;
- top: 0;
- z-index: 1000;
+  background: rgba(5, 14, 28, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 16px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .logo {
- color: var(--accent);
- font-size: 21px;
- font-weight: 800;
- letter-spacing: 0.5px;
- display: flex;
- align-items: center;
- gap: 8px;
+  color: var(--accent);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .logo-badge {
- font-size: 11px;
- font-weight: 700;
- color: #8bffb0;
- background: rgba(139, 255, 176, 0.12);
- border: 1px solid rgba(139, 255, 176, 0.35);
- padding: 2px 8px;
- border-radius: 999px;
- letter-spacing: 0.6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8bffb0;
+  background: rgba(139, 255, 176, 0.12);
+  border: 1px solid rgba(139, 255, 176, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.6px;
 }
 
 nav {
- display: flex;
- gap: 22px;
+  display: flex;
+  gap: 22px;
 }
 
 nav a {
- color: var(--text-main);
- text-decoration: none;
- font-size: 14px;
- font-weight: 600;
- transition: color 0.2s ease;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
 }
 
 nav a:hover {
- color: var(--accent);
+  color: var(--accent);
 }
 
 .hero {
- min-height: 390px;
- display: flex;
- flex-direction: column;
- justify-content: center;
- align-items: center;
- text-align: center;
- padding: 56px 20px;
- background:
- radial-gradient(circle at 50% 35%, rgba(0, 191, 255, 0.22), transparent 55%),
- radial-gradient(circle at 20% 80%, rgba(50, 213, 131, 0.08), transparent 45%),
- var(--bg-deep);
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 56px 20px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 191, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(50, 213, 131, 0.08), transparent 45%),
+    var(--bg-deep);
 }
 
 .hero h1 {
- font-size: clamp(34px, 6vw, 60px);
- color: #ffffff;
- margin-bottom: 14px;
- letter-spacing: 1.5px;
- text-shadow: 0 4px 24px rgba(0, 191, 255, 0.28);
+  font-size: clamp(34px, 6vw, 60px);
+  color: #ffffff;
+  margin-bottom: 14px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 4px 24px rgba(0, 191, 255, 0.28);
 }
 
 .hero h1 span {
- color: var(--accent);
+  color: var(--accent);
 }
 
 .hero p {
- font-size: 17px;
- color: var(--text-muted);
- max-width: 650px;
- line-height: 1.7;
+  font-size: 17px;
+  color: var(--text-muted);
+  max-width: 650px;
+  line-height: 1.7;
 }
 
 .tag {
- color: #8bffb0;
- border: 1px solid rgba(139, 255, 176, 0.45);
- background: rgba(139, 255, 176, 0.08);
- padding: 7px 16px;
- border-radius: 999px;
- margin-bottom: 20px;
- font-size: 12px;
- font-weight: 700;
- letter-spacing: 0.8px;
+  color: #8bffb0;
+  border: 1px solid rgba(139, 255, 176, 0.45);
+  background: rgba(139, 255, 176, 0.08);
+  padding: 7px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
 }
 
 .button {
- margin-top: 26px;
- padding: 13px 26px;
- background: var(--accent);
- color: #051120;
- text-decoration: none;
- border-radius: 8px;
- font-weight: 700;
- font-size: 14px;
- transition: transform 0.15s ease, box-shadow 0.2s ease;
- box-shadow: 0 6px 20px rgba(0, 191, 255, 0.28);
+  margin-top: 26px;
+  padding: 13px 26px;
+  background: var(--accent);
+  color: #051120;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 20px rgba(0, 191, 255, 0.28);
 }
 
 .button:hover {
- transform: translateY(-2px);
- box-shadow: 0 10px 24px rgba(0, 191, 255, 0.38);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 191, 255, 0.38);
 }
 
 section {
- padding: 56px 8%;
+  padding: 56px 8%;
 }
 
 .section-title {
- font-size: 28px;
- color: var(--accent);
- margin-bottom: 12px;
+  font-size: 28px;
+  color: var(--accent);
+  margin-bottom: 12px;
 }
 
 .description {
- color: var(--text-muted);
- line-height: 1.75;
- max-width: 880px;
- margin-bottom: 20px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 880px;
+  margin-bottom: 20px;
 }
 
 .cards {
- display: grid;
- grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
- gap: 18px;
- margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
 }
 
 .card {
- background: var(--bg-surface);
- border: 1px solid var(--border-subtle);
- border-radius: 12px;
- padding: 20px;
- transition: border-color 0.2s ease, transform 0.15s ease;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s ease, transform 0.15s ease;
 }
 
 .card:hover {
- border-color: rgba(0, 191, 255, 0.48);
- transform: translateY(-2px);
+  border-color: rgba(0, 191, 255, 0.48);
+  transform: translateY(-2px);
 }
 
 .card h3 {
- color: var(--accent);
- margin-bottom: 8px;
- font-size: 16px;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-size: 16px;
 }
 
 .card p {
- color: var(--text-muted);
- font-size: 14px;
- line-height: 1.6;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .stat-value {
- font-size: 24px;
- font-weight: 800;
- color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
 }
 
 .gmaps-sim {
- background: var(--bg-surface);
- border: 1px solid rgba(0, 191, 255, 0.32);
- border-radius: 14px;
- padding: 24px;
- margin: 24px 0;
- box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  background: var(--bg-surface);
+  border: 1px solid rgba(0, 191, 255, 0.32);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 24px 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
 .sim-header {
- display: flex;
- justify-content: space-between;
- align-items: center;
- flex-wrap: wrap;
- gap: 10px;
- margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
 .gmaps-sim h3 {
- color: var(--accent);
- font-size: 20px;
+  color: var(--accent);
+  font-size: 20px;
 }
 
 .telemetry-pills {
- display: flex;
- gap: 8px;
- flex-wrap: wrap;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .pill {
- font-size: 12px;
- font-weight: 700;
- padding: 4px 10px;
- border-radius: 999px;
- background: var(--bg-elevated);
- border: 1px solid rgba(255, 255, 255, 0.12);
- color: #d9ecff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d9ecff;
 }
 
 .pill.pos-badge {
- background: rgba(255, 69, 69, 0.18);
- border-color: rgba(255, 69, 69, 0.55);
- color: #ffb3b3;
+  background: rgba(255, 69, 69, 0.18);
+  border-color: rgba(255, 69, 69, 0.55);
+  color: #ffb3b3;
 }
 
 .pill.neg-badge {
- background: rgba(50, 213, 131, 0.18);
- border-color: rgba(50, 213, 131, 0.55);
- color: #b7f7d4;
+  background: rgba(50, 213, 131, 0.18);
+  border-color: rgba(50, 213, 131, 0.55);
+  color: #b7f7d4;
 }
 
 .gmaps-sub {
- color: var(--text-muted);
- font-size: 14px;
- margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 14px;
 }
 
-/* Positive vs Negative Geofence Test Showcase Box */
 .test-suite-bar {
- background: rgba(5, 15, 29, 0.65);
- border: 1px solid rgba(0, 191, 255, 0.26);
- border-radius: 10px;
- padding: 14px;
- margin-bottom: 14px;
+  background: rgba(5, 15, 29, 0.65);
+  border: 1px solid rgba(0, 191, 255, 0.26);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
 }
 
 .test-suite-top {
- display: flex;
- justify-content: space-between;
- align-items: center;
- flex-wrap: wrap;
- gap: 10px;
- margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .test-suite-title {
- font-size: 13px;
- font-weight: 700;
- color: #8bffb0;
- letter-spacing: 0.4px;
- text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8bffb0;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
 }
 
 .test-buttons {
- display: flex;
- gap: 10px;
- flex-wrap: wrap;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .preset-row {
- display: flex;
- gap: 10px;
- flex-wrap: wrap;
- margin-bottom: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
 
 .preset-btn {
- padding: 8px 13px;
- border-radius: 8px;
- border: 1px solid rgba(110, 175, 230, 0.35);
- background: var(--bg-elevated);
- color: #e9f5ff;
- font-size: 13px;
- font-weight: 600;
- cursor: pointer;
- transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(110, 175, 230, 0.35);
+  background: var(--bg-elevated);
+  color: #e9f5ff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
 .preset-btn:hover {
- background: #1b3e66;
- border-color: var(--accent);
+  background: #1b3e66;
+  border-color: var(--accent);
 }
 
 .preset-btn.drive-pos {
- background: rgba(153, 27, 27, 0.78);
- border-color: var(--danger);
- color: #ffe4e6;
+  background: rgba(153, 27, 27, 0.78);
+  border-color: var(--danger);
+  color: #ffe4e6;
 }
 
 .preset-btn.drive-pos:hover,
 .preset-btn.drive-pos.active-test {
- background: #dc2626;
- color: #ffffff;
- box-shadow: 0 0 14px rgba(255, 69, 69, 0.4);
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 69, 69, 0.4);
 }
 
 .preset-btn.drive-neg {
- background: rgba(20, 83, 45, 0.78);
- border-color: var(--safe);
- color: #dcffe9;
+  background: rgba(20, 83, 45, 0.78);
+  border-color: var(--safe);
+  color: #dcffe9;
 }
 
 .preset-btn.drive-neg:hover,
 .preset-btn.drive-neg.active-test {
- background: #16a34a;
- color: #ffffff;
- box-shadow: 0 0 14px rgba(50, 213, 131, 0.38);
+  background: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(50, 213, 131, 0.38);
 }
 
 .test-case-summary {
- font-size: 13px;
- color: #d6e9fc;
- background: var(--bg-surface);
- border: 1px solid rgba(255, 255, 255, 0.08);
- border-radius: 8px;
- padding: 8px 12px;
- display: flex;
- justify-content: space-between;
- align-items: center;
- flex-wrap: wrap;
- gap: 8px;
+  font-size: 13px;
+  color: #d6e9fc;
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .gmaps-form {
- display: flex;
- gap: 10px;
- flex-wrap: wrap;
- align-items: center;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .gmaps-form input,
 .gmaps-form select {
- padding: 10px 13px;
- border-radius: 8px;
- border: 1px solid #315574;
- background: var(--bg-deep);
- color: white;
- font-size: 14px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1px solid #315574;
+  background: var(--bg-deep);
+  color: white;
+  font-size: 14px;
 }
 
 .gmaps-form input[type="text"] {
- flex: 2;
- min-width: 220px;
+  flex: 2;
+  min-width: 220px;
 }
 
 .gmaps-form input[type="time"] {
- min-width: 125px;
+  min-width: 125px;
 }
 
 .gmaps-form button {
- padding: 10px 16px;
- border-radius: 8px;
- border: none;
- cursor: pointer;
- background: var(--accent);
- color: #051120;
- font-weight: 700;
- font-size: 13px;
- transition: opacity 0.15s ease;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #051120;
+  font-weight: 700;
+  font-size: 13px;
+  transition: opacity 0.15s ease;
 }
 
 .gmaps-form button:hover {
- opacity: 0.92;
+  opacity: 0.92;
 }
 
 .gmaps-form button.secondary {
- background: var(--bg-elevated);
- color: #d9ecff;
- border: 1px solid rgba(110, 175, 230, 0.35);
+  background: var(--bg-elevated);
+  color: #d9ecff;
+  border: 1px solid rgba(110, 175, 230, 0.35);
 }
 
 .hour-scrubber {
- margin-top: 14px;
- padding-top: 12px;
- border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .hour-scrubber-label {
- display: flex;
- justify-content: space-between;
- font-size: 12px;
- color: var(--text-muted);
- margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
 .hour-grid {
- display: grid;
- grid-template-columns: repeat(12, 1fr);
- gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
 }
 
 .hour-btn {
- padding: 6px 2px;
- font-size: 11px;
- font-weight: 700;
- border-radius: 6px;
- border: 1px solid rgba(255, 255, 255, 0.1);
- background: var(--bg-deep);
- color: var(--text-muted);
- cursor: pointer;
- transition: all 0.12s ease;
+  padding: 6px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-deep);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s ease;
 }
 
 .hour-btn.peak-hint {
- border-color: rgba(255, 202, 40, 0.45);
- color: #ffe58f;
+  border-color: rgba(255, 202, 40, 0.45);
+  color: #ffe58f;
 }
 
 .hour-btn.active {
- background: var(--accent);
- color: #051120;
- border-color: var(--accent);
+  background: var(--accent);
+  color: #051120;
+  border-color: var(--accent);
 }
 
 .alert-banner {
- background: #09192b;
- border: 1px solid #2e5272;
- border-left: 6px solid var(--safe);
- border-radius: 10px;
- padding: 16px 20px;
- margin-top: 16px;
- line-height: 1.6;
- transition: background 0.2s ease, border-color 0.2s ease;
+  background: #09192b;
+  border: 1px solid #2e5272;
+  border-left: 6px solid var(--safe);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  line-height: 1.6;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .alert-banner.warning {
- border-left-color: var(--warn);
- background: #27200b;
+  border-left-color: var(--warn);
+  background: #27200b;
 }
 
 .alert-banner.danger {
- border-left-color: var(--danger);
- background: #2e1015;
- animation: pulseDanger 1.8s infinite;
+  border-left-color: var(--danger);
+  background: #2e1015;
+  animation: pulseDanger 1.8s infinite;
 }
 
 @keyframes pulseDanger {
- 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 69, 69, 0.25); }
- 50% { box-shadow: 0 0 0 8px rgba(255, 69, 69, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 69, 69, 0.25); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 69, 69, 0); }
 }
 
 .alert-tip {
- display: none;
- margin-top: 10px;
- padding: 8px 12px;
- border-radius: 7px;
- background: rgba(255, 69, 69, 0.18);
- border: 1px solid rgba(255, 130, 130, 0.45);
- color: #ffe0e0;
- font-size: 13px;
- font-weight: 700;
+  display: none;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: rgba(255, 69, 69, 0.18);
+  border: 1px solid rgba(255, 130, 130, 0.45);
+  color: #ffe0e0;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .alert-banner.danger .alert-tip {
- display: block;
+  display: block;
 }
 
 .alert-meta {
- font-size: 13px;
- color: #d6e9fc;
- margin-top: 8px;
+  font-size: 13px;
+  color: #d6e9fc;
+  margin-top: 8px;
 }
 
 .top-zones {
- margin: 22px 0;
+  margin: 22px 0;
 }
 
 .top-zones h4 {
- color: #8bffb0;
- margin-bottom: 10px;
- font-size: 15px;
+  color: #8bffb0;
+  margin-bottom: 10px;
+  font-size: 15px;
 }
 
 .top-grid {
- display: grid;
- grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
- gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 12px;
 }
 
 .zone-chip {
- background: var(--bg-surface);
- border: 1px solid var(--border-subtle);
- border-radius: 10px;
- padding: 12px 14px;
- text-align: left;
- color: white;
- cursor: pointer;
- transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: left;
+  color: white;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
 }
 
 .zone-chip:hover {
- border-color: var(--accent);
- background: var(--bg-elevated);
- transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
 }
 
 .zone-chip strong {
- display: block;
- color: var(--accent);
- font-size: 14px;
- margin-bottom: 4px;
+  display: block;
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 4px;
 }
 
 .zone-chip span {
- display: block;
- font-size: 12px;
- color: var(--text-muted);
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 #map {
- width: 100%;
- height: 550px;
- border-radius: 14px;
- border: 2px solid var(--accent);
- z-index: 1;
- box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  width: 100%;
+  height: 550px;
+  border-radius: 14px;
+  border: 2px solid var(--accent);
+  z-index: 1;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .map-status {
- color: #8bffb0;
- margin: 14px 0;
- font-size: 14px;
+  color: #8bffb0;
+  margin: 14px 0;
+  font-size: 14px;
 }
 
 .legend {
- display: flex;
- gap: 22px;
- flex-wrap: wrap;
- margin: 18px 0;
- color: #d6e9fc;
- font-size: 14px;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+  color: #d6e9fc;
+  font-size: 14px;
 }
 
 .legend span {
- display: flex;
- align-items: center;
- gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .dot {
- width: 13px;
- height: 13px;
- border-radius: 50%;
- display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
 .green { background: var(--safe); }
@@ -592,82 +591,82 @@ section {
 .red { background: var(--danger); }
 
 .map-tools {
- display: flex;
- gap: 10px;
- flex-wrap: wrap;
- margin: 16px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
 }
 
 .map-tools input,
 .map-tools select,
 .map-tools button {
- padding: 10px 13px;
- border-radius: 8px;
- border: 1px solid #315574;
- background: var(--bg-surface);
- color: white;
- font-size: 13px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1px solid #315574;
+  background: var(--bg-surface);
+  color: white;
+  font-size: 13px;
 }
 
 .map-tools input {
- min-width: 220px;
- flex: 1;
+  min-width: 220px;
+  flex: 1;
 }
 
 .map-tools button {
- cursor: pointer;
- background: var(--accent);
- color: #051120;
- font-weight: 700;
- border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #051120;
+  font-weight: 700;
+  border: none;
 }
 
 .map-tools button:hover {
- opacity: 0.92;
+  opacity: 0.92;
 }
 
 .notice {
- background: var(--bg-surface);
- border-left: 4px solid var(--accent);
- padding: 18px;
- color: var(--text-muted);
- line-height: 1.7;
- margin-top: 20px;
- border-radius: 0 10px 10px 0;
+  background: var(--bg-surface);
+  border-left: 4px solid var(--accent);
+  padding: 18px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-top: 20px;
+  border-radius: 0 10px 10px 0;
 }
 
 footer {
- background: #040b16;
- text-align: center;
- padding: 28px;
- color: #8da9c2;
- border-top: 1px solid rgba(255, 255, 255, 0.08);
- font-size: 14px;
+  background: #040b16;
+  text-align: center;
+  padding: 28px;
+  color: #8da9c2;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
 }
 
 @media (max-width: 768px) {
- .hour-grid {
- grid-template-columns: repeat(8, 1fr);
- }
+  .hour-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
 }
 
 @media (max-width: 650px) {
- header {
- flex-direction: column;
- gap: 12px;
- }
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
 
- nav {
- gap: 14px;
- }
+  nav {
+    gap: 14px;
+  }
 
- nav a {
- font-size: 13px;
- }
+  nav a {
+    font-size: 13px;
+  }
 
- section {
- padding: 44px 5%;
- }
+  section {
+    padding: 44px 5%;
+  }
 }
 </style>
 </head>
@@ -675,238 +674,237 @@ footer {
 <body>
 
 <header>
- <div class="logo">⚡ STORM IDEA <span class="logo-badge">V2.2 LIVE</span></div>
+  <div class="logo">⚡ STORM IDEA <span class="logo-badge">V2.3 ROAD-SNAPPED</span></div>
 
- <nav>
- <a href="#home">Home</a>
- <a href="#problem">Problem</a>
- <a href="#solution">Solution</a>
- <a href="#map-section">Live Map</a>
- </nav>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#map-section">Live Map</a>
+  </nav>
 </header>
 
 <div class="hero" id="home">
- <div class="tag">WILDLIFE SAFETY • SMART TECHNOLOGY</div>
+  <div class="tag">WILDLIFE SAFETY • SMART TECHNOLOGY</div>
 
- <h1>OPERATION <span>DANGER ZONE</span></h1>
+  <h1>OPERATION <span>DANGER ZONE</span></h1>
 
- <p>
- Predicting Wildlife Danger Before It Happens.
- Protecting animals, drivers, and biodiversity
- through data-driven technology.
- </p>
+  <p>
+    Predicting Wildlife Danger Before It Happens.
+    Protecting animals, drivers, and biodiversity
+    through data-driven technology.
+  </p>
 
- <a href="#map-section" class="button">
- EXPLORE THE DANGER MAP ↓
- </a>
+  <a href="#map-section" class="button">
+    EXPLORE THE DANGER MAP ↓
+  </a>
 </div>
 
 <section id="problem">
- <h2 class="section-title">The Problem</h2>
+  <h2 class="section-title">The Problem</h2>
 
- <p class="description">
- Habitat fragmentation breaks large, continuous natural ecosystems into smaller, isolated patches of habitat—forcing wildlife to cross busy roads. Across Illinois, drivers experience over 14,000 deer-vehicle collisions every single year, causing severe damage to cars, hurting humans, and devastating local wildlife populations.
- </p>
+  <p class="description">
+    Habitat fragmentation breaks large, continuous natural ecosystems into smaller, isolated patches of habitat—forcing wildlife to cross busy roads. Across Illinois, drivers experience over 14,000 deer-vehicle collisions every single year, causing severe damage to cars, hurting humans, and devastating local wildlife populations.
+  </p>
 
- <div class="cards">
- <div class="card">
- <h3>🦌 Wildlife at Risk</h3>
- <p>Isolated habitat patches force animals across roadways, leading to injury and population loss.</p>
- </div>
+  <div class="cards">
+    <div class="card">
+      <h3>🦌 Wildlife at Risk</h3>
+      <p>Isolated habitat patches force animals across roadways, leading to injury and population loss.</p>
+    </div>
 
- <div class="card">
- <h3>🚗 Driver Safety</h3>
- <p>Over 14,000 deer-vehicle collisions happen in Illinois each year, risking vehicle damage and human injury.</p>
- </div>
+    <div class="card">
+      <h3>🚗 Driver Safety</h3>
+      <p>Over 14,000 deer-vehicle collisions happen in Illinois each year, risking vehicle damage and human injury.</p>
+    </div>
 
- <div class="card">
- <h3>🌳 Biodiversity</h3>
- <p>Fragmented habitats and road mortality disrupt wildlife movement and healthy ecosystems.</p>
- </div>
- </div>
+    <div class="card">
+      <h3>🌳 Biodiversity</h3>
+      <p>Fragmented habitats and road mortality disrupt wildlife movement and healthy ecosystems.</p>
+    </div>
+  </div>
 </section>
 
 <section id="solution">
- <h2 class="section-title">Our Solution</h2>
+  <h2 class="section-title">Our Solution</h2>
 
- <p class="description">
- We combine Illinois crash clusters with spatial proximity checks (0.75-mile buffer) and local peak crash hours to warn drivers right before they enter a high-risk crossing corridor.
- </p>
+  <p class="description">
+    We combine Illinois crash clusters with spatial proximity checks (0.75-mile buffer), real-road OSRM route geometry, and local peak crash hours to warn drivers right before they enter a high-risk crossing corridor.
+  </p>
 
- <div class="cards">
- <div class="card">
- <h3>01. Proximity Check</h3>
- <p>Uses the Haversine formula to measure real-world miles between a vehicle and each hotspot center.</p>
- </div>
+  <div class="cards">
+    <div class="card">
+      <h3>01. Proximity Check</h3>
+      <p>Uses the Haversine formula to measure real-world miles between a vehicle and each hotspot center.</p>
+    </div>
 
- <div class="card">
- <h3>02. Peak-Hour Filter</h3>
- <p>Matches the driver's current clock hour against each zone's historical peak collision hours.</p>
- </div>
+    <div class="card">
+      <h3>02. Peak-Hour Filter</h3>
+      <p>Matches the driver's current clock hour against each zone's historical peak collision hours.</p>
+    </div>
 
- <div class="card">
- <h3>03. Smart Driver Alert</h3>
- <p>Delivers a concise voice alert plus an on-screen speed and wildlife safety tip inside navigation apps.</p>
- </div>
- </div>
+    <div class="card">
+      <h3>03. Smart Driver Alert</h3>
+      <p>Delivers a concise voice alert plus an on-screen speed and wildlife safety tip inside navigation apps.</p>
+    </div>
+  </div>
 </section>
 
 <section id="map-section">
- <h2 class="section-title">Illinois Wildlife Danger Map</h2>
+  <h2 class="section-title">Illinois Wildlife Danger Map</h2>
 
- <p class="description">
- Explore DBSCAN danger zone clusters from <code>danger_zones_2.json</code>. Each red, yellow, or green circle marks a 0.75-mile alert buffer around a crash hotspot. <strong>Tip:</strong> Run a Positive vs. Negative geofence test drive, click anywhere on the map, or scrub across hours below.
- </p>
+  <p class="description">
+    Explore DBSCAN danger zone clusters from <code>danger_zones_2.json</code>. Each red, yellow, or green circle marks a 0.75-mile alert buffer around a crash hotspot. <strong>Tip:</strong> Run a road-snapped Positive vs. Negative geofence test drive, click anywhere on the map, or scrub across hours below.
+  </p>
 
- <div class="cards">
- <div class="card">
- <h3>Danger Zones</h3>
- <p class="stat-value" id="zone-count">Loading...</p>
- </div>
+  <div class="cards">
+    <div class="card">
+      <h3>Danger Zones</h3>
+      <p class="stat-value" id="zone-count">Loading...</p>
+    </div>
 
- <div class="card">
- <h3>Total Crashes</h3>
- <p class="stat-value" id="crash-count">Loading...</p>
- </div>
+    <div class="card">
+      <h3>Total Crashes</h3>
+      <p class="stat-value" id="crash-count">Loading...</p>
+    </div>
 
- <div class="card">
- <h3>Highest Risk Score</h3>
- <p class="stat-value" id="max-risk">Loading...</p>
- </div>
- </div>
+    <div class="card">
+      <h3>Highest Risk Score</h3>
+      <p class="stat-value" id="max-risk">Loading...</p>
+    </div>
+  </div>
 
- <div class="gmaps-sim">
- <div class="sim-header">
- <h3>🗺️ Driver Alert Simulator</h3>
- <div class="telemetry-pills">
- <span class="pill" id="sim-speed">Speed: -- mph</span>
- <span class="pill" id="sim-dist">Nearest: -- mi</span>
- <span class="pill" id="sim-alerts">Alerts Fired: 0</span>
- <span class="pill" id="sim-status">Mode: Standby</span>
- </div>
- </div>
+  <div class="gmaps-sim">
+    <div class="sim-header">
+      <h3>🗺️ Driver Alert Simulator</h3>
+      <div class="telemetry-pills">
+        <span class="pill" id="sim-speed">Speed: -- mph</span>
+        <span class="pill" id="sim-dist">Nearest: -- mi</span>
+        <span class="pill" id="sim-alerts">Alerts Fired: 0</span>
+        <span class="pill" id="sim-status">Mode: Standby</span>
+      </div>
+    </div>
 
- <p class="gmaps-sub">
- Validate both true-positive alert triggering and zero false-positive suppression, or inspect any Illinois coordinate and time of day.
- </p>
+    <p class="gmaps-sub">
+      Validate both true-positive alert triggering and zero false-positive suppression along OSRM real road geometry, or inspect any Illinois coordinate and time of day.
+    </p>
 
- <!-- Positive & Negative Geofence Test Suite -->
- <div class="test-suite-bar">
- <div class="test-suite-top">
- <span class="test-suite-title">🧪 Geofence Validation Suite (Positive vs. Negative Test)</span>
- <div class="test-buttons">
- <button type="button" class="preset-btn drive-pos" id="drive-pos-btn" onclick="startTestDrive('positive')">🚨 Run Positive Test (Enters Hotspot)</button>
- <button type="button" class="preset-btn drive-neg" id="drive-neg-btn" onclick="startTestDrive('negative')">✅ Run Negative Test (Safe Corridor)</button>
- <button type="button" class="preset-btn" id="drive-stop-btn" onclick="stopDrive(true)" style="display:none;">⏹ Stop Drive</button>
- </div>
- </div>
- <div class="test-case-summary" id="test-case-summary">
- <span><strong>Select a test drive above:</strong> Compare a route passing through a 0.75-mi hotspot (Positive) against a low-risk route &gt;3 mi outside any hotspot (Negative).</span>
- <span class="pill" id="test-result-pill">Ready to Test</span>
- </div>
- </div>
+    <div class="test-suite-bar">
+      <div class="test-suite-top">
+        <span class="test-suite-title">🧪 Geofence Validation Suite (Positive vs. Negative Test)</span>
+        <div class="test-buttons">
+          <button type="button" class="preset-btn drive-pos" id="drive-pos-btn" onclick="startTestDrive('positive')">🚨 Run Positive Test (Enters Hotspot)</button>
+          <button type="button" class="preset-btn drive-neg" id="drive-neg-btn" onclick="startTestDrive('negative')">✅ Run Negative Test (Safe Corridor)</button>
+          <button type="button" class="preset-btn" id="drive-stop-btn" onclick="stopDrive(true)" style="display:none;">⏹ Stop Drive</button>
+        </div>
+      </div>
+      <div class="test-case-summary" id="test-case-summary">
+        <span><strong>Select a test drive above:</strong> Compare a real-road route passing through a 0.75-mi hotspot (Positive) against a low-risk route &gt;3 mi outside any hotspot (Negative).</span>
+        <span class="pill" id="test-result-pill">Ready to Test</span>
+      </div>
+    </div>
 
- <div class="preset-row">
- <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '05:00')">🚨 Peak Pin (05:00)</button>
- <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '14:00')">⚠️ Off-Peak Pin (14:00)</button>
- <button type="button" class="preset-btn" onclick="runPreset(40.4842, -88.9937, 'Bloomington, IL', '12:00')">✅ Safe Pin (Bloomington)</button>
- <button type="button" class="preset-btn" onclick="setNowTime()">🕒 Use Current Time</button>
- </div>
+    <div class="preset-row">
+      <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '05:00')">🚨 Peak Pin (05:00)</button>
+      <button type="button" class="preset-btn" onclick="runPreset(39.015832, -90.243414, 'Us Hwy 67 (Zone #28)', '14:00')">⚠️ Off-Peak Pin (14:00)</button>
+      <button type="button" class="preset-btn" onclick="runPreset(40.4842, -88.9937, 'Bloomington, IL', '12:00')">✅ Safe Pin (Bloomington)</button>
+      <button type="button" class="preset-btn" onclick="setNowTime()">🕒 Use Current Time</button>
+    </div>
 
- <form id="alert-form" class="gmaps-form">
- <select id="target-zone-select" title="Select target hotspot for Positive/Negative drive simulation"></select>
- <input
- id="alert-location"
- type="text"
- placeholder="Enter location (e.g. Peoria, IL or 39.015832, -90.243414)"
- required
- >
- <input
- id="alert-time"
- type="time"
- value="05:00"
- required
- >
- <button type="submit">Check Location</button>
- <button id="voice-toggle" class="secondary" type="button">Voice: ON</button>
- </form>
+    <form id="alert-form" class="gmaps-form">
+      <select id="target-zone-select" title="Select target hotspot for Positive/Negative drive simulation"></select>
+      <input
+        id="alert-location"
+        type="text"
+        placeholder="Enter location (e.g. Peoria, IL or 39.015832, -90.243414)"
+        required
+      >
+      <input
+        id="alert-time"
+        type="time"
+        value="05:00"
+        required
+      >
+      <button type="submit">Check Location</button>
+      <button id="voice-toggle" class="secondary" type="button">Voice: ON</button>
+    </form>
 
- <div class="hour-scrubber">
- <div class="hour-scrubber-label">
- <span><strong>24-Hour Clock Scrubber</strong> (click any hour to test time-of-day risk)</span>
- <span id="peak-legend">Gold border = Peak crash hour for nearest zone</span>
- </div>
- <div class="hour-grid" id="hour-grid"></div>
- </div>
+    <div class="hour-scrubber">
+      <div class="hour-scrubber-label">
+        <span><strong>24-Hour Clock Scrubber</strong> (click any hour to test time-of-day risk)</span>
+        <span id="peak-legend">Gold border = Peak crash hour for nearest zone</span>
+      </div>
+      <div class="hour-grid" id="hour-grid"></div>
+    </div>
 
- <div id="alert-box" class="alert-banner">
- <div id="alert-text">
- <strong>Navigation Prototype Ready:</strong> Click <em>Run Positive Test</em> or <em>Run Negative Test</em> above, or click any point on the map below.
- </div>
- <div id="alert-tip" class="alert-tip">
- 🦌 Safety Tip: Slow down 10–15 mph • Use high beams if clear • Watch for multiple deer crossing together.
- </div>
- <div id="alert-meta" class="alert-meta"></div>
- </div>
- </div>
+    <div id="alert-box" class="alert-banner">
+      <div id="alert-text">
+        <strong>Navigation Prototype Ready:</strong> Click <em>Run Positive Test</em> or <em>Run Negative Test</em> above, or click any point on the map below.
+      </div>
+      <div id="alert-tip" class="alert-tip">
+        🦌 Safety Tip: Slow down 10–15 mph • Use high beams if clear • Watch for multiple deer crossing together.
+      </div>
+      <div id="alert-meta" class="alert-meta"></div>
+    </div>
+  </div>
 
- <div class="top-zones">
- <h4>🔥 Top 5 Highest-Risk Illinois Hotspots (Click to Inspect &amp; Test)</h4>
- <div class="top-grid" id="top-zones-grid"></div>
- </div>
+  <div class="top-zones">
+    <h4>🔥 Top 5 Highest-Risk Illinois Hotspots (Click to Inspect &amp; Test)</h4>
+    <div class="top-grid" id="top-zones-grid"></div>
+  </div>
 
- <div class="legend">
- <span><i class="dot green"></i> Moderate Risk (&lt; 12)</span>
- <span><i class="dot yellow"></i> Elevated Risk (12 – 19.9)</span>
- <span><i class="dot red"></i> High Risk (20+)</span>
- </div>
+  <div class="legend">
+    <span><i class="dot green"></i> Moderate Risk (&lt; 12)</span>
+    <span><i class="dot yellow"></i> Elevated Risk (12 – 19.9)</span>
+    <span><i class="dot red"></i> High Risk (20+)</span>
+  </div>
 
- <div class="map-tools">
- <input
- id="search"
- type="search"
- placeholder="Search road or zone ID (e.g. Us Hwy 67, I-74, 28)"
- >
+  <div class="map-tools">
+    <input
+      id="search"
+      type="search"
+      placeholder="Search road or zone ID (e.g. Us Hwy 67, I-74, 28)"
+    >
 
- <select id="risk-filter">
- <option value="">All risk levels</option>
- <option value="high">High Risk (20+)</option>
- <option value="elevated">Elevated Risk (12 – 19.9)</option>
- <option value="moderate">Moderate Risk (&lt; 12)</option>
- </select>
+    <select id="risk-filter">
+      <option value="">All risk levels</option>
+      <option value="high">High Risk (20+)</option>
+      <option value="elevated">Elevated Risk (12 – 19.9)</option>
+      <option value="moderate">Moderate Risk (&lt; 12)</option>
+    </select>
 
- <button id="radius-toggle" type="button">Hide radii</button>
- <button id="heat-toggle" type="button">Show heatmap</button>
- <button id="reset" type="button">Reset map</button>
- </div>
+    <button id="radius-toggle" type="button">Hide radii</button>
+    <button id="heat-toggle" type="button">Show heatmap</button>
+    <button id="reset" type="button">Reset map</button>
+  </div>
 
- <div id="map"></div>
+  <div id="map"></div>
 
- <p class="map-status" id="status">
- Loading danger zones...
- </p>
+  <p class="map-status" id="status">
+    Loading danger zones...
+  </p>
 
- <div class="notice">
- <strong>Why It Matters:</strong>
- Habitat fragmentation splits ecosystems into smaller patches, and Illinois sees over 14,000 deer-vehicle crashes every year. This prototype shows how a navigation app can combine danger zone coordinates, risk scores, and peak crash hours to warn drivers earlier.
- </div>
+  <div class="notice">
+    <strong>Why It Matters:</strong>
+    Habitat fragmentation splits ecosystems into smaller patches, and Illinois sees over 14,000 deer-vehicle crashes every year. This prototype combines real-road routing with Illinois danger zone coordinates, risk scores, and peak crash hours to warn drivers earlier.
+  </div>
 </section>
 
 <section>
- <h2 class="section-title">Our Mission</h2>
+  <h2 class="section-title">Our Mission</h2>
 
- <p class="description">
- Our goal is to help communities identify potential
- wildlife danger zones earlier, improve road safety,
- and protect biodiversity through smarter,
- data-driven decisions.
- </p>
+  <p class="description">
+    Our goal is to help communities identify potential
+    wildlife danger zones earlier, improve road safety,
+    and protect biodiversity through smarter,
+    data-driven decisions.
+  </p>
 </section>
 
 <footer>
- <p>⚡ STORM IDEA | OPERATION DANGER ZONE</p>
- <p style="margin-top:8px">Protecting Wildlife. Improving Safety. Inspiring Innovation.</p>
- <p style="margin-top:12px">Danger Zones Dataset | © OpenStreetMap contributors</p>
+  <p>⚡ STORM IDEA | OPERATION DANGER ZONE</p>
+  <p style="margin-top:8px">Protecting Wildlife. Improving Safety. Inspiring Innovation.</p>
+  <p style="margin-top:12px">Danger Zones Dataset | © OpenStreetMap contributors &amp; OSRM</p>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -921,8 +919,8 @@ footer {
 const map = L.map('map').setView([40.0, -89.0], 6);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
- attribution: '&copy; OpenStreetMap contributors',
- maxZoom: 18
+  attribution: '&copy; OpenStreetMap contributors',
+  maxZoom: 18
 }).addTo(map);
 
 const statusEl = document.getElementById('status');
@@ -942,17 +940,17 @@ const simStatusEl = document.getElementById('sim-status');
 const hourGridEl = document.getElementById('hour-grid');
 
 const cluster = L.markerClusterGroup({
- chunkedLoading: true,
- spiderfyOnMaxZoom: true,
- showCoverageOnHover: false
+  chunkedLoading: true,
+  spiderfyOnMaxZoom: true,
+  showCoverageOnHover: false
 });
 
 const radiusLayer = L.layerGroup().addTo(map);
 const routeTrail = L.polyline([], {
- color: '#00bfff',
- weight: 5,
- opacity: 0.9,
- dashArray: '8, 6'
+  color: '#00bfff',
+  weight: 5,
+  opacity: 0.92,
+  dashArray: '8, 6'
 }).addTo(map);
 
 let allZones = [];
@@ -969,723 +967,761 @@ let alertsFiredCount = 0;
 let activeTestType = null; // 'positive' | 'negative' | null
 
 function updateAlertsCounter() {
- simAlertsEl.textContent = `Alerts Fired: ${alertsFiredCount}`;
- if (alertsFiredCount > 0) {
- simAlertsEl.className = 'pill pos-badge';
- } else if (activeTestType === 'negative') {
- simAlertsEl.className = 'pill neg-badge';
- } else {
- simAlertsEl.className = 'pill';
- }
+  simAlertsEl.textContent = `Alerts Fired: ${alertsFiredCount}`;
+  if (alertsFiredCount > 0) {
+    simAlertsEl.className = 'pill pos-badge';
+  } else if (activeTestType === 'negative') {
+    simAlertsEl.className = 'pill neg-badge';
+  } else {
+    simAlertsEl.className = 'pill';
+  }
 }
 
 function buildHourScrubber() {
- hourGridEl.innerHTML = '';
- for (let h = 0; h < 24; h++) {
- const btn = document.createElement('button');
- btn.type = 'button';
- btn.className = 'hour-btn';
- btn.dataset.hour = String(h);
- btn.textContent = String(h).padStart(2, '0');
- btn.title = `Test ${String(h).padStart(2, '0')}:00`;
- btn.addEventListener('click', () => {
- stopDrive(false);
- const mins = (document.getElementById('alert-time').value || '05:00').split(':')[1] || '00';
- const nextTime = `${String(h).padStart(2, '0')}:${mins}`;
- document.getElementById('alert-time').value = nextTime;
- if (lastPosition) {
- evaluateDriverPosition(lastPosition.lat, lastPosition.lon, lastPosition.label, nextTime, false, null);
- } else {
- const top = allZones[0];
- if (top) {
- evaluateDriverPosition(Number(top.lat), Number(top.lon), `${top.primary_road} (Zone #${top.zone_id})`, nextTime, true, null);
- }
- }
- });
- hourGridEl.appendChild(btn);
- }
+  hourGridEl.innerHTML = '';
+  for (let h = 0; h < 24; h++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hour-btn';
+    btn.dataset.hour = String(h);
+    btn.textContent = String(h).padStart(2, '0');
+    btn.title = `Test ${String(h).padStart(2, '0')}:00`;
+    btn.addEventListener('click', () => {
+      stopDrive(false);
+      const mins = (document.getElementById('alert-time').value || '05:00').split(':')[1] || '00';
+      const nextTime = `${String(h).padStart(2, '0')}:${mins}`;
+      document.getElementById('alert-time').value = nextTime;
+      if (lastPosition) {
+        evaluateDriverPosition(lastPosition.lat, lastPosition.lon, lastPosition.label, nextTime, false, null);
+      } else {
+        const top = allZones[0];
+        if (top) {
+          evaluateDriverPosition(Number(top.lat), Number(top.lon), `${top.primary_road} (Zone #${top.zone_id})`, nextTime, true, null);
+        }
+      }
+    });
+    hourGridEl.appendChild(btn);
+  }
 }
 
 function syncHourScrubber(activeHour, peakHours) {
- const peakSet = new Set(Array.isArray(peakHours) ? peakHours.map(Number) : []);
- hourGridEl.querySelectorAll('.hour-btn').forEach(btn => {
- const h = Number(btn.dataset.hour);
- btn.classList.toggle('active', h === activeHour);
- btn.classList.toggle('peak-hint', peakSet.has(h));
- });
+  const peakSet = new Set(Array.isArray(peakHours) ? peakHours.map(Number) : []);
+  hourGridEl.querySelectorAll('.hour-btn').forEach(btn => {
+    const h = Number(btn.dataset.hour);
+    btn.classList.toggle('active', h === activeHour);
+    btn.classList.toggle('peak-hint', peakSet.has(h));
+  });
 }
 
 buildHourScrubber();
 
 voiceToggleBtn.addEventListener('click', () => {
- voiceEnabled = !voiceEnabled;
- voiceToggleBtn.textContent = `Voice: ${voiceEnabled ? 'ON' : 'OFF'}`;
- if (!voiceEnabled && 'speechSynthesis' in window) {
- window.speechSynthesis.cancel();
- }
+  voiceEnabled = !voiceEnabled;
+  voiceToggleBtn.textContent = `Voice: ${voiceEnabled ? 'ON' : 'OFF'}`;
+  if (!voiceEnabled && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
 });
 
 function playChime(urgent) {
- try {
- const AudioContextClass = window.AudioContext || window.webkitAudioContext;
- if (!AudioContextClass) return;
- if (!audioCtx) audioCtx = new AudioContextClass();
- if (audioCtx.state === 'suspended') audioCtx.resume();
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
 
- const now = audioCtx.currentTime;
- const notes = urgent ? [880, 1174.66] : [587.33, 440];
- notes.forEach((freq, i) => {
- const osc = audioCtx.createOscillator();
- const gain = audioCtx.createGain();
- osc.type = 'triangle';
- osc.frequency.setValueAtTime(freq, now + i * 0.14);
- gain.gain.setValueAtTime(0.001, now + i * 0.14);
- gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.14 + 0.02);
- gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.13);
- osc.connect(gain);
- gain.connect(audioCtx.destination);
- osc.start(now + i * 0.14);
- osc.stop(now + i * 0.14 + 0.14);
- });
- } catch (_) {}
+    const now = audioCtx.currentTime;
+    const notes = urgent ? [880, 1174.66] : [587.33, 440];
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + i * 0.14);
+      gain.gain.setValueAtTime(0.001, now + i * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.14 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.13);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.14);
+      osc.stop(now + i * 0.14 + 0.14);
+    });
+  } catch (_) {}
 }
 
 function speakAlert(message, urgent, key) {
- if (key && key !== lastSpokenKey) {
- lastSpokenKey = key;
- alertsFiredCount++;
- updateAlertsCounter();
- }
- if (!voiceEnabled) return;
- playChime(urgent);
- if ('speechSynthesis' in window) {
- window.speechSynthesis.cancel();
- window.speechSynthesis.speak(new SpeechSynthesisUtterance(message));
- }
+  if (key && key !== lastSpokenKey) {
+    lastSpokenKey = key;
+    alertsFiredCount++;
+    updateAlertsCounter();
+  }
+  if (!voiceEnabled) return;
+  playChime(urgent);
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(new SpeechSynthesisUtterance(message));
+  }
 }
 
 function fmt(number) {
- return Number(number || 0).toLocaleString();
+  return Number(number || 0).toLocaleString();
 }
 
 function getRiskTier(score) {
- const val = Number(score) || 0;
- if (val >= 20) return { tier: 'high', label: 'High Risk', color: '#ff4545' };
- if (val >= 12) return { tier: 'elevated', label: 'Elevated Risk', color: '#ffca28' };
- return { tier: 'moderate', label: 'Moderate Risk', color: '#32d583' };
+  const val = Number(score) || 0;
+  if (val >= 20) return { tier: 'high', label: 'High Risk', color: '#ff4545' };
+  if (val >= 12) return { tier: 'elevated', label: 'Elevated Risk', color: '#ffca28' };
+  return { tier: 'moderate', label: 'Moderate Risk', color: '#32d583' };
 }
 
 function formatHours(hours) {
- if (!Array.isArray(hours) || !hours.length) return 'Not recorded';
- return hours.map(h => `${String(h).padStart(2, '0')}:00`).join(', ');
+  if (!Array.isArray(hours) || !hours.length) return 'Not recorded';
+  return hours.map(h => `${String(h).padStart(2, '0')}:00`).join(', ');
 }
 
 function milesBetween(lat1, lon1, lat2, lon2) {
- const toRad = d => (d * Math.PI) / 180;
- const R = 3958.8;
- const dLat = toRad(lat2 - lat1);
- const dLon = toRad(lon2 - lon1);
- const a =
- Math.sin(dLat / 2) ** 2 +
- Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
- return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const toRad = d => (d * Math.PI) / 180;
+  const R = 3958.8;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// Fetch real road geometry via OSRM, with straight-line fallback if offline/unreachable
+async function fetchRoadPath(startLat, startLon, endLat, endLon, steps = 40) {
+  const url =
+    `https://router.project-osrm.org/route/v1/driving/` +
+    `${startLon},${startLat};${endLon},${endLat}` +
+    `?geometries=geojson&overview=full`;
+
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const json = await resp.json();
+    const coords = json?.routes?.[0]?.geometry?.coordinates;
+    if (!Array.isArray(coords) || coords.length < 2) throw new Error('No route geometry');
+    return {
+      path: coords.map(([lon, lat]) => [lat, lon]),
+      source: 'OSRM Real Road Network'
+    };
+  } catch (err) {
+    const fallback = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      fallback.push([
+        startLat + (endLat - startLat) * t,
+        startLon + (endLon - startLon) * t
+      ]);
+    }
+    return { path: fallback, source: `Fallback Path (${err.message})` };
+  }
 }
 
 function parseCoordinates(input) {
- const match = input.trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
- if (!match) return null;
- const lat = Number(match[1]);
- const lon = Number(match[2]);
- if (Number.isNaN(lat) || Number.isNaN(lon)) return null;
- if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
- return { lat, lon, label: `${lat.toFixed(4)}, ${lon.toFixed(4)}` };
+  const match = input.trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+  if (!match) return null;
+  const lat = Number(match[1]);
+  const lon = Number(match[2]);
+  if (Number.isNaN(lat) || Number.isNaN(lon)) return null;
+  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+  return { lat, lon, label: `${lat.toFixed(4)}, ${lon.toFixed(4)}` };
 }
 
 async function resolveLocation(input) {
- const coords = parseCoordinates(input);
- if (coords) return coords;
+  const coords = parseCoordinates(input);
+  if (coords) return coords;
 
- const query = input.toLowerCase().includes('illinois') || input.includes(',')
- ? input
- : `${input}, Illinois`;
+  const query = input.toLowerCase().includes('illinois') || input.includes(',')
+    ? input
+    : `${input}, Illinois`;
 
- const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
- const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
- if (!res.ok) throw new Error('Location lookup failed.');
+  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
+  const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+  if (!res.ok) throw new Error('Location lookup failed.');
 
- const results = await res.json();
- if (!results.length) {
- throw new Error(`Could not find "${input}". Try an Illinois city, road, or "lat, lon".`);
- }
+  const results = await res.json();
+  if (!results.length) {
+    throw new Error(`Could not find "${input}". Try an Illinois city, road, or "lat, lon".`);
+  }
 
- return {
- lat: Number(results[0].lat),
- lon: Number(results[0].lon),
- label: results[0].display_name.split(',').slice(0, 2).join(',')
- };
+  return {
+    lat: Number(results[0].lat),
+    lon: Number(results[0].lon),
+    label: results[0].display_name.split(',').slice(0, 2).join(',')
+  };
 }
 
 function evaluateDriverPosition(lat, lon, locationLabel, timeStr, zoomToSpot = true, speedMph = null) {
- if (!allZones.length) return;
+  if (!allZones.length) return;
 
- lastPosition = { lat, lon, label: locationLabel };
+  lastPosition = { lat, lon, label: locationLabel };
 
- const hour = Number((timeStr || '05:00').split(':')[0]);
- let closest = null;
- let minDist = Infinity;
+  const hour = Number((timeStr || '05:00').split(':')[0]);
+  let closest = null;
+  let minDist = Infinity;
 
- allZones.forEach(z => {
- const d = milesBetween(lat, lon, Number(z.lat), Number(z.lon));
- if (d < minDist) {
- minDist = d;
- closest = z;
- }
- });
+  allZones.forEach(z => {
+    const d = milesBetween(lat, lon, Number(z.lat), Number(z.lon));
+    if (d < minDist) {
+      minDist = d;
+      closest = z;
+    }
+  });
 
- if (!closest) return;
+  if (!closest) return;
 
- const zoneRadius = Number(closest.radius_miles) || 0.75;
- const peakHours = Array.isArray(closest.local_peak_hours) ? closest.local_peak_hours : [];
- const isPeakHour = peakHours.includes(hour);
- const formattedTime = `${String(hour).padStart(2, '0')}:${(timeStr || '00:00').split(':')[1] || '00'}`;
+  const zoneRadius = Number(closest.radius_miles) || 0.75;
+  const peakHours = Array.isArray(closest.local_peak_hours) ? closest.local_peak_hours : [];
+  const isPeakHour = peakHours.includes(hour);
+  const formattedTime = `${String(hour).padStart(2, '0')}:${(timeStr || '00:00').split(':')[1] || '00'}`;
 
- syncHourScrubber(hour, peakHours);
+  syncHourScrubber(hour, peakHours);
 
- const effectiveSpeed = speedMph !== null ? speedMph : (minDist <= zoneRadius && isPeakHour ? 42 : 55);
- const etaSeconds = Math.max(1, Math.round((minDist / Math.max(15, effectiveSpeed)) * 3600));
- const etaLabel = etaSeconds < 60 ? `${etaSeconds}s` : `${Math.round(etaSeconds / 60)}m`;
+  const effectiveSpeed = speedMph !== null ? speedMph : (minDist <= zoneRadius && isPeakHour ? 42 : 55);
+  const etaSeconds = Math.max(1, Math.round((minDist / Math.max(15, effectiveSpeed)) * 3600));
+  const etaLabel = etaSeconds < 60 ? `${etaSeconds}s` : `${Math.round(etaSeconds / 60)}m`;
 
- simSpeedEl.textContent = `Speed: ${effectiveSpeed} mph`;
- simDistEl.textContent = `Nearest: ${minDist.toFixed(2)} mi (${etaLabel})`;
+  simSpeedEl.textContent = `Speed: ${effectiveSpeed} mph`;
+  simDistEl.textContent = `Nearest: ${minDist.toFixed(2)} mi (${etaLabel})`;
 
- if (driverMarker) {
- driverMarker.setLatLng([lat, lon]);
- } else {
- driverMarker = L.circleMarker([lat, lon], {
- radius: 9,
- color: '#ffffff',
- fillColor: '#00bfff',
- fillOpacity: 1,
- weight: 3
- }).addTo(map);
- }
+  if (driverMarker) {
+    driverMarker.setLatLng([lat, lon]);
+  } else {
+    driverMarker = L.circleMarker([lat, lon], {
+      radius: 9,
+      color: '#ffffff',
+      fillColor: '#00bfff',
+      fillOpacity: 1,
+      weight: 3
+    }).addTo(map);
+  }
 
- driverMarker.bindPopup(`<strong>Simulated Car</strong><br>${locationLabel}<br>Time: ${formattedTime}`);
+  driverMarker.bindPopup(`<strong>Simulated Car</strong><br>${locationLabel}<br>Time: ${formattedTime}`);
 
- if (zoomToSpot) {
- map.setView([lat, lon], 12);
- }
+  if (zoomToSpot) {
+    map.setView([lat, lon], 12);
+  }
 
- alertBox.classList.remove('warning', 'danger');
+  alertBox.classList.remove('warning', 'danger');
 
- if (minDist <= zoneRadius && isPeakHour) {
- simStatusEl.textContent = 'Mode: HIGH-RISK ALERT';
- alertBox.classList.add('danger');
- alertText.innerHTML =
- `<strong>🚨 HIGH-RISK WILDLIFE ALERT:</strong> Danger zone active on <strong>${closest.primary_road}</strong> (Zone #${closest.zone_id}, ${minDist.toFixed(2)} mi away) at <strong>${formattedTime}</strong>.`;
- speakAlert(
- `Wildlife danger zone ahead on ${closest.primary_road}. Slow down and watch for deer.`,
- true,
- `${closest.zone_id}-peak-${hour}`
- );
- } else if (minDist <= zoneRadius) {
- simStatusEl.textContent = 'Mode: OFF-PEAK CAUTION';
- alertBox.classList.add('warning');
- alertText.innerHTML =
- `<strong>⚠️ OFF-PEAK CAUTION:</strong> Inside <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}, ${minDist.toFixed(2)} mi from center) at <strong>${formattedTime}</strong>.`;
- speakAlert(
- `Caution: wildlife zone on ${closest.primary_road}.`,
- false,
- `${closest.zone_id}-offpeak-${hour}`
- );
- } else if (minDist <= 2.5 && isPeakHour) {
- simStatusEl.textContent = 'Mode: APPROACHING ZONE';
- alertBox.classList.add('warning');
- alertText.innerHTML =
- `<strong>⚠️ APPROACHING ZONE:</strong> Entering <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}) in <strong>${minDist.toFixed(2)} mi</strong> during peak hour <strong>${formattedTime}</strong>.`;
- speakAlert(
- `Approaching wildlife zone on ${closest.primary_road}.`,
- false,
- `${closest.zone_id}-approach-${hour}`
- );
- } else {
- simStatusEl.textContent = activeTestType === 'negative' ? 'Mode: NEGATIVE TEST PASS' : 'Mode: SAFE MONITORING';
- lastSpokenKey = '';
- alertText.innerHTML =
- `<strong>✅ SAFE / MONITORING:</strong> At <strong>${locationLabel}</strong> (${formattedTime}), nearest hotspot is <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}) <strong>${minDist.toFixed(2)} mi</strong> away.`;
- }
+  if (minDist <= zoneRadius && isPeakHour) {
+    simStatusEl.textContent = 'Mode: HIGH-RISK ALERT';
+    alertBox.classList.add('danger');
+    alertText.innerHTML =
+      `<strong>🚨 HIGH-RISK WILDLIFE ALERT:</strong> Danger zone active on <strong>${closest.primary_road}</strong> (Zone #${closest.zone_id}, ${minDist.toFixed(2)} mi away) at <strong>${formattedTime}</strong>.`;
+    speakAlert(
+      `Wildlife danger zone ahead on ${closest.primary_road}. Slow down and watch for deer.`,
+      true,
+      `${closest.zone_id}-peak-${hour}`
+    );
+  } else if (minDist <= zoneRadius) {
+    simStatusEl.textContent = 'Mode: OFF-PEAK CAUTION';
+    alertBox.classList.add('warning');
+    alertText.innerHTML =
+      `<strong>⚠️ OFF-PEAK CAUTION:</strong> Inside <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}, ${minDist.toFixed(2)} mi from center) at <strong>${formattedTime}</strong>.`;
+    speakAlert(
+      `Caution: wildlife zone on ${closest.primary_road}.`,
+      false,
+      `${closest.zone_id}-offpeak-${hour}`
+    );
+  } else if (minDist <= 2.5 && isPeakHour) {
+    simStatusEl.textContent = 'Mode: APPROACHING ZONE';
+    alertBox.classList.add('warning');
+    alertText.innerHTML =
+      `<strong>⚠️ APPROACHING ZONE:</strong> Entering <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}) in <strong>${minDist.toFixed(2)} mi</strong> during peak hour <strong>${formattedTime}</strong>.`;
+    speakAlert(
+      `Approaching wildlife zone on ${closest.primary_road}.`,
+      false,
+      `${closest.zone_id}-approach-${hour}`
+    );
+  } else {
+    simStatusEl.textContent = activeTestType === 'negative' ? 'Mode: NEGATIVE TEST PASS' : 'Mode: SAFE MONITORING';
+    lastSpokenKey = '';
+    alertText.innerHTML =
+      `<strong>✅ SAFE / MONITORING:</strong> At <strong>${locationLabel}</strong> (${formattedTime}), nearest hotspot is <strong>Zone #${closest.zone_id}</strong> (${closest.primary_road}) <strong>${minDist.toFixed(2)} mi</strong> away.`;
+  }
 
- alertMeta.textContent =
- `Nearest Zone: #${closest.zone_id} (${closest.primary_road}) • Risk Score: ${closest.zone_risk_score} • Historical Crashes: ${closest.crash_count} • Peak Hours: ${formatHours(peakHours)}`;
+  alertMeta.textContent =
+    `Nearest Zone: #${closest.zone_id} (${closest.primary_road}) • Risk Score: ${closest.zone_risk_score} • Historical Crashes: ${closest.crash_count} • Peak Hours: ${formatHours(peakHours)}`;
 }
 
 function stopDrive(updateLabel = false) {
- if (driveTimer) {
- clearInterval(driveTimer);
- driveTimer = null;
- }
- driveStopBtn.style.display = 'none';
- if (updateLabel) {
- simStatusEl.textContent = 'Mode: Stopped';
- }
+  if (driveTimer) {
+    clearInterval(driveTimer);
+    driveTimer = null;
+  }
+  driveStopBtn.style.display = 'none';
+  if (updateLabel) {
+    simStatusEl.textContent = 'Mode: Stopped';
+  }
 }
 
 function runPreset(lat, lon, label, timeStr) {
- stopDrive(false);
- activeTestType = null;
- alertsFiredCount = 0;
- updateAlertsCounter();
- drivePosBtn.classList.remove('active-test');
- driveNegBtn.classList.remove('active-test');
- routeTrail.setLatLngs([]);
- lastSpokenKey = '';
- document.getElementById('alert-location').value = `${lat}, ${lon}`;
- document.getElementById('alert-time').value = timeStr;
- evaluateDriverPosition(lat, lon, label, timeStr, true, null);
+  stopDrive(false);
+  activeTestType = null;
+  alertsFiredCount = 0;
+  updateAlertsCounter();
+  drivePosBtn.classList.remove('active-test');
+  driveNegBtn.classList.remove('active-test');
+  routeTrail.setLatLngs([]);
+  lastSpokenKey = '';
+  document.getElementById('alert-location').value = `${lat}, ${lon}`;
+  document.getElementById('alert-time').value = timeStr;
+  evaluateDriverPosition(lat, lon, label, timeStr, true, null);
 }
 
 function setNowTime() {
- const now = new Date();
- const hh = String(now.getHours()).padStart(2, '0');
- const mm = String(now.getMinutes()).padStart(2, '0');
- const timeStr = `${hh}:${mm}`;
- document.getElementById('alert-time').value = timeStr;
- if (lastPosition) {
- evaluateDriverPosition(lastPosition.lat, lastPosition.lon, lastPosition.label, timeStr, false, null);
- }
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const timeStr = `${hh}:${mm}`;
+  document.getElementById('alert-time').value = timeStr;
+  if (lastPosition) {
+    evaluateDriverPosition(lastPosition.lat, lastPosition.lon, lastPosition.label, timeStr, false, null);
+  }
 }
 
-// Find a guaranteed safe corridor > 3.2 miles away from ALL 309 danger zones
+// Find a guaranteed safe corridor > 3.2 miles away from all loaded danger zones
 function findSafeCorridorNear(target) {
- const candidateOffsets = [
- [-0.045, 0.065],
- [0.055, 0.055],
- [-0.055, -0.055],
- [0.060, -0.050],
- [0.0, 0.080],
- [0.080, 0.0]
- ];
+  const candidateOffsets = [
+    [-0.045, 0.065],
+    [0.055, 0.055],
+    [-0.055, -0.055],
+    [0.060, -0.050],
+    [0.0, 0.080],
+    [0.080, 0.0]
+  ];
 
- for (const [dLat, dLon] of candidateOffsets) {
- const cLat = Number(target.lat) + dLat;
- const cLon = Number(target.lon) + dLon;
- const startLat = cLat - 0.014;
- const startLon = cLon - 0.014;
- const endLat = cLat + 0.014;
- const endLon = cLon + 0.014;
+  for (const [dLat, dLon] of candidateOffsets) {
+    const cLat = Number(target.lat) + dLat;
+    const cLon = Number(target.lon) + dLon;
+    const startLat = cLat - 0.014;
+    const startLon = cLon - 0.014;
+    const endLat = cLat + 0.014;
+    const endLon = cLon + 0.014;
 
- let minClearance = Infinity;
- for (let s = 0; s <= 10; s++) {
- const t = s / 10;
- const pLat = startLat + (endLat - startLat) * t;
- const pLon = startLon + (endLon - startLon) * t;
- for (const z of allZones) {
- const d = milesBetween(pLat, pLon, Number(z.lat), Number(z.lon));
- if (d < minClearance) minClearance = d;
- }
- }
- if (minClearance >= 3.2) {
- return { startLat, startLon, endLat, endLon, minClearance };
- }
- }
+    let minClearance = Infinity;
+    for (let s = 0; s <= 10; s++) {
+      const t = s / 10;
+      const pLat = startLat + (endLat - startLat) * t;
+      const pLon = startLon + (endLon - startLon) * t;
+      for (const z of allZones) {
+        const d = milesBetween(pLat, pLon, Number(z.lat), Number(z.lon));
+        if (d < minClearance) minClearance = d;
+      }
+    }
+    if (minClearance >= 3.2) {
+      return { startLat, startLon, endLat, endLon, minClearance };
+    }
+  }
 
- // Fallback offset
- const startLat = Number(target.lat) - 0.060;
- const startLon = Number(target.lon) + 0.060;
- return {
- startLat,
- startLon,
- endLat: startLat + 0.025,
- endLon: startLon + 0.025,
- minClearance: 3.5
- };
+  const startLat = Number(target.lat) - 0.060;
+  const startLon = Number(target.lon) + 0.060;
+  return {
+    startLat,
+    startLon,
+    endLat: startLat + 0.025,
+    endLon: startLon + 0.025,
+    minClearance: 3.5
+  };
 }
 
-function startTestDrive(mode) {
- stopDrive(false);
- if (!allZones.length) return;
+async function startTestDrive(mode) {
+  stopDrive(false);
+  if (!allZones.length) return;
 
- activeTestType = mode;
- alertsFiredCount = 0;
- lastSpokenKey = '';
- updateAlertsCounter();
- routeTrail.setLatLngs([]);
+  activeTestType = mode;
+  alertsFiredCount = 0;
+  lastSpokenKey = '';
+  updateAlertsCounter();
+  routeTrail.setLatLngs([]);
 
- drivePosBtn.classList.toggle('active-test', mode === 'positive');
- driveNegBtn.classList.toggle('active-test', mode === 'negative');
- driveStopBtn.style.display = 'inline-block';
+  drivePosBtn.classList.toggle('active-test', mode === 'positive');
+  driveNegBtn.classList.toggle('active-test', mode === 'negative');
+  driveStopBtn.style.display = 'inline-block';
 
- const selectedIdx = Number(targetZoneSelect.value || 0);
- const target = allZones[selectedIdx] || allZones[0];
- const peakHour = Array.isArray(target.local_peak_hours) && target.local_peak_hours.length
- ? target.local_peak_hours[0]
- : 5;
- const timeStr = `${String(peakHour).padStart(2, '0')}:00`;
- document.getElementById('alert-time').value = timeStr;
+  const selectedIdx = Number(targetZoneSelect.value || 0);
+  const target = allZones[selectedIdx] || allZones[0];
+  const peakHour = Array.isArray(target.local_peak_hours) && target.local_peak_hours.length
+    ? target.local_peak_hours[0]
+    : 5;
+  const timeStr = `${String(peakHour).padStart(2, '0')}:00`;
+  document.getElementById('alert-time').value = timeStr;
 
- let startLat, startLon, endLat, endLon, routeLabel;
+  let startLat, startLon, endLat, endLon, routeLabel;
 
- if (mode === 'positive') {
- routeTrail.setStyle({ color: '#ff4545' });
- startLat = Number(target.lat) - 0.024;
- startLon = Number(target.lon) - 0.024 * 0.85;
- endLat = Number(target.lat) + 0.024;
- endLon = Number(target.lon) + 0.024 * 0.85;
- routeLabel = `Positive Test Drive (${target.primary_road})`;
+  if (mode === 'positive') {
+    routeTrail.setStyle({ color: '#ff4545' });
+    startLat = Number(target.lat) - 0.024;
+    startLon = Number(target.lon) - 0.024 * 0.85;
+    endLat = Number(target.lat) + 0.024;
+    endLon = Number(target.lon) + 0.024 * 0.85;
+    routeLabel = `Positive Test Drive (${target.primary_road})`;
 
- testCaseSummary.innerHTML = `
- <span><strong>🚨 Positive Test Case (True Positive):</strong> Driving directly through <strong>Zone #${target.zone_id} (${target.primary_road})</strong> during peak hour <strong>${timeStr}</strong> &rarr; expects Approach Warning, High-Risk Red Alert &amp; Voice trigger.</span>
- <span class="pill pos-badge" id="test-result-pill">Testing Trigger...</span>
- `;
- } else {
- routeTrail.setStyle({ color: '#32d583' });
- const safeCorridor = findSafeCorridorNear(target);
- startLat = safeCorridor.startLat;
- startLon = safeCorridor.startLon;
- endLat = safeCorridor.endLat;
- endLon = safeCorridor.endLon;
- routeLabel = `Negative Test Drive (Safe Corridor near ${target.primary_road})`;
+    testCaseSummary.innerHTML = `
+      <span><strong>🚨 Positive Test Case (True Positive):</strong> Driving along real roads through <strong>Zone #${target.zone_id} (${target.primary_road})</strong> during peak hour <strong>${timeStr}</strong> &rarr; expects Approach Warning, High-Risk Red Alert &amp; Voice trigger.</span>
+      <span class="pill pos-badge" id="test-result-pill">Routing...</span>
+    `;
+  } else {
+    routeTrail.setStyle({ color: '#32d583' });
+    const safeCorridor = findSafeCorridorNear(target);
+    startLat = safeCorridor.startLat;
+    startLon = safeCorridor.startLon;
+    endLat = safeCorridor.endLat;
+    endLon = safeCorridor.endLon;
+    routeLabel = `Negative Test Drive (Safe Corridor near ${target.primary_road})`;
 
- testCaseSummary.innerHTML = `
- <span><strong>✅ Negative Test Case (True Negative):</strong> Driving along a low-risk corridor <strong>${safeCorridor.minClearance.toFixed(1)} mi outside</strong> any hotspot during peak hour <strong>${timeStr}</strong> &rarr; verifies zero false-positive alerts.</span>
- <span class="pill neg-badge" id="test-result-pill">Verifying Silence...</span>
- `;
- }
+    testCaseSummary.innerHTML = `
+      <span><strong>✅ Negative Test Case (True Negative):</strong> Driving along a low-risk corridor <strong>${safeCorridor.minClearance.toFixed(1)} mi outside</strong> any hotspot during peak hour <strong>${timeStr}</strong> &rarr; verifies zero false-positive alerts.</span>
+      <span class="pill neg-badge" id="test-result-pill">Routing...</span>
+    `;
+  }
 
- // Fit bounds to show both the drive path and the target hotspot circle for clear comparison
- const routeBounds = L.latLngBounds([
- [startLat, startLon],
- [endLat, endLon],
- [Number(target.lat), Number(target.lon)]
- ]).pad(0.25);
- map.fitBounds(routeBounds);
+  statusEl.textContent = `Fetching road route for ${routeLabel}...`;
+  const { path, source } = await fetchRoadPath(startLat, startLon, endLat, endLon);
+  statusEl.textContent = `Simulating ${routeLabel} via ${source} (${path.length} road points).`;
 
- let step = 0;
- const totalSteps = 32;
- driveTimer = setInterval(() => {
- step++;
- const progress = step / totalSteps;
- const lat = startLat + (endLat - startLat) * progress;
- const lon = startLon + (endLon - startLon) * progress;
- const distToCenter = milesBetween(lat, lon, Number(target.lat), Number(target.lon));
- const speed = mode === 'positive' && distToCenter <= (Number(target.radius_miles) || 0.75) ? 40 : 58;
+  const resultPill = document.getElementById('test-result-pill');
+  if (resultPill) {
+    resultPill.textContent = mode === 'positive' ? 'Testing Trigger...' : 'Verifying Silence...';
+  }
 
- document.getElementById('alert-location').value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
- routeTrail.addLatLng([lat, lon]);
- evaluateDriverPosition(lat, lon, routeLabel, timeStr, false, speed);
+  const routeBounds = L.latLngBounds([
+    ...path,
+    [Number(target.lat), Number(target.lon)]
+  ]).pad(0.25);
+  map.fitBounds(routeBounds);
 
- if (step >= totalSteps) {
- stopDrive(false);
- const resultPill = document.getElementById('test-result-pill');
- if (resultPill) {
- if (mode === 'positive') {
- resultPill.textContent = alertsFiredCount > 0
- ? `PASS (${alertsFiredCount} Alert Fired)`
- : 'Completed';
- } else {
- resultPill.textContent = alertsFiredCount === 0
- ? 'PASS (0 False Positives)'
- : `Triggered (${alertsFiredCount})`;
- }
- }
- }
- }, 240);
+  const totalSteps = 32;
+  let step = 0;
+
+  driveTimer = setInterval(() => {
+    const idx = Math.min(
+      path.length - 1,
+      Math.floor((step / totalSteps) * (path.length - 1))
+    );
+    const [lat, lon] = path[idx];
+    const distToCenter = milesBetween(lat, lon, Number(target.lat), Number(target.lon));
+    const speed = mode === 'positive' && distToCenter <= (Number(target.radius_miles) || 0.75) ? 40 : 58;
+
+    document.getElementById('alert-location').value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    routeTrail.addLatLng([lat, lon]);
+    evaluateDriverPosition(lat, lon, routeLabel, timeStr, false, speed);
+
+    step++;
+    if (step > totalSteps) {
+      stopDrive(false);
+      statusEl.textContent = `Completed ${routeLabel} via ${source}.`;
+      const finalPill = document.getElementById('test-result-pill');
+      if (finalPill) {
+        if (mode === 'positive') {
+          finalPill.textContent = alertsFiredCount > 0
+            ? `PASS (${alertsFiredCount} Alert Fired)`
+            : 'Completed';
+        } else {
+          finalPill.textContent = alertsFiredCount === 0
+            ? 'PASS (0 False Positives)'
+            : `Triggered (${alertsFiredCount})`;
+        }
+      }
+    }
+  }, 240);
 }
 
 function renderTopZones(zones) {
- const sorted = [...zones].sort((a, b) => Number(b.zone_risk_score) - Number(a.zone_risk_score));
+  const sorted = [...zones].sort((a, b) => Number(b.zone_risk_score) - Number(a.zone_risk_score));
 
- // Populate Target Hotspot selector with Top 25 zones
- targetZoneSelect.innerHTML = sorted.slice(0, 25).map((z, idx) => {
- return `<option value="${idx}">Target: #${z.zone_id} ${z.primary_road} (Score: ${z.zone_risk_score})</option>`;
- }).join('');
+  targetZoneSelect.innerHTML = sorted.slice(0, 25).map((z, idx) => {
+    return `<option value="${idx}">Target: #${z.zone_id} ${z.primary_road} (Score: ${z.zone_risk_score})</option>`;
+  }).join('');
 
- const topFive = sorted.slice(0, 5);
- const grid = document.getElementById('top-zones-grid');
- grid.innerHTML = topFive.map(z => {
- const peakH = Array.isArray(z.local_peak_hours) && z.local_peak_hours.length ? z.local_peak_hours[0] : 5;
- const timeStr = `${String(peakH).padStart(2, '0')}:00`;
- return `
- <button type="button" class="zone-chip" onclick="runPreset(${z.lat}, ${z.lon}, '${z.primary_road.replace(/'/g, "\\'")} (Zone #${z.zone_id})', '${timeStr}')">
- <strong>#${z.zone_id} • ${z.primary_road}</strong>
- <span>Risk Score: ${z.zone_risk_score} (${z.crash_count} crashes)</span>
- <span>Peak Hour Test: ${timeStr}</span>
- </button>
- `;
- }).join('');
+  const topFive = sorted.slice(0, 5);
+  const grid = document.getElementById('top-zones-grid');
+  grid.innerHTML = topFive.map(z => {
+    const peakH = Array.isArray(z.local_peak_hours) && z.local_peak_hours.length ? z.local_peak_hours[0] : 5;
+    const timeStr = `${String(peakH).padStart(2, '0')}:00`;
+    return `
+      <button type="button" class="zone-chip" onclick="runPreset(${z.lat}, ${z.lon}, '${z.primary_road.replace(/'/g, "\\'")} (Zone #${z.zone_id})', '${timeStr}')">
+        <strong>#${z.zone_id} • ${z.primary_road}</strong>
+        <span>Risk Score: ${z.zone_risk_score} (${z.crash_count} crashes)</span>
+        <span>Peak Hour Test: ${timeStr}</span>
+      </button>
+    `;
+  }).join('');
 }
 
 function popup(zone) {
- const risk = getRiskTier(zone.zone_risk_score);
- return `
- <strong>Zone #${zone.zone_id} — ${risk.label}</strong>
- <br><b>Primary Road:</b> ${zone.primary_road || 'Not recorded'}
- <br><b>Risk Score:</b> ${zone.zone_risk_score ?? 'Not recorded'}
- <br><b>Crash Count:</b> ${fmt(zone.crash_count)}
- <br><b>Radius:</b> ${zone.radius_miles ?? 0.75} miles
- <br><b>Peak Hours (Local):</b> ${formatHours(zone.local_peak_hours)}
- `;
+  const risk = getRiskTier(zone.zone_risk_score);
+  return `
+    <strong>Zone #${zone.zone_id} — ${risk.label}</strong>
+    <br><b>Primary Road:</b> ${zone.primary_road || 'Not recorded'}
+    <br><b>Risk Score:</b> ${zone.zone_risk_score ?? 'Not recorded'}
+    <br><b>Crash Count:</b> ${fmt(zone.crash_count)}
+    <br><b>Radius:</b> ${zone.radius_miles ?? 0.75} miles
+    <br><b>Peak Hours (Local):</b> ${formatHours(zone.local_peak_hours)}
+  `;
 }
 
 function draw(zones) {
- cluster.clearLayers();
- radiusLayer.clearLayers();
+  cluster.clearLayers();
+  radiusLayer.clearLayers();
 
- if (map.hasLayer(cluster)) {
- map.removeLayer(cluster);
- }
+  if (map.hasLayer(cluster)) {
+    map.removeLayer(cluster);
+  }
 
- const points = [];
+  const points = [];
 
- zones.forEach(zone => {
- const lat = Number(zone.lat);
- const lon = Number(zone.lon);
- if (Number.isNaN(lat) || Number.isNaN(lon)) return;
+  zones.forEach(zone => {
+    const lat = Number(zone.lat);
+    const lon = Number(zone.lon);
+    if (Number.isNaN(lat) || Number.isNaN(lon)) return;
 
- const risk = getRiskTier(zone.zone_risk_score);
- const radiusMeters = (Number(zone.radius_miles) || 0.75) * 1609.344;
- const html = popup(zone);
+    const risk = getRiskTier(zone.zone_risk_score);
+    const radiusMeters = (Number(zone.radius_miles) || 0.75) * 1609.344;
+    const html = popup(zone);
 
- const circle = L.circle([lat, lon], {
- radius: radiusMeters,
- color: risk.color,
- fillColor: risk.color,
- fillOpacity: 0.16,
- weight: 1.5
- }).bindPopup(html);
+    const circle = L.circle([lat, lon], {
+      radius: radiusMeters,
+      color: risk.color,
+      fillColor: risk.color,
+      fillOpacity: 0.16,
+      weight: 1.5
+    }).bindPopup(html);
 
- radiusLayer.addLayer(circle);
+    radiusLayer.addLayer(circle);
 
- const marker = L.circleMarker([lat, lon], {
- radius: 6,
- color: '#071426',
- fillColor: risk.color,
- fillOpacity: 0.9,
- weight: 1.5
- }).bindPopup(html);
+    const marker = L.circleMarker([lat, lon], {
+      radius: 6,
+      color: '#071426',
+      fillColor: risk.color,
+      fillOpacity: 0.9,
+      weight: 1.5
+    }).bindPopup(html);
 
- cluster.addLayer(marker);
+    cluster.addLayer(marker);
 
- points.push([
- lat,
- lon,
- Math.max(0.2, Number(zone.zone_risk_score) || 1)
- ]);
- });
+    points.push([
+      lat,
+      lon,
+      Math.max(0.2, Number(zone.zone_risk_score) || 1)
+    ]);
+  });
 
- if (radiusVisible && !map.hasLayer(radiusLayer)) {
- map.addLayer(radiusLayer);
- } else if (!radiusVisible && map.hasLayer(radiusLayer)) {
- map.removeLayer(radiusLayer);
- }
+  if (radiusVisible && !map.hasLayer(radiusLayer)) {
+    map.addLayer(radiusLayer);
+  } else if (!radiusVisible && map.hasLayer(radiusLayer)) {
+    map.removeLayer(radiusLayer);
+  }
 
- map.addLayer(cluster);
+  map.addLayer(cluster);
 
- if (heatLayer) {
- map.removeLayer(heatLayer);
- heatLayer = null;
- }
+  if (heatLayer) {
+    map.removeLayer(heatLayer);
+    heatLayer = null;
+  }
 
- if (typeof L.heatLayer === 'function' && points.length > 0) {
- heatLayer = L.heatLayer(points, {
- radius: 24,
- blur: 18,
- maxZoom: 10,
- gradient: {
- 0.2: '#32d583',
- 0.55: '#ffca28',
- 1: '#ff4545'
- }
- });
+  if (typeof L.heatLayer === 'function' && points.length > 0) {
+    heatLayer = L.heatLayer(points, {
+      radius: 24,
+      blur: 18,
+      maxZoom: 10,
+      gradient: {
+        0.2: '#32d583',
+        0.55: '#ffca28',
+        1: '#ff4545'
+      }
+    });
 
- if (heatVisible) {
- heatLayer.addTo(map);
- }
- }
+    if (heatVisible) {
+      heatLayer.addTo(map);
+    }
+  }
 
- statusEl.textContent =
- `Showing ${fmt(zones.length)} of ${fmt(allZones.length)} danger zones. Click any spot on the map to simulate a driver there.`;
+  statusEl.textContent =
+    `Showing ${fmt(zones.length)} of ${fmt(allZones.length)} danger zones. Click any spot on the map to simulate a driver there.`;
 }
 
 function applyFilters() {
- const query = document.getElementById('search').value.trim().toLowerCase();
- const riskLevel = document.getElementById('risk-filter').value;
+  const query = document.getElementById('search').value.trim().toLowerCase();
+  const riskLevel = document.getElementById('risk-filter').value;
 
- const filtered = allZones.filter(zone => {
- const tier = getRiskTier(zone.zone_risk_score).tier;
- const matchesRisk = !riskLevel || tier === riskLevel;
+  const filtered = allZones.filter(zone => {
+    const tier = getRiskTier(zone.zone_risk_score).tier;
+    const matchesRisk = !riskLevel || tier === riskLevel;
 
- const searchableText = [
- zone.zone_id,
- zone.primary_road,
- zone.zone_risk_score
- ].join(' ').toLowerCase();
+    const searchableText = [
+      zone.zone_id,
+      zone.primary_road,
+      zone.zone_risk_score
+    ].join(' ').toLowerCase();
 
- const matchesSearch = !query || searchableText.includes(query);
- return matchesRisk && matchesSearch;
- });
+    const matchesSearch = !query || searchableText.includes(query);
+    return matchesRisk && matchesSearch;
+  });
 
- draw(filtered);
+  draw(filtered);
 }
 
 function initDashboard(zones, sourceLabel) {
- // Sort descending by risk score so index 0 is always highest risk
- allZones = [...zones].sort((a, b) => Number(b.zone_risk_score) - Number(a.zone_risk_score));
+  allZones = [...zones].sort((a, b) => Number(b.zone_risk_score) - Number(a.zone_risk_score));
 
- const totalCrashes = allZones.reduce(
- (sum, z) => sum + (Number(z.crash_count) || 0),
- 0
- );
+  const totalCrashes = allZones.reduce(
+    (sum, z) => sum + (Number(z.crash_count) || 0),
+    0
+  );
 
- const maxRisk = allZones.reduce(
- (max, z) => Math.max(max, Number(z.zone_risk_score) || 0),
- 0
- );
+  const maxRisk = allZones.reduce(
+    (max, z) => Math.max(max, Number(z.zone_risk_score) || 0),
+    0
+  );
 
- document.getElementById('zone-count').textContent = `${fmt(allZones.length)} zones`;
- document.getElementById('crash-count').textContent = `${fmt(totalCrashes)} crashes`;
- document.getElementById('max-risk').textContent = `${maxRisk.toFixed(2)} peak score`;
+  document.getElementById('zone-count').textContent = `${fmt(allZones.length)} zones`;
+  document.getElementById('crash-count').textContent = `${fmt(totalCrashes)} crashes`;
+  document.getElementById('max-risk').textContent = `${maxRisk.toFixed(2)} peak score`;
 
- renderTopZones(allZones);
- draw(allZones);
- syncHourScrubber(5, allZones[0]?.local_peak_hours || []);
- statusEl.textContent =
- `Loaded ${fmt(allZones.length)} clusters from ${sourceLabel}. Click anywhere on the map to test a driver location.`;
+  renderTopZones(allZones);
+  draw(allZones);
+  syncHourScrubber(5, allZones[0]?.local_peak_hours || []);
+  statusEl.textContent =
+    `Loaded ${fmt(allZones.length)} clusters from ${sourceLabel}. Click anywhere on the map to test a driver location.`;
 }
 
 async function loadZoneData() {
- const candidates = [
- './danger_zones_2.json',
- './danger_zone.json',
- './danger_zones.json'
- ];
+  const candidates = [
+    './danger_zones_2.json',
+    './danger_zone.json',
+    './danger_zones.json'
+  ];
 
- for (const file of candidates) {
- try {
- const response = await fetch(file);
- if (response.ok) {
- const data = await response.json();
- const zones = Array.isArray(data)
- ? data
- : Array.isArray(data?.danger_zones)
- ? data.danger_zones
- : [];
+  for (const file of candidates) {
+    try {
+      const response = await fetch(file);
+      if (response.ok) {
+        const data = await response.json();
+        const zones = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.danger_zones)
+          ? data.danger_zones
+          : [];
 
- if (zones.length) {
- initDashboard(zones, file.replace(/^\.\//, ''));
- return;
- }
- }
- } catch (_) {}
- }
+        if (zones.length) {
+          initDashboard(zones, file.replace(/^\.\//, ''));
+          return;
+        }
+      }
+    } catch (_) {}
+  }
 
- const embeddedRaw = document.getElementById('embedded-danger-zones')?.textContent || '[]';
- const embeddedZones = JSON.parse(embeddedRaw);
- if (Array.isArray(embeddedZones) && embeddedZones.length) {
- initDashboard(embeddedZones, 'danger_zones_2.json (embedded dataset)');
- }
+  const embeddedRaw = document.getElementById('embedded-danger-zones')?.textContent || '[]';
+  const embeddedZones = JSON.parse(embeddedRaw);
+  if (Array.isArray(embeddedZones) && embeddedZones.length) {
+    initDashboard(embeddedZones, 'danger_zones_2.json (embedded dataset)');
+  }
 }
 
 map.on('click', e => {
- stopDrive(false);
- activeTestType = null;
- alertsFiredCount = 0;
- updateAlertsCounter();
- drivePosBtn.classList.remove('active-test');
- driveNegBtn.classList.remove('active-test');
- routeTrail.setLatLngs([]);
- lastSpokenKey = '';
- const lat = Number(e.latlng.lat.toFixed(6));
- const lon = Number(e.latlng.lng.toFixed(6));
- const timeInput = document.getElementById('alert-time').value || '05:00';
- document.getElementById('alert-location').value = `${lat}, ${lon}`;
- evaluateDriverPosition(lat, lon, `Map Pin (${lat.toFixed(4)}, ${lon.toFixed(4)})`, timeInput, false, null);
+  stopDrive(false);
+  activeTestType = null;
+  alertsFiredCount = 0;
+  updateAlertsCounter();
+  drivePosBtn.classList.remove('active-test');
+  driveNegBtn.classList.remove('active-test');
+  routeTrail.setLatLngs([]);
+  lastSpokenKey = '';
+  const lat = Number(e.latlng.lat.toFixed(6));
+  const lon = Number(e.latlng.lng.toFixed(6));
+  const timeInput = document.getElementById('alert-time').value || '05:00';
+  document.getElementById('alert-location').value = `${lat}, ${lon}`;
+  evaluateDriverPosition(lat, lon, `Map Pin (${lat.toFixed(4)}, ${lon.toFixed(4)})`, timeInput, false, null);
 });
 
 document.getElementById('alert-form').addEventListener('submit', async e => {
- e.preventDefault();
- stopDrive(false);
- activeTestType = null;
- alertsFiredCount = 0;
- updateAlertsCounter();
- drivePosBtn.classList.remove('active-test');
- driveNegBtn.classList.remove('active-test');
- routeTrail.setLatLngs([]);
- lastSpokenKey = '';
+  e.preventDefault();
+  stopDrive(false);
+  activeTestType = null;
+  alertsFiredCount = 0;
+  updateAlertsCounter();
+  drivePosBtn.classList.remove('active-test');
+  driveNegBtn.classList.remove('active-test');
+  routeTrail.setLatLngs([]);
+  lastSpokenKey = '';
 
- const locInput = document.getElementById('alert-location').value.trim();
- const timeInput = document.getElementById('alert-time').value;
- if (!locInput) return;
+  const locInput = document.getElementById('alert-location').value.trim();
+  const timeInput = document.getElementById('alert-time').value;
+  if (!locInput) return;
 
- alertBox.classList.remove('warning', 'danger');
- alertText.innerHTML = `<strong>Checking Location:</strong> Resolving "${locInput}"...`;
- alertMeta.textContent = '';
+  alertBox.classList.remove('warning', 'danger');
+  alertText.innerHTML = `<strong>Checking Location:</strong> Resolving "${locInput}"...`;
+  alertMeta.textContent = '';
 
- try {
- const resolved = await resolveLocation(locInput);
- evaluateDriverPosition(resolved.lat, resolved.lon, resolved.label, timeInput, true, null);
- } catch (err) {
- alertText.innerHTML = `<strong>Lookup Error:</strong> ${err.message}`;
- }
+  try {
+    const resolved = await resolveLocation(locInput);
+    evaluateDriverPosition(resolved.lat, resolved.lon, resolved.label, timeInput, true, null);
+  } catch (err) {
+    alertText.innerHTML = `<strong>Lookup Error:</strong> ${err.message}`;
+  }
 });
 
 document.getElementById('search').addEventListener('input', applyFilters);
 document.getElementById('risk-filter').addEventListener('change', applyFilters);
 
 document.getElementById('radius-toggle').addEventListener('click', () => {
- radiusVisible = !radiusVisible;
- if (radiusVisible) {
- map.addLayer(radiusLayer);
- } else {
- map.removeLayer(radiusLayer);
- }
- document.getElementById('radius-toggle').textContent =
- radiusVisible ? 'Hide radii' : 'Show radii';
+  radiusVisible = !radiusVisible;
+  if (radiusVisible) {
+    map.addLayer(radiusLayer);
+  } else {
+    map.removeLayer(radiusLayer);
+  }
+  document.getElementById('radius-toggle').textContent =
+    radiusVisible ? 'Hide radii' : 'Show radii';
 });
 
 document.getElementById('heat-toggle').addEventListener('click', () => {
- heatVisible = !heatVisible;
- if (heatVisible && heatLayer) {
- heatLayer.addTo(map);
- } else if (heatLayer) {
- map.removeLayer(heatLayer);
- }
- document.getElementById('heat-toggle').textContent =
- heatVisible ? 'Hide heatmap' : 'Show heatmap';
+  heatVisible = !heatVisible;
+  if (heatVisible && heatLayer) {
+    heatLayer.addTo(map);
+  } else if (heatLayer) {
+    map.removeLayer(heatLayer);
+  }
+  document.getElementById('heat-toggle').textContent =
+    heatVisible ? 'Hide heatmap' : 'Show heatmap';
 });
 
 document.getElementById('reset').addEventListener('click', () => {
- stopDrive(false);
- activeTestType = null;
- alertsFiredCount = 0;
- updateAlertsCounter();
- drivePosBtn.classList.remove('active-test');
- driveNegBtn.classList.remove('active-test');
- routeTrail.setLatLngs([]);
- lastPosition = null;
- lastSpokenKey = '';
- simSpeedEl.textContent = 'Speed: -- mph';
- simDistEl.textContent = 'Nearest: -- mi';
- simStatusEl.textContent = 'Mode: Standby';
- testCaseSummary.innerHTML = `
- <span><strong>Select a test drive above:</strong> Compare a route passing through a 0.75-mi hotspot (Positive) against a low-risk route &gt;3 mi outside any hotspot (Negative).</span>
- <span class="pill" id="test-result-pill">Ready to Test</span>
- `;
- document.getElementById('search').value = '';
- document.getElementById('risk-filter').value = '';
- document.getElementById('alert-location').value = '';
- document.getElementById('alert-time').value = '05:00';
- alertBox.classList.remove('warning', 'danger');
- alertText.innerHTML =
- '<strong>Navigation Prototype Ready:</strong> Click <em>Run Positive Test</em> or <em>Run Negative Test</em> above, or click any point on the map below.';
- alertMeta.textContent = '';
- syncHourScrubber(5, allZones[0]?.local_peak_hours || []);
- if (driverMarker) {
- map.removeLayer(driverMarker);
- driverMarker = null;
- }
- map.setView([40.0, -89.0], 6);
- applyFilters();
+  stopDrive(false);
+  activeTestType = null;
+  alertsFiredCount = 0;
+  updateAlertsCounter();
+  drivePosBtn.classList.remove('active-test');
+  driveNegBtn.classList.remove('active-test');
+  routeTrail.setLatLngs([]);
+  lastPosition = null;
+  lastSpokenKey = '';
+  simSpeedEl.textContent = 'Speed: -- mph';
+  simDistEl.textContent = 'Nearest: -- mi';
+  simStatusEl.textContent = 'Mode: Standby';
+  testCaseSummary.innerHTML = `
+    <span><strong>Select a test drive above:</strong> Compare a real-road route passing through a 0.75-mi hotspot (Positive) against a low-risk route &gt;3 mi outside any hotspot (Negative).</span>
+    <span class="pill" id="test-result-pill">Ready to Test</span>
+  `;
+  document.getElementById('search').value = '';
+  document.getElementById('risk-filter').value = '';
+  document.getElementById('alert-location').value = '';
+  document.getElementById('alert-time').value = '05:00';
+  alertBox.classList.remove('warning', 'danger');
+  alertText.innerHTML =
+    '<strong>Navigation Prototype Ready:</strong> Click <em>Run Positive Test</em> or <em>Run Negative Test</em> above, or click any point on the map below.';
+  alertMeta.textContent = '';
+  syncHourScrubber(5, allZones[0]?.local_peak_hours || []);
+  if (driverMarker) {
+    map.removeLayer(driverMarker);
+    driverMarker = null;
+  }
+  map.setView([40.0, -89.0], 6);
+  applyFilters();
 });
 
 setTimeout(() => map.invalidateSize(), 100);
