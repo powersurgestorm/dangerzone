@@ -8,17 +8,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --bg-card-hover: #334155;
+            --bg-dark: #071310;
+            --bg-surface: #0d211c;
+            --bg-card: #122c25;
+            --bg-card-hover: #183a31;
+            --accent-emerald: #10b981;
+            --accent-emerald-glow: rgba(16, 185, 129, 0.25);
             --accent-amber: #f59e0b;
             --accent-amber-glow: rgba(245, 158, 11, 0.25);
             --accent-red: #ef4444;
-            --accent-green: #10b981;
-            --accent-blue: #3b82f6;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-subtle: rgba(255, 255, 255, 0.1);
+            --accent-blue: #38bdf8;
+            --text-main: #f0fdf4;
+            --text-muted: #94b8ad;
+            --border-subtle: rgba(16, 185, 129, 0.18);
         }
 
         * {
@@ -34,20 +36,20 @@
             line-height: 1.65;
         }
 
-        /* Top Navigation & Tab Bar */
+        /* Sticky Header & Tab Bar */
         nav {
-            background: rgba(15, 23, 42, 0.94);
+            background: rgba(7, 19, 16, 0.94);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 0.85rem 2rem;
+            padding: 0.85rem 1.75rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
         .logo {
@@ -55,48 +57,65 @@
             align-items: center;
             gap: 0.65rem;
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             letter-spacing: -0.02em;
             color: var(--text-main);
-            text-decoration: none;
             cursor: pointer;
+        }
+
+        .logo span.tag {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: var(--accent-emerald);
+            font-size: 0.72rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            font-weight: 700;
         }
 
         .tab-switcher {
             display: flex;
-            background: #090d16;
-            padding: 0.3rem;
+            background: #040c0a;
+            padding: 0.28rem;
             border-radius: 0.85rem;
             border: 1px solid var(--border-subtle);
             gap: 0.25rem;
+            flex-wrap: wrap;
         }
 
         .tab-btn {
             background: transparent;
             border: none;
             color: var(--text-muted);
-            padding: 0.55rem 1.2rem;
-            border-radius: 0.65rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: 0.62rem;
             font-weight: 600;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: all 0.2s;
             display: flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.4rem;
         }
 
         .tab-btn:hover {
             color: var(--text-main);
+            background: rgba(16, 185, 129, 0.08);
         }
 
         .tab-btn.active {
+            background: var(--accent-emerald);
+            color: #04130e;
+            box-shadow: 0 2px 12px var(--accent-emerald-glow);
+        }
+
+        .tab-btn.solution-highlight.active {
             background: var(--accent-amber);
             color: #0f172a;
             box-shadow: 0 2px 12px var(--accent-amber-glow);
         }
 
-        /* Tab Views */
+        /* Tab Panels */
         .tab-panel {
             display: none;
             animation: fadeIn 0.28s ease;
@@ -111,9 +130,9 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Hero Section */
+        /* Shared Layout */
         .hero {
-            max-width: 1040px;
+            max-width: 1080px;
             margin: 0 auto;
             padding: 3.5rem 1.5rem 2rem;
             text-align: center;
@@ -123,14 +142,20 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            color: var(--accent-amber);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            color: var(--accent-emerald);
             padding: 0.4rem 1rem;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             margin-bottom: 1.25rem;
+        }
+
+        .pill-amber {
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: var(--accent-amber);
         }
 
         .pill-red {
@@ -147,16 +172,12 @@
             margin-bottom: 1.25rem;
         }
 
-        h1 span {
-            color: var(--accent-amber);
-        }
-
-        h1 span.red {
-            color: var(--accent-red);
-        }
+        h1 span.emerald { color: var(--accent-emerald); }
+        h1 span.amber { color: var(--accent-amber); }
+        h1 span.red { color: var(--accent-red); }
 
         .hero p {
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto 2rem;
             font-size: 1.12rem;
             color: var(--text-muted);
@@ -170,10 +191,10 @@
         }
 
         .btn {
-            padding: 0.85rem 1.75rem;
+            padding: 0.85rem 1.65rem;
             border-radius: 0.75rem;
             font-weight: 600;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             cursor: pointer;
             text-decoration: none;
             transition: all 0.2s;
@@ -183,13 +204,24 @@
             gap: 0.5rem;
         }
 
-        .btn-primary {
+        .btn-emerald {
+            background: var(--accent-emerald);
+            color: #04130e;
+            box-shadow: 0 4px 20px var(--accent-emerald-glow);
+        }
+
+        .btn-emerald:hover {
+            transform: translateY(-2px);
+            background: #34d399;
+        }
+
+        .btn-amber {
             background: var(--accent-amber);
             color: #0f172a;
             box-shadow: 0 4px 20px var(--accent-amber-glow);
         }
 
-        .btn-primary:hover {
+        .btn-amber:hover {
             transform: translateY(-2px);
             background: #fbbf24;
         }
@@ -204,11 +236,10 @@
             background: var(--bg-card-hover);
         }
 
-        /* Section Container */
         .container {
             max-width: 1140px;
             margin: 0 auto;
-            padding: 2.75rem 1.5rem;
+            padding: 2.5rem 1.5rem;
         }
 
         .section-header {
@@ -224,15 +255,15 @@
 
         .section-header p {
             color: var(--text-muted);
-            max-width: 650px;
+            max-width: 660px;
             margin: 0 auto;
         }
 
-        /* Problem Stats & Cards */
+        /* Grids & Cards */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.35rem;
             margin-bottom: 2.5rem;
         }
 
@@ -245,88 +276,139 @@
         }
 
         .stat-val {
-            font-size: 2.25rem;
+            font-size: 2.2rem;
             font-weight: 800;
-            color: var(--accent-red);
+            color: var(--accent-emerald);
             margin-bottom: 0.35rem;
         }
 
+        .stat-val.red { color: var(--accent-red); }
         .stat-val.amber { color: var(--accent-amber); }
 
         .stat-desc {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
-        /* 3-Step Flow */
-        .steps-grid {
+        .cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
             margin-bottom: 2rem;
         }
 
-        .step-card {
+        .info-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 1.25rem;
-            padding: 2rem;
+            padding: 1.9rem;
             transition: transform 0.2s, border-color 0.2s;
         }
 
-        .step-card:hover {
+        .info-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(245, 158, 11, 0.4);
+            border-color: rgba(16, 185, 129, 0.45);
         }
 
-        .step-number {
+        .card-badge {
             width: 42px;
             height: 42px;
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--accent-amber);
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
             font-size: 1.2rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
         }
 
-        .step-number.red {
+        .card-badge.amber {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+
+        .card-badge.red {
             background: rgba(239, 68, 68, 0.15);
             color: var(--accent-red);
         }
 
-        .step-card h3 {
-            font-size: 1.22rem;
+        .info-card h3 {
+            font-size: 1.2rem;
             margin-bottom: 0.65rem;
         }
 
-        .step-card p {
+        .info-card p {
             color: var(--text-muted);
-            font-size: 0.96rem;
+            font-size: 0.95rem;
         }
 
-        /* Story / Real-Life Moment Box */
+        /* 24-Hour Activity Bar Chart */
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 170px;
+            padding-top: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .bar-fill {
+            width: 100%;
+            border-radius: 4px 4px 0 0;
+            background: rgba(16, 185, 129, 0.45);
+            transition: height 0.4s ease;
+            min-height: 6px;
+        }
+
+        .bar-fill.peak {
+            background: var(--accent-amber);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .bar-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Story / Callout Box */
         .story-callout {
-            background: rgba(30, 41, 59, 0.7);
-            border-left: 4px solid var(--accent-amber);
+            background: var(--bg-surface);
+            border-left: 4px solid var(--accent-emerald);
             border-radius: 0.75rem;
             padding: 1.5rem 1.75rem;
             margin: 2rem auto 0;
-            max-width: 820px;
+            max-width: 860px;
             color: var(--text-main);
             font-size: 1.02rem;
         }
 
         .story-callout strong {
-            color: var(--accent-amber);
+            color: var(--accent-emerald);
         }
 
         /* Comparison Bar */
         .comparison-bar {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            background: linear-gradient(135deg, #122c25 0%, #071310 100%);
             border: 1px solid var(--border-subtle);
             border-radius: 1.25rem;
             padding: 2rem;
@@ -345,7 +427,7 @@
         }
 
         .comp-old h4 { color: var(--accent-red); }
-        .comp-new h4 { color: var(--accent-green); }
+        .comp-new h4 { color: var(--accent-emerald); }
 
         .comp-item p {
             color: var(--text-main);
@@ -353,13 +435,13 @@
             font-weight: 500;
         }
 
-        /* Map Wrappers */
-        .map-card {
+        /* Map & Prototype Containers */
+        .map-wrapper {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 1.5rem;
             overflow: hidden;
-            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
         }
 
         .prototype-wrapper {
@@ -367,11 +449,11 @@
             border: 1px solid rgba(245, 158, 11, 0.35);
             border-radius: 1.5rem;
             overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
         }
 
         .proto-topbar {
-            background: #0b1120;
+            background: #050e0c;
             padding: 1rem 1.5rem;
             border-bottom: 1px solid var(--border-subtle);
             display: flex;
@@ -391,9 +473,9 @@
         .live-dot {
             width: 10px;
             height: 10px;
-            background: var(--accent-green);
+            background: var(--accent-emerald);
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-green);
+            box-shadow: 0 0 10px var(--accent-emerald);
             animation: pulse 2s infinite;
         }
 
@@ -418,14 +500,13 @@
             }
         }
 
-        /* Controls & Phone Simulator */
         .proto-sidebar {
             padding: 1.5rem;
             border-right: 1px solid var(--border-subtle);
             display: flex;
             flex-direction: column;
             gap: 1.25rem;
-            background: rgba(15, 23, 42, 0.4);
+            background: rgba(7, 19, 16, 0.55);
         }
 
         .control-group label {
@@ -489,8 +570,8 @@
 
         /* Simulated Driver HUD Card */
         .driver-hud {
-            background: #090d16;
-            border: 2px solid #334155;
+            background: #050d0b;
+            border: 2px solid #1e4238;
             border-radius: 1.25rem;
             padding: 1.25rem;
             transition: all 0.3s ease;
@@ -498,7 +579,7 @@
         }
 
         .driver-hud.status-safe {
-            border-color: var(--accent-green);
+            border-color: var(--accent-emerald);
             box-shadow: 0 0 25px rgba(16, 185, 129, 0.15);
         }
 
@@ -522,7 +603,7 @@
             margin-bottom: 0.6rem;
         }
 
-        .status-safe .hud-badge { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+        .status-safe .hud-badge { background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald); }
         .status-caution .hud-badge { background: rgba(245, 158, 11, 0.2); color: var(--accent-amber); }
         .status-danger .hud-badge { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
 
@@ -563,28 +644,28 @@
             background: rgba(255, 255, 255, 0.16);
         }
 
-        /* Map Area */
         .proto-map-area {
             position: relative;
-            min-height: 450px;
+            min-height: 460px;
+            background: #0b1915;
         }
 
-        #prototype-map, #problem-map {
+        #prototype-map, #live-explorer-map {
             width: 100%;
             height: 100%;
-            min-height: 520px;
+            min-height: 540px;
             z-index: 1;
         }
 
-        #problem-map {
-            min-height: 420px;
+        #live-explorer-map {
+            min-height: 500px;
         }
 
         .map-legend {
             position: absolute;
             bottom: 20px;
             right: 20px;
-            background: rgba(15, 23, 42, 0.92);
+            background: rgba(7, 19, 16, 0.92);
             backdrop-filter: blur(8px);
             border: 1px solid var(--border-subtle);
             padding: 0.85rem 1rem;
@@ -604,12 +685,38 @@
 
         .dot-red { width: 12px; height: 12px; border-radius: 50%; background: rgba(239, 68, 68, 0.7); border: 2px solid #ef4444; }
         .dot-amber { width: 12px; height: 12px; border-radius: 50%; background: rgba(245, 158, 11, 0.7); border: 2px solid #f59e0b; }
-        .dot-car { width: 12px; height: 12px; border-radius: 50%; background: #3b82f6; border: 2px solid #fff; }
+        .dot-emerald { width: 12px; height: 12px; border-radius: 50%; background: rgba(16, 185, 129, 0.7); border: 2px solid #10b981; }
+        .dot-car { width: 12px; height: 12px; border-radius: 50%; background: #38bdf8; border: 2px solid #fff; }
 
-        /* Share QR Link Box */
+        /* Filter pills on Live Map */
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip.active, .filter-chip:hover {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--accent-emerald);
+            color: var(--text-main);
+        }
+
+        /* QR Link Helper Box */
         .qr-link-box {
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.3);
             border-radius: 1rem;
             padding: 1.25rem 1.5rem;
             display: flex;
@@ -621,10 +728,10 @@
         }
 
         .qr-link-box code {
-            background: #090d16;
+            background: #040c0a;
             padding: 0.35rem 0.65rem;
             border-radius: 6px;
-            color: #93c5fd;
+            color: #6ee7b7;
             font-size: 0.88rem;
         }
 
@@ -643,113 +750,115 @@
     <nav>
         <div class="logo" onclick="switchTab('overview')">
             🦌 Invisible Danger Zone
+            <span class="tag">Team PowerSurge Storm</span>
         </div>
         <div class="tab-switcher" role="tablist">
             <button class="tab-btn active" id="tab-btn-overview" onclick="switchTab('overview')">
-                📊 Why It Matters
+                🌿 Problem & Ecology
             </button>
-            <button class="tab-btn" id="tab-btn-solution" onclick="switchTab('solution')">
-                💡 Our Solution & Prototype
+            <button class="tab-btn solution-highlight" id="tab-btn-solution" onclick="switchTab('solution')">
+                💡 Solution & Prototype
+            </button>
+            <button class="tab-btn" id="tab-btn-map" onclick="switchTab('map')">
+                🗺️ Live Hotspot Map
+            </button>
+            <button class="tab-btn" id="tab-btn-impact" onclick="switchTab('impact')">
+                🤝 Impact & Outreach
             </button>
         </div>
     </nav>
 
     <!-- =========================================================
-         TAB 1: PROBLEM & OVERVIEW
+         TAB 1: PROBLEM & ECOLOGY (ORIGINAL DETAIL PRESERVED)
          ========================================================= -->
     <main id="panel-overview" class="tab-panel active">
         <header class="hero">
-            <div class="pill pill-red">🚨 Keeping Families & Wildlife Safe</div>
-            <h1>Drivers Pass <span class="red">Invisible Danger Zones</span> Every Single Day</h1>
+            <div class="pill pill-red">🚨 Habitat Fragmentation & Roadway Safety</div>
+            <h1>Drivers Cross <span class="red">Invisible Danger Zones</span> Every Day</h1>
             <p>
-                We’ve all seen yellow deer-crossing signs so often that we barely notice them anymore. Meanwhile, real wildlife crossings happen in very specific spots—and when a deer steps onto a dark road at 60 mph, drivers only get a split second to react.
+                Modern highways slice straight through forests, creek beds, and wildlife corridors. Because animals cross at specific times and static yellow road signs are everywhere, everyday drivers stop noticing them—putting both families and local biodiversity at risk.
             </p>
             <div class="cta-group">
-                <button class="btn btn-primary" onclick="switchTab('solution')">💡 See Our Solution & Try the Demo →</button>
-                <a href="#problem-hotspots" class="btn btn-secondary">Explore Local Hotspots</a>
+                <button class="btn btn-amber" onclick="switchTab('solution')">💡 Try Our Solution & Prototype →</button>
+                <button class="btn btn-secondary" onclick="switchTab('map')">🗺️ Explore Illinois Hotspots</button>
             </div>
         </header>
 
         <section class="container">
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-val">15,000+</div>
-                    <div class="stat-desc">Deer-vehicle crashes in Illinois every year—putting both drivers and animals in harm's way</div>
+                    <div class="stat-val red">15,000+</div>
+                    <div class="stat-desc">Annual deer-vehicle collisions reported on Illinois roadways</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-val amber">Dawn & Dusk</div>
-                    <div class="stat-desc">The exact hours when commuters head to work or school and deer are most active</div>
+                    <div class="stat-desc">Peak crepuscular hours when commuter traffic meets peak wildlife movement</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-val">Sign Blindness</div>
-                    <div class="stat-desc">Permanent roadside signs never change, so everyday drivers quickly tune them out</div>
+                    <div class="stat-val">Oct – Dec</div>
+                    <div class="stat-desc">Autumn migration & breeding surge driving over 40% of annual crashes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val red">Sign Fatigue</div>
+                    <div class="stat-desc">Static metal signs never change, causing commuters to tune them out</div>
                 </div>
             </div>
 
             <div class="section-header">
-                <h2>Why This Keeps Happening</h2>
-                <p>It isn't careless driving—it's a mismatch between how wildlife move and how we warn people on the road.</p>
+                <h2>The Ecological & Safety Challenge</h2>
+                <p>Understanding why wildlife collisions happen starts with looking at how roads divide natural habitats.</p>
             </div>
 
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-number red">1</div>
-                    <h3>Roads Split Animal Homes</h3>
-                    <p>Highways run right between wooded creeks, fields, and neighborhoods. Deer have to cross busy pavement just to reach water, food, and shelter.</p>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <div class="card-badge red">🌲</div>
+                    <h3>Habitat Fragmentation</h3>
+                    <p>Interstates and regional highways divide wooded creeks from feeding grounds. White-tailed deer and other local species must cross high-speed pavement daily to survive.</p>
                 </div>
-                <div class="step-card">
-                    <div class="step-number red">2</div>
-                    <h3>Signs Cry Wolf All Day</h3>
-                    <p>A metal sign warns you at high noon in July the exact same way it does at dusk in November. After passing hundreds of them, our brains stop registering the warning.</p>
+                <div class="info-card">
+                    <div class="card-badge amber">🚧</div>
+                    <h3>Why Static Signs Fail</h3>
+                    <p>A yellow sign warns drivers at noon in July the exact same way it does at dusk in November. When warnings are constant, drivers experience habituation and stop slowing down.</p>
                 </div>
-                <div class="step-card">
-                    <div class="step-number red">3</div>
-                    <h3>Two Seconds Is Too Late</h3>
-                    <p>At highway speed, headlights only reveal the roadside moments before impact—leaving families almost no time to brake safely.</p>
+                <div class="info-card">
+                    <div class="card-badge red">⏱️</div>
+                    <h3>Two-Second Reaction Gap</h3>
+                    <p>At 55–70 mph, headlights only illuminate the roadside moments before impact—leaving drivers less than two seconds to brake safely without swerving.</p>
+                </div>
+            </div>
+
+            <!-- 24-Hour Wildlife Activity Chart -->
+            <div class="chart-card">
+                <h3 style="margin-bottom: 0.35rem;">24-Hour Wildlife Crossing Risk Pattern</h3>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Collision frequency spikes sharply around sunrise (5–7 AM) and sunset (5–9 PM), while midday remains relatively quiet.</p>
+                <div class="chart-bars" id="activity-chart"></div>
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:0.75rem;">
+                    <span>🌙 Midnight</span>
+                    <span style="color:var(--accent-amber); font-weight:600;">🌅 Dawn Peak</span>
+                    <span>☀️ Midday</span>
+                    <span style="color:var(--accent-amber); font-weight:600;">🌇 Dusk Peak</span>
+                    <span>🌙 11 PM</span>
                 </div>
             </div>
 
             <div class="story-callout">
-                <strong>Think about your own daily drive:</strong> You probably pass a yellow deer sign on your way to school or work without even thinking about it. Our goal is to replace that background noise with a timely, helpful heads-up only when you're actually entering a high-risk crossing spot.
-            </div>
-        </section>
-
-        <section id="problem-hotspots" class="container">
-            <div class="section-header">
-                <h2>Crashes Don't Happen Randomly</h2>
-                <p>When we look at past collision history, clear patterns jump off the map—clustering near wooded creeks and bridges.</p>
-            </div>
-
-            <div class="map-card">
-                <div class="proto-topbar">
-                    <div class="proto-title">
-                        <span>📍 Real-World Crossing Hotspots (Bloomington–Normal Area)</span>
-                    </div>
-                    <button class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;" onclick="switchTab('solution')">Try the Alert Prototype →</button>
-                </div>
-                <div class="proto-map-area">
-                    <div id="problem-map"></div>
-                    <div class="map-legend">
-                        <div class="legend-row"><span class="dot-red"></span> <span>Frequent Crossing Hotspot</span></div>
-                        <div class="legend-row"><span class="dot-amber"></span> <span>Moderate Crossing Area</span></div>
-                    </div>
-                </div>
+                <strong>Think about your own daily commute:</strong> You likely pass a yellow deer-crossing sign every morning without even registering it. Our project replaces that background noise with a timely, location-aware heads-up only when you are entering a proven high-risk corridor during active wildlife hours.
             </div>
         </section>
     </main>
 
     <!-- =========================================================
-         TAB 2: SOLUTION & PROTOTYPE (DIRECT QR CODE TARGET)
+         TAB 2: SOLUTION & PROTOTYPE (NEW HUMANIZED VERSION + QR TARGET)
          ========================================================= -->
     <main id="panel-solution" class="tab-panel">
         <header class="hero">
-            <div class="pill">✨ Smart, Timely Driver Alerts</div>
-            <h1>A Heads-Up <span>Only When It Counts</span></h1>
+            <div class="pill pill-amber">✨ Smart, Timely Driver Alerts</div>
+            <h1>A Heads-Up <span class="amber">Only When It Counts</span></h1>
             <p>
                 Instead of roadside signs that stay the same 24/7, our solution pairs real collision history with the time of day to give drivers a calm, hands-free alert right before they enter an active wildlife crossing zone.
             </p>
             <div class="cta-group">
-                <a href="#interactive-prototype" class="btn btn-primary">🚗 Test the Interactive Prototype</a>
+                <a href="#interactive-prototype" class="btn btn-amber">🚗 Test the Interactive Prototype</a>
                 <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
             </div>
         </header>
@@ -761,19 +870,19 @@
                 <p>Designed to work quietly in the background without taking your eyes off the road.</p>
             </div>
 
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-number">1</div>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <div class="card-badge amber">1</div>
                     <h3>Find the Hidden Hotspots</h3>
                     <p>We map where wildlife collisions have actually happened in the past, pinpointing the exact stretches of road where animals regularly cross.</p>
                 </div>
-                <div class="step-card">
-                    <div class="step-number">2</div>
+                <div class="info-card">
+                    <div class="card-badge amber">2</div>
                     <h3>Know When Animals Move</h3>
                     <p>Deer are far more active at dawn, dusk, and during fall migration. Our alerts automatically adjust so you aren't bothered during quiet midday hours.</p>
                 </div>
-                <div class="step-card">
-                    <div class="step-number">3</div>
+                <div class="info-card">
+                    <div class="card-badge amber">3</div>
                     <h3>Speak Up Before You Arrive</h3>
                     <p>Just before you reach an active hotspot, a gentle chime and voice prompt let you know to ease off the gas and watch the tree line.</p>
                 </div>
@@ -837,7 +946,7 @@
                         </div>
 
                         <div style="display:flex; gap:0.5rem;">
-                            <button class="btn btn-primary" style="flex:1; justify-content:center; padding:0.65rem;" id="auto-drive-btn" onclick="toggleAutoDrive()">▶ Auto-Drive Demo</button>
+                            <button class="btn btn-amber" style="flex:1; justify-content:center; padding:0.65rem;" id="auto-drive-btn" onclick="toggleAutoDrive()">▶ Auto-Drive Demo</button>
                             <button class="btn btn-secondary" style="padding:0.65rem 1rem;" onclick="resetDemo()">Reset</button>
                         </div>
 
@@ -876,43 +985,144 @@
         </section>
     </main>
 
+    <!-- =========================================================
+         TAB 3: LIVE HOTSPOT MAP (ORIGINAL DETAIL PRESERVED)
+         ========================================================= -->
+    <main id="panel-map" class="tab-panel">
+        <header class="hero">
+            <div class="pill">🗺️ Central Illinois Wildlife Corridor Explorer</div>
+            <h1>Mapping Real <span class="emerald">Crossing Hotspots</span></h1>
+            <p>
+                Explore high-risk roadway segments across Bloomington–Normal and McLean County identified from Illinois Department of Transportation (IDOT) crash records. Click any zone to inspect local corridor details.
+            </p>
+        </header>
+
+        <section class="container">
+            <div class="map-wrapper">
+                <div class="proto-topbar">
+                    <div class="proto-title">
+                        <span class="live-dot"></span>
+                        <span>McLean County & Central IL Hotspot Explorer</span>
+                    </div>
+                    <div class="filter-bar">
+                        <button class="filter-chip active" onclick="filterHotspots('all', this)">All Zones (6)</button>
+                        <button class="filter-chip" onclick="filterHotspots('critical', this)">Critical Risk</button>
+                        <button class="filter-chip" onclick="filterHotspots('high', this)">High Risk</button>
+                        <button class="filter-chip" onclick="filterHotspots('moderate', this)">Moderate Risk</button>
+                    </div>
+                </div>
+                <div class="proto-map-area">
+                    <div id="live-explorer-map"></div>
+                    <div class="map-legend">
+                        <div class="legend-row"><span class="dot-red"></span> <span>Critical Hotspot (20+ Crashes)</span></div>
+                        <div class="legend-row"><span class="dot-amber"></span> <span>High Risk Corridor (10–19 Crashes)</span></div>
+                        <div class="legend-row"><span class="dot-emerald"></span> <span>Moderate Watch Zone</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         TAB 4: IMPACT & OUTREACH (ORIGINAL DETAIL PRESERVED)
+         ========================================================= -->
+    <main id="panel-impact" class="tab-panel">
+        <header class="hero">
+            <div class="pill">🤝 Community, Conservation & Scalability</div>
+            <h1>Built to Scale <span class="emerald">Without Roadside Hardware</span></h1>
+            <p>
+                Because Invisible Danger Zone runs through existing navigation apps and connected vehicles, communities can protect wildlife corridors immediately—without spending millions on physical fencing or flashing beacons.
+            </p>
+            <div class="cta-group">
+                <button class="btn btn-amber" onclick="switchTab('solution')">🚗 Try the Prototype Again</button>
+            </div>
+        </header>
+
+        <section class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-val">$0</div>
+                    <div class="stat-desc">New roadside poles, sensors, or power lines needed to deploy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val amber">2–4 Sec</div>
+                    <div class="stat-desc">Extra reaction buffer gained when drivers are alerted ahead of hotspots</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">Statewide</div>
+                    <div class="stat-desc">Easily expandable to Indiana, the Midwest, and any state with crash data</div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>Who Benefits From Smart Wildlife Alerts?</h2>
+                <p>Connecting transportation safety with wildlife conservation creates wins across the entire community.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <div class="card-badge">🚗</div>
+                    <h3>Everyday Commuters & Families</h3>
+                    <p>Reduces vehicle damage, insurance claims, and injuries by giving drivers calm, timely warnings before entering dark wooded stretches.</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-badge">🦌</div>
+                    <h3>Local Wildlife & Ecosystems</h3>
+                    <p>Slower vehicle speeds in active crossing corridors directly lower wildlife mortality and help preserve safe movement between fragmented habitats.</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-badge">🏛️</div>
+                    <h3>Transportation & Conservation Planners</h3>
+                    <p>Hotspot maps highlight the exact top 5% of highway miles where future wildlife overpasses, culverts, or targeted fencing will have the greatest impact.</p>
+                </div>
+            </div>
+
+            <div class="story-callout">
+                <strong>About Team PowerSurge Storm (FLL #31398):</strong> Created for the 2026–2027 FIRST LEGO League BIOGLOW season, our team combined public Illinois transportation data, ecology research, and user-centered design to turn invisible roadway hazards into life-saving awareness.
+            </div>
+        </section>
+    </main>
+
     <footer>
-        Invisible Danger Zone — Helping Drivers & Wildlife Share the Road Safely
+        Invisible Danger Zone — Team PowerSurge Storm • Protecting Drivers & Wildlife Together
     </footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         // ==========================================
-        // TAB NAVIGATION & URL HASH SUPPORT FOR QR CODES
+        // 1. TAB ROUTING & QR HASH NAVIGATION
         // ==========================================
-        let problemMapInitialized = false;
         let protoMapInitialized = false;
-        let problemMap, protoMap, carMarker;
+        let explorerMapInitialized = false;
+        let protoMap, explorerMap, carMarker;
+        let explorerLayers = [];
 
         function switchTab(tabName, updateHash = true) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(`tab-btn-${tabName}`).classList.add('active');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activeBtn) activeBtn.classList.add('active');
 
             document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-            document.getElementById(`panel-${tabName}`).classList.add('active');
+            const activePanel = document.getElementById(`panel-${tabName}`);
+            if (activePanel) activePanel.classList.add('active');
 
             if (updateHash) {
                 history.replaceState(null, '', `#${tabName}`);
             }
 
-            if (tabName === 'overview') {
-                if (!problemMapInitialized) {
-                    initProblemMap();
-                    problemMapInitialized = true;
-                } else {
-                    setTimeout(() => problemMap.invalidateSize(), 60);
-                }
-            } else if (tabName === 'solution') {
+            if (tabName === 'solution') {
                 if (!protoMapInitialized) {
                     initPrototypeMap();
                     protoMapInitialized = true;
-                } else {
-                    setTimeout(() => protoMap.invalidateSize(), 60);
+                } else if (protoMap) {
+                    setTimeout(() => protoMap.invalidateSize(), 80);
+                }
+            } else if (tabName === 'map') {
+                if (!explorerMapInitialized) {
+                    initExplorerMap();
+                    explorerMapInitialized = true;
+                } else if (explorerMap) {
+                    setTimeout(() => explorerMap.invalidateSize(), 80);
                 }
             }
 
@@ -920,14 +1130,19 @@
         }
 
         function handleInitialRoute() {
-            const hash = window.location.hash.toLowerCase();
-            if (hash === '#solution' || hash === '#prototype' || hash === '#interactive-prototype') {
+            const hash = window.location.hash.replace('#', '').toLowerCase();
+            if (hash === 'solution' || hash === 'prototype' || hash === 'interactive-prototype') {
                 switchTab('solution', false);
+            } else if (hash === 'map' || hash === 'hotspots') {
+                switchTab('map', false);
+            } else if (hash === 'impact' || hash === 'outreach') {
+                switchTab('impact', false);
             } else {
                 switchTab('overview', false);
             }
             const baseUrl = window.location.href.split('#')[0];
-            document.getElementById('share-url-display').textContent = `${baseUrl}#solution`;
+            const shareEl = document.getElementById('share-url-display');
+            if (shareEl) shareEl.textContent = `${baseUrl}#solution`;
         }
 
         window.addEventListener('hashchange', handleInitialRoute);
@@ -942,36 +1157,42 @@
         }
 
         // ==========================================
-        // PROBLEM MAP (TAB 1)
+        // 2. 24-HOUR WILDLIFE ACTIVITY CHART (TAB 1)
         // ==========================================
-        function initProblemMap() {
-            problemMap = L.map('problem-map').setView([40.4842, -88.9937], 11);
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap &copy; CARTO',
-                maxZoom: 18
-            }).addTo(problemMap);
-
-            const clusters = [
-                { name: "Sugar Creek / I-55 Corridor", coords: [40.4655, -89.0160], r: 950, level: "high" },
-                { name: "North Veterans Ridge", coords: [40.5030, -88.9690], r: 1050, level: "high" },
-                { name: "Six Mile Creek Crossing", coords: [40.5310, -88.9910], r: 800, level: "med" },
-                { name: "South Route 51 Woodland", coords: [40.4320, -88.9950], r: 850, level: "med" }
+        function renderActivityChart() {
+            const hourlyRisk = [
+                38, 30, 24, 22, 35, 68, 92, 74, 42, 25, 18, 15,
+                14, 16, 20, 28, 48, 86, 100, 88, 65, 52, 45, 40
             ];
-
-            clusters.forEach(c => {
-                const color = c.level === 'high' ? '#ef4444' : '#f59e0b';
-                L.circle(c.coords, {
-                    color: color,
-                    fillColor: color,
-                    fillOpacity: 0.3,
-                    weight: 2,
-                    radius: c.r
-                }).addTo(problemMap).bindPopup(`<strong>${c.name}</strong><br>Known wildlife crossing area`);
+            const chartEl = document.getElementById('activity-chart');
+            if (!chartEl) return;
+            chartEl.innerHTML = '';
+            hourlyRisk.forEach((val, hr) => {
+                const isPeak = (hr >= 5 && hr <= 7) || (hr >= 17 && hr <= 20);
+                const col = document.createElement('div');
+                col.className = 'bar-col';
+                col.title = `${hr}:00 — Relative Crossing Risk: ${val}%`;
+                col.innerHTML = `
+                    <div class="bar-fill ${isPeak ? 'peak' : ''}" style="height: ${val}%;"></div>
+                    <span class="bar-label">${hr % 3 === 0 ? hr + 'h' : ''}</span>
+                `;
+                chartEl.appendChild(col);
             });
         }
 
         // ==========================================
-        // PROTOTYPE SIMULATOR & MAP (TAB 2)
+        // 3. RELIABLE KEYLESS MAP TILE LAYER
+        // ==========================================
+        function addKeylessTiles(mapInstance) {
+            // Uses OpenStreetMap standard tiles (100% keyless, zero API key errors)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors',
+                maxZoom: 18
+            }).addTo(mapInstance);
+        }
+
+        // ==========================================
+        // 4. PROTOTYPE SIMULATOR & MAP (TAB 2)
         // ==========================================
         const routeCoords = [
             [40.4420, -89.0450],
@@ -984,7 +1205,7 @@
             [40.5260, -88.9380]
         ];
 
-        const hotspots = [
+        const simHotspots = [
             {
                 name: "Sugar Creek Woods",
                 coords: [40.4655, -89.0160],
@@ -1005,24 +1226,20 @@
 
         function initPrototypeMap() {
             protoMap = L.map('prototype-map', { zoomControl: true }).setView([40.4842, -88.9937], 12);
-
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap &copy; CARTO',
-                maxZoom: 18
-            }).addTo(protoMap);
+            addKeylessTiles(protoMap);
 
             L.polyline(routeCoords, {
-                color: '#3b82f6',
-                weight: 5,
-                opacity: 0.8
+                color: '#2563eb',
+                weight: 6,
+                opacity: 0.85
             }).addTo(protoMap);
 
-            hotspots.forEach(spot => {
+            simHotspots.forEach(spot => {
                 const color = spot.severity === 'critical' ? '#ef4444' : '#f59e0b';
                 L.circle(spot.coords, {
                     color: color,
                     fillColor: color,
-                    fillOpacity: 0.28,
+                    fillOpacity: 0.3,
                     weight: 2,
                     radius: spot.radius
                 }).addTo(protoMap).bindPopup(`<strong>${spot.name}</strong><br>${spot.crashes}`);
@@ -1030,12 +1247,13 @@
 
             const carIcon = L.divIcon({
                 className: 'custom-car-marker',
-                html: `<div style="background:#3b82f6; color:white; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid white; box-shadow:0 0 15px rgba(59,130,246,0.9); font-size:16px;">🚗</div>`,
-                iconSize: [32, 32],
-                iconAnchor: [16, 16]
+                html: `<div style="background:#2563eb; color:white; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid white; box-shadow:0 0 15px rgba(37,99,235,0.9); font-size:17px;">🚗</div>`,
+                iconSize: [34, 34],
+                iconAnchor: [17, 17]
             });
 
             carMarker = L.marker(routeCoords[0], { icon: carIcon }).addTo(protoMap);
+            setTimeout(() => protoMap.invalidateSize(), 100);
             updateSimulation();
         }
 
@@ -1083,7 +1301,7 @@
             let nearestSpot = null;
             let minDiff = 999;
 
-            hotspots.forEach(spot => {
+            simHotspots.forEach(spot => {
                 const diff = Math.abs(progress - spot.progressCenter);
                 if (diff < minDiff) {
                     minDiff = diff;
@@ -1184,7 +1402,62 @@
             updateSimulation();
         }
 
+        // ==========================================
+        // 5. LIVE HOTSPOT EXPLORER MAP (TAB 3)
+        // ==========================================
+        const regionalHotspots = [
+            { name: "North Veterans Pkwy / I-55 Interchange", coords: [40.5185, -88.9580], level: "critical", crashes: 29, peak: "5:30 PM – 8:30 PM", note: "Wooded creek corridor dividing residential edge from open farmland." },
+            { name: "Sugar Creek / West I-55 Corridor", coords: [40.4655, -89.0160], level: "critical", crashes: 24, peak: "6:00 AM – 7:30 AM & Dusk", note: "Dense riparian tree line along Sugar Creek bridge." },
+            { name: "Six Mile Creek / North Main (US-51)", coords: [40.5420, -88.9940], level: "high", crashes: 17, peak: "Dusk & Autumn Migration", note: "Wildlife funnel moving between Evergreen Lake woods and creek bed." },
+            { name: "East Empire St (IL-9) / Towanda Barnes", coords: [40.4870, -88.9180], level: "high", crashes: 15, peak: "Sunset – 9:00 PM", note: "Rapid suburban expansion bordering agricultural fields." },
+            { name: "South Veterans Pkwy / Hamilton Rd", coords: [40.4460, -88.9670], level: "moderate", crashes: 11, peak: "Dawn & Dusk", note: "Greenway trail and drainage corridor crossing." },
+            { name: "West College Ave / Rivian Motorway", coords: [40.5060, -89.0480], level: "moderate", crashes: 9, peak: "Early Morning Shift Hours", note: "Open prairie-to-creek transition zone." }
+        ];
+
+        function initExplorerMap() {
+            explorerMap = L.map('live-explorer-map').setView([40.4910, -88.9850], 11);
+            addKeylessTiles(explorerMap);
+            renderExplorerLayers('all');
+            setTimeout(() => explorerMap.invalidateSize(), 100);
+        }
+
+        function renderExplorerLayers(filterLevel) {
+            explorerLayers.forEach(layer => explorerMap.removeLayer(layer));
+            explorerLayers = [];
+
+            regionalHotspots.forEach(spot => {
+                if (filterLevel !== 'all' && spot.level !== filterLevel) return;
+                const color = spot.level === 'critical' ? '#ef4444' : (spot.level === 'high' ? '#f59e0b' : '#10b981');
+                const circle = L.circle(spot.coords, {
+                    color: color,
+                    fillColor: color,
+                    fillOpacity: 0.32,
+                    weight: 2,
+                    radius: spot.level === 'critical' ? 1150 : 900
+                }).addTo(explorerMap);
+
+                circle.bindPopup(`
+                    <div style="font-family: Inter, sans-serif; color: #0f172a; min-width: 200px;">
+                        <strong style="font-size: 14px;">${spot.name}</strong><br>
+                        <span style="display:inline-block; margin: 4px 0; padding: 2px 6px; border-radius: 4px; background: ${color}; color: white; font-size: 11px; font-weight: 700; text-transform: uppercase;">${spot.level} Risk • ${spot.crashes} Crashes</span><br>
+                        <span style="font-size: 12px;"><strong>Peak Window:</strong> ${spot.peak}</span><br>
+                        <p style="font-size: 12px; margin-top: 4px; color: #334155;">${spot.note}</p>
+                    </div>
+                `);
+                explorerLayers.push(circle);
+            });
+        }
+
+        function filterHotspots(level, btn) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            if (explorerMapInitialized) {
+                renderExplorerLayers(level);
+            }
+        }
+
         // Boot
+        renderActivityChart();
         handleInitialRoute();
     </script>
 </body>
