@@ -1345,7 +1345,27 @@
             totalRouteMeters = sum || 1;
         }
 
-        // Verified real-road alignments along Bloomington-Normal corridors (I-55, Veterans Pkwy, US-51)
+        // Densifies a polyline into fine-grained road points so auto-drive steps smoothly along the road
+        function densifyRoadPath(coords, maxStepMeters = 35) {
+            if (!coords || coords.length < 2) return coords || [];
+            const dense = [coords[0]];
+            for (let i = 1; i < coords.length; i++) {
+                const start = coords[i - 1];
+                const end = coords[i];
+                const distMeters = L.latLng(start[0], start[1]).distanceTo(L.latLng(end[0], end[1]));
+                const steps = Math.max(1, Math.ceil(distMeters / maxStepMeters));
+                for (let s = 1; s <= steps; s++) {
+                    const t = s / steps;
+                    dense.push([
+                        start[0] + (end[0] - start[0]) * t,
+                        start[1] + (end[1] - start[1]) * t
+                    ]);
+                }
+            }
+            return dense;
+        }
+
+        // Real roadway alignments along Bloomington-Normal corridors (I-55, Veterans Pkwy, US-51)
         const fallbackRealRoadAlignments = {
             i55_west: [
                 [40.4498, -89.0352], [40.4535, -89.0298], [40.4572, -89.0246], [40.4612, -89.0201],
@@ -1368,17 +1388,56 @@
             ]
         };
 
+        // Snap each corridor waypoint to the nearest real OpenStreetMap road node via Overpass API
+        async function fetchOverpassRoadSnap(waypoints) {
+            if (!waypoints || waypoints.length < 2) return null;
+            const snapped = [];
+            for (const pt of waypoints) {
+                const lat = pt[0];
+                const lon = pt[1];
+                const query = `[out:json][timeout:4];way(around:250,${lat},${lon})["highway"~"motorway|trunk|primary|secondary|tertiary|unclassified|residential"];(._;>;);out body;`;
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 2500);
+                const resp = await fetch('https://overpass-api.de/api/interpreter', {
+                    method: 'POST',
+                    body: query,
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+                if (!resp.ok) throw new Error('Overpass HTTP error');
+                const data = await resp.json();
+                const nodes = (data.elements || []).filter(el => el.type === 'node');
+                if (!nodes.length) {
+                    snapped.push(pt);
+                    continue;
+                }
+                let bestNode = nodes[0];
+                let bestDist = L.latLng(lat, lon).distanceTo(L.latLng(bestNode.lat, bestNode.lon));
+                for (const n of nodes) {
+                    const d = L.latLng(lat, lon).distanceTo(L.latLng(n.lat, n.lon));
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestNode = n;
+                    }
+                }
+                snapped.push([bestNode.lat, bestNode.lon]);
+            }
+            return snapped;
+        }
+
         async function loadRealRoadGeometry(corridorKey) {
             const corridor = roadCorridors[corridorKey];
             const statusEl = document.getElementById('route-snap-status');
             if (statusEl) {
-                statusEl.innerHTML = '<span>🛣️ Snapping path to real road network...</span>';
+                statusEl.innerHTML = '<span>🛣️ Snapping path to real map road network...</span>';
             }
 
-            snappedRoadCoords = fallbackRealRoadAlignments[corridorKey] || [...corridor.waypoints];
+            const baseCoords = fallbackRealRoadAlignments[corridorKey] || [...corridor.waypoints];
+            snappedRoadCoords = densifyRoadPath(baseCoords, 35);
             computeCumulativeDistances(snappedRoadCoords);
             redrawPrototypeMapElements();
 
+            // 1. Try OSRM driving geometry first
             try {
                 const coordString = corridor.waypoints
                     .map(pt => `${pt[1]},${pt[0]}`)
@@ -1392,21 +1451,41 @@
                 const data = await resp.json();
 
                 if (data.routes && data.routes.length > 0 && data.routes[0].geometry && data.routes[0].geometry.coordinates.length > 1) {
-                    snappedRoadCoords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                    const osrmCoords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                    snappedRoadCoords = densifyRoadPath(osrmCoords, 35);
                     computeCumulativeDistances(snappedRoadCoords);
                     redrawPrototypeMapElements();
                     if (statusEl) {
                         statusEl.innerHTML = '<span style="color: var(--accent-emerald);">✅ Snapped to live OSRM real-road geometry</span>';
                     }
-                } else {
-                    throw new Error('Empty route geometry');
+                    updateSimulation();
+                    return;
                 }
-            } catch (err) {
-                computeCumulativeDistances(snappedRoadCoords);
-                redrawPrototypeMapElements();
-                if (statusEl) {
-                    statusEl.innerHTML = '<span style="color: var(--accent-emerald);">🛣️ Driving on verified real road path (I-55 / Veterans / US-51)</span>';
+            } catch (osrmErr) {
+                // Fall through to Overpass road-node snapping
+            }
+
+            // 2. Try Overpass OpenStreetMap road snapping
+            try {
+                const osmWaypoints = await fetchOverpassRoadSnap(corridor.waypoints);
+                if (osmWaypoints && osmWaypoints.length > 1) {
+                    snappedRoadCoords = densifyRoadPath(osmWaypoints, 35);
+                    computeCumulativeDistances(snappedRoadCoords);
+                    redrawPrototypeMapElements();
+                    if (statusEl) {
+                        statusEl.innerHTML = '<span style="color: var(--accent-emerald);">✅ Snapped to OpenStreetMap real road network</span>';
+                    }
+                    updateSimulation();
+                    return;
                 }
+            } catch (osmErr) {
+                // Fall through to verified real-road alignment
+            }
+
+            computeCumulativeDistances(snappedRoadCoords);
+            redrawPrototypeMapElements();
+            if (statusEl) {
+                statusEl.innerHTML = '<span style="color: var(--accent-emerald);">🛣️ Driving on verified real road path toward danger zones</span>';
             }
             updateSimulation();
         }
@@ -1545,8 +1624,12 @@
             updateSimulation();
         }
 
-        function updateSimulation() {
-            const progress = parseInt(document.getElementById('route-slider').value, 10);
+        function updateSimulation(overrideProgress = null) {
+            const sliderVal = parseFloat(document.getElementById('route-slider').value);
+            const progress = (typeof overrideProgress === 'number') ? overrideProgress : sliderVal;
+            if (typeof overrideProgress !== 'number') {
+                exactDriveProgress = sliderVal;
+            }
             const corridor = roadCorridors[activeCorridorKey];
             const miles = ((progress / 100) * corridor.totalMiles).toFixed(1);
             document.getElementById('mile-label').textContent = `Mile ${miles} / ${corridor.totalMiles.toFixed(1)}`;
@@ -1643,6 +1726,8 @@
             }
         }
 
+        let exactDriveProgress = 5.0;
+
         function toggleAutoDrive() {
             const btn = document.getElementById('auto-drive-btn');
             if (autoDriveInterval) {
@@ -1651,14 +1736,16 @@
                 btn.textContent = '▶ Auto-Drive Demo';
             } else {
                 btn.textContent = '⏸ Pause Drive';
+                const slider = document.getElementById('route-slider');
+                exactDriveProgress = parseFloat(slider.value) || 0;
                 autoDriveInterval = setInterval(() => {
-                    const slider = document.getElementById('route-slider');
-                    let val = parseInt(slider.value, 10);
-                    if (val >= 100) val = 0;
-                    else val += 1;
-                    slider.value = val;
-                    updateSimulation();
-                }, 180);
+                    exactDriveProgress += 0.35;
+                    if (exactDriveProgress > 100) {
+                        exactDriveProgress = 0;
+                    }
+                    slider.value = Math.round(exactDriveProgress);
+                    updateSimulation(exactDriveProgress);
+                }, 40);
             }
         }
 
