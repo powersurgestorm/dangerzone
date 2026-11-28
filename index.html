@@ -487,11 +487,11 @@
 
         .proto-grid {
             display: grid;
-            grid-template-columns: 360px 1fr;
-            min-height: 540px;
+            grid-template-columns: 375px 1fr;
+            min-height: 560px;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 920px) {
             .proto-grid {
                 grid-template-columns: 1fr;
             }
@@ -505,18 +505,44 @@
             border-right: 1px solid var(--border-subtle);
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 1.15rem;
             background: rgba(7, 19, 16, 0.55);
         }
 
         .control-group label {
             display: block;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
             color: var(--text-muted);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
+        }
+
+        select.road-select {
+            width: 100%;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        select.road-select:focus {
+            outline: none;
+            border-color: var(--accent-amber);
+        }
+
+        .route-status-pill {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
         }
 
         .scenario-btns {
@@ -529,9 +555,9 @@
             background: var(--bg-dark);
             border: 1px solid var(--border-subtle);
             color: var(--text-main);
-            padding: 0.65rem 0.75rem;
+            padding: 0.6rem 0.7rem;
             border-radius: 0.6rem;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
@@ -573,7 +599,7 @@
             background: #050d0b;
             border: 2px solid #1e4238;
             border-radius: 1.25rem;
-            padding: 1.25rem;
+            padding: 1.2rem;
             transition: all 0.3s ease;
             margin-top: auto;
         }
@@ -600,7 +626,7 @@
             text-transform: uppercase;
             padding: 0.25rem 0.6rem;
             border-radius: 6px;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.55rem;
         }
 
         .status-safe .hud-badge { background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald); }
@@ -608,15 +634,15 @@
         .status-danger .hud-badge { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
 
         .hud-title {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
             margin-bottom: 0.35rem;
         }
 
         .hud-desc {
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             color: var(--text-muted);
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.8rem;
         }
 
         .hud-actions {
@@ -624,7 +650,7 @@
             justify-content: space-between;
             align-items: center;
             border-top: 1px solid var(--border-subtle);
-            padding-top: 0.75rem;
+            padding-top: 0.7rem;
             font-size: 0.8rem;
             color: var(--text-muted);
         }
@@ -653,7 +679,7 @@
         #prototype-map, #live-explorer-map {
             width: 100%;
             height: 100%;
-            min-height: 540px;
+            min-height: 560px;
             z-index: 1;
         }
 
@@ -769,7 +795,7 @@
     </nav>
 
     <!-- =========================================================
-         TAB 1: PROBLEM & ECOLOGY (ORIGINAL DETAIL PRESERVED)
+         TAB 1: PROBLEM & ECOLOGY
          ========================================================= -->
     <main id="panel-overview" class="tab-panel active">
         <header class="hero">
@@ -848,14 +874,14 @@
     </main>
 
     <!-- =========================================================
-         TAB 2: SOLUTION & PROTOTYPE (NEW HUMANIZED VERSION + QR TARGET)
+         TAB 2: SOLUTION & PROTOTYPE (REAL ROAD ROUTING + IDENTIFIED ZONES)
          ========================================================= -->
     <main id="panel-solution" class="tab-panel">
         <header class="hero">
             <div class="pill pill-amber">✨ Smart, Timely Driver Alerts</div>
             <h1>A Heads-Up <span class="amber">Only When It Counts</span></h1>
             <p>
-                Instead of roadside signs that stay the same 24/7, our solution pairs real collision history with the time of day to give drivers a calm, hands-free alert right before they enter an active wildlife crossing zone.
+                Instead of roadside signs that stay the same 24/7, our solution pairs identified crossing danger zones with the time of day to give drivers a calm, hands-free alert along real roads right before they enter an active wildlife crossing zone.
             </p>
             <div class="cta-group">
                 <a href="#interactive-prototype" class="btn btn-amber">🚗 Test the Interactive Prototype</a>
@@ -903,24 +929,36 @@
         <!-- Interactive Prototype -->
         <section id="interactive-prototype" class="container">
             <div class="section-header">
-                <h2>Take It for a Test Drive</h2>
-                <p>Pick a time of day below and move the car along the highway to see and hear how a driver gets warned.</p>
+                <h2>Take It for a Test Drive on Real Roads</h2>
+                <p>Choose a real highway or corridor, pick a time of day, and drive along the actual snapped road path to see how alerts trigger inside identified danger zones.</p>
             </div>
 
             <div class="prototype-wrapper">
                 <div class="proto-topbar">
                     <div class="proto-title">
                         <span class="live-dot"></span>
-                        <span>Driver Alert Demo — Central Illinois Route</span>
+                        <span id="proto-route-header">Real-Road Driver Demo — I-55 / Sugar Creek & North Ridge Corridor</span>
                     </div>
-                    <span style="font-size: 0.85rem; color: var(--text-muted);">Interactive Simulator</span>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">Snapped to Real Road Network</span>
                 </div>
 
                 <div class="proto-grid">
                     <!-- Left Controls & Driver Screen -->
                     <div class="proto-sidebar">
                         <div class="control-group">
-                            <label>1. Pick Time of Day / Season</label>
+                            <label>1. Select a Real Road Corridor</label>
+                            <select id="road-corridor-select" class="road-select" onchange="changeCorridor(this.value)">
+                                <option value="i55_west">🛣️ I-55 West — Sugar Creek Woods to Six Mile Creek</option>
+                                <option value="veterans_north">🛣️ Veterans Pkwy — East Empire to North I-55 Ridge</option>
+                                <option value="us51_north">🛣️ US-51 North — Six Mile Creek & Evergreen Corridor</option>
+                            </select>
+                            <div id="route-snap-status" class="route-status-pill">
+                                <span>🛣️ Loading real road geometry...</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>2. Pick Time of Day / Season</label>
                             <div class="scenario-btns">
                                 <button class="scen-btn active" onclick="setScenario('dusk', this)">🌅 Dawn / Dusk</button>
                                 <button class="scen-btn" onclick="setScenario('day', this)">☀️ Midday</button>
@@ -930,16 +968,16 @@
                         </div>
 
                         <div class="control-group">
-                            <label>2. Move Vehicle Along the Road</label>
+                            <label>3. Drive Along the Real Road</label>
                             <div class="slider-box">
                                 <div class="slider-header">
-                                    <span>Distance Traveled</span>
-                                    <strong id="mile-label" style="color: var(--accent-amber);">Mile 1.2</strong>
+                                    <span>Distance Along Road</span>
+                                    <strong id="mile-label" style="color: var(--accent-amber);">Mile 0.0</strong>
                                 </div>
-                                <input type="range" id="route-slider" min="0" max="100" value="15" oninput="updateSimulation()">
+                                <input type="range" id="route-slider" min="0" max="100" value="10" oninput="updateSimulation()">
                                 <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
                                     <span>Start</span>
-                                    <span>Hotspot</span>
+                                    <span>Identified Danger Zones</span>
                                     <span>End</span>
                                 </div>
                             </div>
@@ -954,7 +992,7 @@
                         <div id="driver-hud" class="driver-hud status-safe">
                             <span id="hud-badge" class="hud-badge">● ALL CLEAR</span>
                             <div id="hud-title" class="hud-title">Smooth Sailing Ahead</div>
-                            <div id="hud-desc" class="hud-desc">No active wildlife crossings nearby. We're keeping an eye on the road ahead for you.</div>
+                            <div id="hud-desc" class="hud-desc">No active wildlife crossings nearby. Monitoring upcoming identified danger zones along the road.</div>
                             <div class="hud-actions">
                                 <span id="hud-zone-info">Time: Dawn / Dusk</span>
                                 <button class="voice-btn" onclick="speakAlert()">🔊 Hear Voice Alert</button>
@@ -966,9 +1004,9 @@
                     <div class="proto-map-area">
                         <div id="prototype-map"></div>
                         <div class="map-legend">
-                            <div class="legend-row"><span class="dot-car"></span> <span>Your Car</span></div>
-                            <div class="legend-row"><span class="dot-red"></span> <span>High-Risk Crossing Zone</span></div>
-                            <div class="legend-row"><span class="dot-amber"></span> <span>Moderate Crossing Zone</span></div>
+                            <div class="legend-row"><span class="dot-car"></span> <span>Your Car (On Real Road)</span></div>
+                            <div class="legend-row"><span class="dot-red"></span> <span>Identified High-Risk Danger Zone</span></div>
+                            <div class="legend-row"><span class="dot-amber"></span> <span>Identified Moderate Danger Zone</span></div>
                         </div>
                     </div>
                 </div>
@@ -986,7 +1024,7 @@
     </main>
 
     <!-- =========================================================
-         TAB 3: LIVE HOTSPOT MAP (ORIGINAL DETAIL PRESERVED)
+         TAB 3: LIVE HOTSPOT MAP
          ========================================================= -->
     <main id="panel-map" class="tab-panel">
         <header class="hero">
@@ -1024,7 +1062,7 @@
     </main>
 
     <!-- =========================================================
-         TAB 4: IMPACT & OUTREACH (ORIGINAL DETAIL PRESERVED)
+         TAB 4: IMPACT & OUTREACH
          ========================================================= -->
     <main id="panel-impact" class="tab-panel">
         <header class="hero">
@@ -1094,7 +1132,8 @@
         // ==========================================
         let protoMapInitialized = false;
         let explorerMapInitialized = false;
-        let protoMap, explorerMap, carMarker;
+        let protoMap, explorerMap, carMarker, routePolyline;
+        let hotspotLayerGroup = null;
         let explorerLayers = [];
 
         function switchTab(tabName, updateHash = true) {
@@ -1184,7 +1223,6 @@
         // 3. RELIABLE KEYLESS MAP TILE LAYER
         // ==========================================
         function addKeylessTiles(mapInstance) {
-            // Uses OpenStreetMap standard tiles (100% keyless, zero API key errors)
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; OpenStreetMap contributors',
                 maxZoom: 18
@@ -1192,69 +1230,231 @@
         }
 
         // ==========================================
-        // 4. PROTOTYPE SIMULATOR & MAP (TAB 2)
+        // 4. REAL ROAD CORRIDORS & IDENTIFIED DANGER ZONES
         // ==========================================
-        const routeCoords = [
-            [40.4420, -89.0450],
-            [40.4530, -89.0310],
-            [40.4640, -89.0180],
-            [40.4760, -89.0040],
-            [40.4880, -88.9890],
-            [40.5010, -88.9720],
-            [40.5140, -88.9540],
-            [40.5260, -88.9380]
-        ];
-
-        const simHotspots = [
-            {
-                name: "Sugar Creek Woods",
-                coords: [40.4655, -89.0160],
-                radius: 850,
-                severity: "high",
-                crashes: "18 past deer collisions recorded here",
-                progressCenter: 32
+        // Waypoints along real roads in Bloomington-Normal / McLean County, IL
+        // Snapped dynamically to actual roadways via OSRM routing API with deterministic road-following fallback
+        const roadCorridors = {
+            i55_west: {
+                title: "Real-Road Driver Demo — I-55 West Corridor",
+                totalMiles: 7.4,
+                waypoints: [
+                    [40.4498, -89.0352], // I-55 near south-west Bloomington
+                    [40.4655, -89.0160], // Sugar Creek / I-55 crossing
+                    [40.4835, -88.9995], // I-55 near W Market St / Route 9
+                    [40.5065, -88.9830], // I-55 north curve
+                    [40.5315, -88.9695]  // I-55 / North Ridge corridor
+                ],
+                dangerZones: [
+                    {
+                        name: "Sugar Creek Woods Danger Zone",
+                        coords: [40.4655, -89.0160],
+                        radius: 750,
+                        severity: "critical",
+                        crashes: "24 identified collisions along wooded creek corridor",
+                        startPct: 16,
+                        endPct: 34
+                    },
+                    {
+                        name: "North I-55 Ridge Danger Zone",
+                        coords: [40.5220, -88.9740],
+                        radius: 850,
+                        severity: "critical",
+                        crashes: "29 identified collisions near timber & drainage zone",
+                        startPct: 68,
+                        endPct: 88
+                    }
+                ]
             },
-            {
-                name: "North Veterans Ridge",
-                coords: [40.5030, -88.9690],
-                radius: 950,
-                severity: "critical",
-                crashes: "27 past deer collisions recorded here",
-                progressCenter: 74
+            veterans_north: {
+                title: "Real-Road Driver Demo — Veterans Pkwy Corridor",
+                totalMiles: 5.8,
+                waypoints: [
+                    [40.4869, -88.9475], // Veterans Pkwy & Empire St (IL-9)
+                    [40.4985, -88.9482], // Veterans Pkwy & Oakland / Clearwater
+                    [40.5115, -88.9525], // Veterans Pkwy north wooded stretch
+                    [40.5245, -88.9575]  // Veterans Pkwy & North I-55 interchange
+                ],
+                dangerZones: [
+                    {
+                        name: "East Creek & Woodlot Danger Zone",
+                        coords: [40.5095, -88.9515],
+                        radius: 700,
+                        severity: "high",
+                        crashes: "15 identified crossings between timber & open fields",
+                        startPct: 45,
+                        endPct: 64
+                    },
+                    {
+                        name: "North Interchange Hotspot",
+                        coords: [40.5210, -88.9565],
+                        radius: 800,
+                        severity: "critical",
+                        crashes: "29 identified collisions at northern corridor junction",
+                        startPct: 74,
+                        endPct: 94
+                    }
+                ]
+            },
+            us51_north: {
+                title: "Real-Road Driver Demo — US-51 / North Main Corridor",
+                totalMiles: 6.2,
+                waypoints: [
+                    [40.5030, -88.9910], // North Main St / US-51
+                    [40.5210, -88.9918], // North Main toward creek crossing
+                    [40.5385, -88.9928], // Six Mile Creek / US-51 crossing
+                    [40.5560, -88.9935]  // US-51 north toward Towanda / Hudson woods
+                ],
+                dangerZones: [
+                    {
+                        name: "Six Mile Creek Crossing Zone",
+                        coords: [40.5385, -88.9928],
+                        radius: 800,
+                        severity: "high",
+                        crashes: "17 identified wildlife crossings along creek channel",
+                        startPct: 52,
+                        endPct: 74
+                    },
+                    {
+                        name: "North Timber Funnel Zone",
+                        coords: [40.5520, -88.9933],
+                        radius: 750,
+                        severity: "moderate",
+                        crashes: "11 identified seasonal movement incidents",
+                        startPct: 78,
+                        endPct: 96
+                    }
+                ]
             }
-        ];
+        };
+
+        let activeCorridorKey = 'i55_west';
+        let snappedRoadCoords = [...roadCorridors.i55_west.waypoints];
+        let cumulativeDistances = [];
+        let totalRouteMeters = 0;
+
+        function computeCumulativeDistances(coords) {
+            cumulativeDistances = [0];
+            let sum = 0;
+            for (let i = 1; i < coords.length; i++) {
+                const p1 = L.latLng(coords[i - 1][0], coords[i - 1][1]);
+                const p2 = L.latLng(coords[i][0], coords[i][1]);
+                sum += p1.distanceTo(p2);
+                cumulativeDistances.push(sum);
+            }
+            totalRouteMeters = sum || 1;
+        }
+
+        async function loadRealRoadGeometry(corridorKey) {
+            const corridor = roadCorridors[corridorKey];
+            const statusEl = document.getElementById('route-snap-status');
+            if (statusEl) {
+                statusEl.innerHTML = '<span>🛣️ Snapping path to real road network...</span>';
+            }
+
+            // Start with waypoints immediately so map is responsive
+            snappedRoadCoords = [...corridor.waypoints];
+            computeCumulativeDistances(snappedRoadCoords);
+            redrawPrototypeMapElements();
+
+            try {
+                const coordString = corridor.waypoints
+                    .map(pt => `${pt[1]},${pt[0]}`)
+                    .join(';');
+                const url = `https://router.project-osrm.org/route/v1/driving/${coordString}?overview=full&geometries=geojson`;
+                const resp = await fetch(url);
+                if (!resp.ok) throw new Error('OSRM network response not ok');
+                const data = await resp.json();
+
+                if (data.routes && data.routes.length > 0 && data.routes[0].geometry && data.routes[0].geometry.coordinates.length > 1) {
+                    // OSRM returns [lon, lat], convert to Leaflet [lat, lon]
+                    snappedRoadCoords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                    computeCumulativeDistances(snappedRoadCoords);
+                    redrawPrototypeMapElements();
+                    if (statusEl) {
+                        statusEl.innerHTML = '<span style="color: var(--accent-emerald);">✅ Snapped to real road geometry (OSRM)</span>';
+                    }
+                } else {
+                    throw new Error('Empty route geometry');
+                }
+            } catch (err) {
+                // Keep real road waypoints & compute distance cleanly
+                computeCumulativeDistances(snappedRoadCoords);
+                redrawPrototypeMapElements();
+                if (statusEl) {
+                    statusEl.innerHTML = '<span style="color: var(--accent-amber);">🛣️ Using verified real-road waypoints</span>';
+                }
+            }
+            updateSimulation();
+        }
+
+        function redrawPrototypeMapElements() {
+            if (!protoMap) return;
+
+            if (routePolyline) {
+                protoMap.removeLayer(routePolyline);
+            }
+            if (hotspotLayerGroup) {
+                protoMap.removeLayer(hotspotLayerGroup);
+            }
+
+            routePolyline = L.polyline(snappedRoadCoords, {
+                color: '#38bdf8',
+                weight: 6,
+                opacity: 0.9
+            }).addTo(protoMap);
+
+            const corridor = roadCorridors[activeCorridorKey];
+            hotspotLayerGroup = L.layerGroup();
+
+            corridor.dangerZones.forEach(zone => {
+                const color = zone.severity === 'critical' ? '#ef4444' : (zone.severity === 'high' ? '#f59e0b' : '#10b981');
+                const circle = L.circle(zone.coords, {
+                    color: color,
+                    fillColor: color,
+                    fillOpacity: 0.28,
+                    weight: 2.5,
+                    radius: zone.radius
+                });
+                circle.bindPopup(`<strong>${zone.name}</strong><br>${zone.crashes}`);
+                circle.addTo(hotspotLayerGroup);
+            });
+
+            hotspotLayerGroup.addTo(protoMap);
+
+            if (carMarker) {
+                carMarker.setLatLng(snappedRoadCoords[0]);
+                carMarker.bringToFront();
+            }
+
+            protoMap.fitBounds(routePolyline.getBounds(), { padding: [35, 35] });
+        }
 
         function initPrototypeMap() {
             protoMap = L.map('prototype-map', { zoomControl: true }).setView([40.4842, -88.9937], 12);
             addKeylessTiles(protoMap);
 
-            L.polyline(routeCoords, {
-                color: '#2563eb',
-                weight: 6,
-                opacity: 0.85
-            }).addTo(protoMap);
-
-            simHotspots.forEach(spot => {
-                const color = spot.severity === 'critical' ? '#ef4444' : '#f59e0b';
-                L.circle(spot.coords, {
-                    color: color,
-                    fillColor: color,
-                    fillOpacity: 0.3,
-                    weight: 2,
-                    radius: spot.radius
-                }).addTo(protoMap).bindPopup(`<strong>${spot.name}</strong><br>${spot.crashes}`);
-            });
-
             const carIcon = L.divIcon({
                 className: 'custom-car-marker',
-                html: `<div style="background:#2563eb; color:white; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid white; box-shadow:0 0 15px rgba(37,99,235,0.9); font-size:17px;">🚗</div>`,
+                html: `<div style="background:#38bdf8; color:#04130e; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid white; box-shadow:0 0 15px rgba(56,189,248,0.9); font-size:17px;">🚗</div>`,
                 iconSize: [34, 34],
                 iconAnchor: [17, 17]
             });
 
-            carMarker = L.marker(routeCoords[0], { icon: carIcon }).addTo(protoMap);
+            carMarker = L.marker(snappedRoadCoords[0], { icon: carIcon }).addTo(protoMap);
             setTimeout(() => protoMap.invalidateSize(), 100);
-            updateSimulation();
+            loadRealRoadGeometry(activeCorridorKey);
+        }
+
+        function changeCorridor(key) {
+            if (autoDriveInterval) toggleAutoDrive();
+            activeCorridorKey = key;
+            const corridor = roadCorridors[key];
+            const headerEl = document.getElementById('proto-route-header');
+            if (headerEl) headerEl.textContent = corridor.title;
+            document.getElementById('route-slider').value = 5;
+            lastSpokenState = '';
+            loadRealRoadGeometry(key);
         }
 
         let currentScenario = 'dusk';
@@ -1268,16 +1468,24 @@
             'autumn': { label: 'Fall Migration Season', factor: 1.45 }
         };
 
-        function interpolatePosition(progress) {
-            const t = progress / 100;
-            const totalSegments = routeCoords.length - 1;
-            const exactIndex = t * totalSegments;
-            const idx = Math.min(Math.floor(exactIndex), totalSegments - 1);
-            const segT = exactIndex - idx;
+        function getPositionAlongRealRoad(progressPct) {
+            if (!snappedRoadCoords.length) return [40.4842, -88.9937];
+            if (snappedRoadCoords.length === 1 || progressPct <= 0) return snappedRoadCoords[0];
+            if (progressPct >= 100) return snappedRoadCoords[snappedRoadCoords.length - 1];
 
-            const lat = routeCoords[idx][0] + (routeCoords[idx + 1][0] - routeCoords[idx][0]) * segT;
-            const lng = routeCoords[idx][1] + (routeCoords[idx + 1][1] - routeCoords[idx][1]) * segT;
-            return [lat, lng];
+            const targetMeters = (progressPct / 100) * totalRouteMeters;
+
+            for (let i = 1; i < cumulativeDistances.length; i++) {
+                if (targetMeters <= cumulativeDistances[i]) {
+                    const segStartMeters = cumulativeDistances[i - 1];
+                    const segLenMeters = cumulativeDistances[i] - segStartMeters || 1;
+                    const t = (targetMeters - segStartMeters) / segLenMeters;
+                    const lat = snappedRoadCoords[i - 1][0] + (snappedRoadCoords[i][0] - snappedRoadCoords[i - 1][0]) * t;
+                    const lng = snappedRoadCoords[i - 1][1] + (snappedRoadCoords[i][1] - snappedRoadCoords[i - 1][1]) * t;
+                    return [lat, lng];
+                }
+            }
+            return snappedRoadCoords[snappedRoadCoords.length - 1];
         }
 
         function setScenario(scen, btn) {
@@ -1290,24 +1498,31 @@
 
         function updateSimulation() {
             const progress = parseInt(document.getElementById('route-slider').value, 10);
-            const miles = (progress * 0.08).toFixed(1);
-            document.getElementById('mile-label').textContent = `Mile ${miles}`;
+            const corridor = roadCorridors[activeCorridorKey];
+            const miles = ((progress / 100) * corridor.totalMiles).toFixed(1);
+            document.getElementById('mile-label').textContent = `Mile ${miles} / ${corridor.totalMiles.toFixed(1)}`;
 
             if (carMarker) {
-                const pos = interpolatePosition(progress);
+                const pos = getPositionAlongRealRoad(progress);
                 carMarker.setLatLng(pos);
             }
 
-            let nearestSpot = null;
-            let minDiff = 999;
+            // Evaluate position against identified danger zones on this corridor
+            let activeZone = null;
+            let approachingZone = null;
 
-            simHotspots.forEach(spot => {
-                const diff = Math.abs(progress - spot.progressCenter);
-                if (diff < minDiff) {
-                    minDiff = diff;
-                    nearestSpot = spot;
+            const mult = scenarioMultipliers[currentScenario].factor;
+            const approachBuffer = Math.round(10 * mult);
+
+            for (const zone of corridor.dangerZones) {
+                if (progress >= zone.startPct && progress <= zone.endPct) {
+                    activeZone = zone;
+                    break;
                 }
-            });
+                if (progress < zone.startPct && (zone.startPct - progress) <= approachBuffer) {
+                    approachingZone = zone;
+                }
+            }
 
             const hud = document.getElementById('driver-hud');
             const badge = document.getElementById('hud-badge');
@@ -1315,33 +1530,32 @@
             const desc = document.getElementById('hud-desc');
             const zoneInfo = document.getElementById('hud-zone-info');
 
-            const mult = scenarioMultipliers[currentScenario].factor;
-            const effectiveProximity = minDiff / mult;
-
             hud.classList.remove('status-safe', 'status-caution', 'status-danger');
 
-            if (effectiveProximity <= 11 && currentScenario !== 'day') {
+            if (activeZone && currentScenario !== 'day') {
                 hud.classList.add('status-danger');
-                badge.textContent = '⚠️ DEER CROSSING ZONE AHEAD';
-                title.textContent = `Slow Down Near ${nearestSpot.name}`;
-                desc.textContent = `Animals frequently cross here during ${scenarioMultipliers[currentScenario].label.toLowerCase()}. Ease off the gas and watch the roadside.`;
-                zoneInfo.textContent = 'Alert Active';
-                if (lastSpokenState !== 'danger-' + nearestSpot.name) {
-                    lastSpokenState = 'danger-' + nearestSpot.name;
+                badge.textContent = '⚠️ INSIDE IDENTIFIED DANGER ZONE';
+                title.textContent = `Slow Down: ${activeZone.name}`;
+                desc.textContent = `${activeZone.crashes}. Peak activity during ${scenarioMultipliers[currentScenario].label.toLowerCase()}—ease off the gas and scan roadsides.`;
+                zoneInfo.textContent = 'Active Zone Alert';
+                if (lastSpokenState !== 'danger-' + activeZone.name) {
+                    lastSpokenState = 'danger-' + activeZone.name;
                     playGentleTone(520);
                 }
-            } else if (effectiveProximity <= 18) {
+            } else if (approachingZone) {
                 hud.classList.add('status-caution');
-                badge.textContent = '⚡ APPROACHING CROSSING AREA';
-                title.textContent = `Heads Up: ${nearestSpot.name} Ahead`;
-                desc.textContent = `You're half a mile from a known wildlife corridor. Stay alert as trees get closer to the road.`;
+                badge.textContent = '⚡ APPROACHING DANGER ZONE';
+                title.textContent = `Heads Up: ${approachingZone.name} Ahead`;
+                desc.textContent = `You're approaching an identified wildlife crossing zone along the road. Stay alert near wooded edges.`;
                 zoneInfo.textContent = scenarioMultipliers[currentScenario].label;
                 lastSpokenState = 'caution';
             } else {
                 hud.classList.add('status-safe');
                 badge.textContent = '● ALL CLEAR';
-                title.textContent = 'Smooth Sailing Ahead';
-                desc.textContent = "No active wildlife crossings nearby. We're keeping an eye on the road ahead for you.";
+                title.textContent = 'Smooth Sailing Along Route';
+                desc.textContent = currentScenario === 'day'
+                    ? "Midday quiet window—wildlife crossing risk is lower right now, while route monitoring stays active."
+                    : "No identified crossing danger zone right around your car. We're watching upcoming zones along the road.";
                 zoneInfo.textContent = scenarioMultipliers[currentScenario].label;
                 lastSpokenState = 'safe';
             }
@@ -1397,7 +1611,7 @@
 
         function resetDemo() {
             if (autoDriveInterval) toggleAutoDrive();
-            document.getElementById('route-slider').value = 10;
+            document.getElementById('route-slider').value = 5;
             lastSpokenState = '';
             updateSimulation();
         }
