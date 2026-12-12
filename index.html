@@ -777,6 +777,9 @@
         @keyframes alertPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}50%{box-shadow:0 0 0 14px rgba(239,68,68,0)}}
         .speed-chip{position:absolute;bottom:20px;left:20px;z-index:600;background:rgba(7,19,16,.92);border:1px solid var(--border-subtle);border-radius:50%;width:70px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
         .speed-chip strong{font-size:1.5rem}.speed-chip span{font-size:.65rem;color:var(--text-muted)}
+        .speed-chip.over{border-color:var(--accent-red);box-shadow:0 0 16px rgba(239,68,68,.5)}
+        .speed-chip.over strong{color:var(--accent-red)}
+        .speed-chip.slow strong{color:var(--accent-emerald)}
         .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
         @media(max-width:700px){.cmp-grid{grid-template-columns:1fr}}
         .cmp-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:1rem;padding:1rem 1.2rem;min-height:130px}
@@ -1052,7 +1055,7 @@
                     <div class="proto-map-area">
                         <div id="prototype-map"></div>
                         <div id="map-alert" class="map-alert safe"><div id="ma-icon" class="ma-icon">✅</div><div><div id="ma-title" class="ma-title">All clear</div><div id="ma-sub" class="ma-sub">Monitoring road ahead</div><div class="ma-bar"><i id="ma-bar"></i></div></div></div><div id="vignette" class="alert-vignette"></div>
-                        <div class="speed-chip"><strong id="speed-val">55</strong><span>mph</span></div>
+                        <div class="speed-chip over" id="speed-chip"><strong id="speed-val">70</strong><span id="speed-sub">speeding</span></div>
                         <div class="map-legend">
                             <div class="legend-row"><span class="dot-car"></span> <span>Your Car (On Real Road)</span></div>
                             <div class="legend-row"><span class="dot-red"></span> <span>Identified High-Risk Danger Zone</span></div>
@@ -1308,6 +1311,16 @@
         let activeZoneId = DEMO_ZONE_IDS[0];
         let road = [], cum = [], totalM = 1, corridorZones = [];
         let currentHour = 18, autoDriveInterval = null, exactDriveProgress = 0, lastAlertKey = '', loadToken = 0;
+        const START_SPEED = 70, LIMIT = 55;
+        let carSpeed = START_SPEED, targetSpeed = START_SPEED, reactDelay = 0, alerted = false, slowLogged = true;
+        function showSpeed() {
+            const v = Math.round(carSpeed), c = document.getElementById('speed-chip');
+            document.getElementById('speed-val').textContent = v;
+            c.classList.toggle('over', v > LIMIT);
+            c.classList.toggle('slow', v <= LIMIT);
+            document.getElementById('speed-sub').textContent = v > LIMIT ? 'speeding' : 'mph';
+        }
+        function resetSpeed() { carSpeed = targetSpeed = START_SPEED; reactDelay = 0; alerted = false; slowLogged = true; showSpeed(); }
 
         const zoneById = id => allDangerZones.find(z => z.zone_id === id);
         const fmtHour = h => formatHourAmPm(h);
@@ -1342,7 +1355,7 @@
 
         // Try 4 candidate drives through the zone centre and keep the real road that actually passes through it
         async function fetchRoadThroughZone(z) {
-            const d = 0.04, k = Math.cos(z.lat * Math.PI / 180);
+            const d = 0.03, k = Math.cos(z.lat * Math.PI / 180);
             const dirs = [[1,0],[0,1],[0.7,0.7],[0.7,-0.7]];
             const tries = dirs.map(async ([dy, dx]) => {
                 const A = [z.lat + dy*d, z.lon + dx*d/k], B = [z.lat - dy*d, z.lon - dx*d/k];
@@ -1379,7 +1392,7 @@
             }).filter(Boolean).sort((a, b) => a.startM - b.startM);
             document.getElementById('proto-route-header').textContent = `Real-Road Driver Demo — ${z.primary_road} (Zone #${z.zone_id})`;
             document.getElementById('route-slider').value = 0;
-            exactDriveProgress = 0; lastAlertKey = ''; if (deerMarker) deerMarker.remove(), deerMarker = null; clearLog();
+            exactDriveProgress = 0; lastAlertKey = ''; if (deerMarker) deerMarker.remove(), deerMarker = null; clearLog(); resetSpeed();
             redrawMap(); updateSimulation(0);
         }
 
@@ -1470,10 +1483,10 @@
 
             const hud = document.getElementById('driver-hud'), $ = id => document.getElementById(id);
             hud.classList.remove('status-safe', 'status-caution', 'status-danger');
-            let key, level, speed = 55;
+            let key, level;
             if (inside) {
                 const z = inside.z, peak = inPeak(z, currentHour), left = ((inside.endM - pose.meters) / MI).toFixed(1);
-                level = peak ? 'danger' : 'caution'; key = `in-${z.zone_id}-${level}`; speed = peak ? 40 : 50;
+                level = peak ? 'danger' : 'caution'; key = `in-${z.zone_id}-${level}`; targetSpeed = peak ? 40 : 50;
                 hud.classList.add(peak ? 'status-danger' : 'status-caution');
                 $('hud-badge').textContent = peak ? '⚠️ ACTIVE WILDLIFE CROSSING ZONE' : '⚡ INSIDE DANGER ZONE — LOWER ACTIVITY HOUR';
                 $('hud-title').textContent = peak ? `Slow Down: ${z.primary_road}` : `Stay Alert: ${z.primary_road}`;
@@ -1482,16 +1495,16 @@
                 setBanner(level, peak ? '🦌' : '⚠️', peak ? `Deer crossing zone — slow to 40 mph` : 'In danger zone — lower activity now', `${z.primary_road} • ${left} mi remaining`, 100 * (1 - (inside.endM - pose.meters) / ((inside.endM - inside.startM) || 1)));
             } else if (ahead && ahead.startM - pose.meters <= 0.6 * MI && inPeak(ahead.z, currentHour)) {
                 const dist = ((ahead.startM - pose.meters) / MI).toFixed(2), z = ahead.z;
-                level = 'caution'; key = `ahead-${z.zone_id}`; speed = 50;
+                level = 'caution'; key = `ahead-${z.zone_id}`; targetSpeed = 50;
                 hud.classList.add('status-caution');
                 $('hud-badge').textContent = '⚡ APPROACHING ACTIVE DANGER ZONE';
                 $('hud-title').textContent = `Heads Up: wildlife zone in ${dist} mi`;
                 $('hud-desc').textContent = `${z.primary_road} — ${fmtHour(currentHour)} falls in a peak crossing window. Ease off and scan the roadside.`;
                 $('hud-zone-info').textContent = `Score ${z.zone_risk_score}`;
-                const secs = Math.round(dist * MI / (55 * 0.447));
+                const secs = Math.round(dist * MI / (carSpeed * 0.447));
                 setBanner('caution', '⚡', `Wildlife zone ahead — ${dist} mi`, `~${secs}s of warning vs ~2s from headlights alone`, (1 - dist / 0.6) * 100);
             } else {
-                level = 'safe'; key = 'safe';
+                level = 'safe'; key = 'safe'; targetSpeed = alerted ? LIMIT : START_SPEED;
                 hud.classList.add('status-safe');
                 $('hud-badge').textContent = '● ALL CLEAR';
                 $('hud-title').textContent = 'Smooth Sailing Along Route';
@@ -1500,13 +1513,14 @@
                 setBanner('safe', '✅', 'All clear', 'Monitoring road ahead');
             }
             updateDeer(pose, inside || ahead);
-            $('speed-val').textContent = speed;
+            if (!autoDriveInterval) carSpeed = targetSpeed;
+            showSpeed();
             updateCompare(pose);
             if (key !== lastAlertKey) {
                 const prev = lastAlertKey; lastAlertKey = key;
                 if (level !== 'safe') logEvent(level, $('ma-title').textContent, pose.meters);
                 else if (prev && prev !== 'safe') logEvent('safe', 'Left danger zone — all clear', pose.meters);
-                if (level !== 'safe') { playGentleTone(level === 'danger' ? 520 : 440); if ($('voice-on').checked && autoDriveInterval) speakAlert(); }
+                if (level !== 'safe') { alerted = true; if (carSpeed > targetSpeed + 1) { reactDelay = 12; slowLogged = false; } playGentleTone(level === 'danger' ? 520 : 440); if ($('voice-on').checked && autoDriveInterval) speakAlert(); }
             }
         }
 
@@ -1560,11 +1574,19 @@
             const btn = document.getElementById('auto-drive-btn');
             if (autoDriveInterval) { clearInterval(autoDriveInterval); autoDriveInterval = null; btn.textContent = '▶ Auto-Drive Demo'; return; }
             btn.textContent = '⏸ Pause Drive';
-            if (exactDriveProgress >= 99.5) exactDriveProgress = 0;
+            if (exactDriveProgress >= 99.5) { exactDriveProgress = 0; resetSpeed(); }
+            if (exactDriveProgress === 0) logEvent('caution', `Driver cruising at ${START_SPEED} mph (limit ${LIMIT})`, 0);
             if (document.getElementById('follow-cam').checked) protoMap.setZoom(16, { animate: false });
             autoDriveInterval = setInterval(() => {
-                const mph = Number(document.getElementById('speed-val').textContent) || 55;
-                exactDriveProgress += (mph * 0.447 * 0.04 * 10) / totalM * 100; // 10x demo time-lapse
+                if (reactDelay > 0) reactDelay--;                       // short driver reaction time
+                else if (carSpeed > targetSpeed) carSpeed = Math.max(targetSpeed, carSpeed - 0.7);
+                else if (carSpeed < targetSpeed) carSpeed = Math.min(targetSpeed, carSpeed + 0.3);
+                if (!slowLogged && carSpeed <= targetSpeed + 0.5) {
+                    slowLogged = true;
+                    logEvent('safe', `Driver slowed from ${START_SPEED} to ${Math.round(carSpeed)} mph after the alert`, exactDriveProgress / 100 * totalM);
+                }
+                showSpeed();
+                exactDriveProgress += (carSpeed * 0.447 * 0.04 * 14) / totalM * 100; // 14x demo time-lapse
                 if (exactDriveProgress >= 100) { exactDriveProgress = 100; updateSimulation(100); toggleAutoDrive(); return; }
                 document.getElementById('route-slider').value = exactDriveProgress;
                 updateSimulation(exactDriveProgress);
@@ -1573,7 +1595,7 @@
 
         function resetDemo() {
             if (autoDriveInterval) toggleAutoDrive();
-            document.getElementById('route-slider').value = 0; exactDriveProgress = 0; lastAlertKey = ''; clearLog();
+            document.getElementById('route-slider').value = 0; exactDriveProgress = 0; lastAlertKey = ''; clearLog(); resetSpeed();
             if (protoMap && routePolyline) protoMap.fitBounds(routePolyline.getBounds(), { padding: [35, 35] });
             updateSimulation(0);
         }
