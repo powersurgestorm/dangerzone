@@ -1552,11 +1552,13 @@
             const gap = cz.crossM - pose.meters;                 // metres until the crossing point
             if (gap > 650 || gap < -150) { if (gap > 650) cz.crossLogged = false; if (deerMarker) deerMarker.remove(), deerMarker = null; return; }
             const i = Math.min(cz.crossI, road.length - 2), b = (bearing(road[i], road[i+1]) + 90) * Math.PI / 180;
-            const lat = -110 + 220 * Math.min(1, Math.max(0, (650 - gap) / 250)); // deer finishes crossing ~250 m before the car arrives, then waits on the far verge
-            if (gap < 0 && !cz.crossLogged) { cz.crossLogged = true; logEvent('safe', '🦌 Deer crossed safely — car passed with room to spare', pose.meters); }
+            const e = Math.min(1, Math.max(0, (400 - gap) / 150)), op = 1 - e;   // after crossing, deer runs off into the woods and fades out
+            const lat = -110 + 220 * Math.min(1, Math.max(0, (650 - gap) / 250)) + 200 * e; // deer finishes crossing ~250 m before the car arrives, then waits on the far verge
+            if (gap < 400 && !cz.crossLogged) { cz.crossLogged = true; logEvent('safe', '🦌 Deer crossed safely and left the road before the car arrived', pose.meters); }
             const k = Math.cos(road[i][0] * Math.PI / 180), p = [road[i][0] + lat * Math.cos(b) / 111320, road[i][1] + lat * Math.sin(b) / (111320 * k)];
             if (!deerMarker) deerMarker = L.marker(p, { icon: L.divIcon({ className: 'deer-marker', html: '<div>🦌</div>', iconSize: [32, 32], iconAnchor: [16, 16] }), interactive: false, zIndexOffset: 900 }).addTo(protoMap);
             else deerMarker.setLatLng(p);
+            deerMarker.setOpacity(op);
         }
         function playGentleTone(freq) {
             try {
