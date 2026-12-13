@@ -920,7 +920,7 @@
                 Instead of roadside signs that stay the same 24/7, our solution pairs identified crossing danger zones with the time of day to give drivers a calm, hands-free alert along real roads right before they enter an active wildlife crossing zone.
             </p>
             <div class="cta-group">
-                <a href="#interactive-prototype" class="btn btn-amber">🚗 Test the Interactive Prototype</a>
+                <a href="#demo" class="btn btn-amber">🚗 Test the Interactive Prototype</a>
                 <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
             </div>
         </header>
@@ -1088,8 +1088,8 @@
             <!-- QR Direct Link Helper for Team / Judges -->
             <div class="qr-link-box">
                 <div>
-                    <strong style="display:block; margin-bottom:0.2rem;">📱 Shareable QR Code Link for This Tab</strong>
-                    <span style="font-size:0.88rem; color:var(--text-muted);">Link a QR code straight to our solution & demo using <code id="share-url-display">#solution</code></span>
+                    <strong style="display:block; margin-bottom:0.2rem;">📱 Direct Link to the Interactive Demo</strong>
+                    <span style="font-size:0.88rem; color:var(--text-muted);">Point a QR code or link straight at the test-drive demo: <code id="share-url-display">#demo</code></span>
                 </div>
                 <button class="btn btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.85rem;" onclick="copySolutionLink(this)">📋 Copy Link</button>
             </div>
@@ -1244,7 +1244,20 @@
 
         function handleInitialRoute() {
             const hash = window.location.hash.replace('#', '').toLowerCase();
-            if (hash === 'solution' || hash === 'prototype' || hash === 'interactive-prototype') {
+            if (hash === 'demo' || hash === 'prototype' || hash === 'interactive-prototype') {
+                // Dedicated demo URL: opens the Solution tab and jumps straight to the interactive drive demo
+                switchTab('solution', false);
+                setTimeout(() => {
+                    const demoEl = document.getElementById('interactive-prototype');
+                    if (demoEl) demoEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 250);
+            } else if (hash === 'how-it-works') {
+                switchTab('solution', false);
+                setTimeout(() => {
+                    const el = document.getElementById('how-it-works');
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 250);
+            } else if (hash === 'solution') {
                 switchTab('solution', false);
             } else if (hash === 'map' || hash === 'hotspots') {
                 switchTab('map', false);
@@ -1255,13 +1268,13 @@
             }
             const baseUrl = window.location.href.split('#')[0];
             const shareEl = document.getElementById('share-url-display');
-            if (shareEl) shareEl.textContent = `${baseUrl}#solution`;
+            if (shareEl) shareEl.textContent = `${baseUrl}#demo`;
         }
 
         window.addEventListener('hashchange', handleInitialRoute);
 
         function copySolutionLink(btn) {
-            const url = `${window.location.href.split('#')[0]}#solution`;
+            const url = `${window.location.href.split('#')[0]}#demo`;
             navigator.clipboard.writeText(url).then(() => {
                 const orig = btn.textContent;
                 btn.textContent = '✅ Link Copied!';
