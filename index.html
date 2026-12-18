@@ -1581,8 +1581,17 @@
                 o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.4);
             } catch (e) {}
         }
+        // Spoken-only wording: "US" would be read as the word "us", so say "United States Highway" instead
+        function speechText(t) {
+            return t
+                .replace(/\bUS[- ]?(?:Hwy|Highway|Route|Rt)\.?\s*(\d+)/gi, 'United States Highway $1')
+                .replace(/\bUS[- ](\d+)/g, 'United States Highway $1')
+                .replace(/\bUS\b/g, 'United States')
+                .replace(/\bHwy\b/g, 'Highway')
+                .replace(/\bRt\b\.?/g, 'Route');
+        }
         function speakAlert() {
-            const t = document.getElementById('hud-title').textContent + '. ' + document.getElementById('hud-desc').textContent;
+            const t = speechText(document.getElementById('hud-title').textContent + '. ' + document.getElementById('hud-desc').textContent);
             if ('speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } else playGentleTone(600);
         }
 
